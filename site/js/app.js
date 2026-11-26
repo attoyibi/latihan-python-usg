@@ -21,6 +21,7 @@ import * as Kunci from "./kunci.js";
 import * as LaporanAkhirUI from "./laporan-akhir-ui.js";
 import * as Promo from "./promo.js";
 import * as UjianUI from "./ujian/index.js";
+import * as Notif from "./notif.js";
 
 // Penyimpanan di browser, dipisah per pengguna (supaya komputer bersama tidak bercampur).
 // Progres ditulis ke sini lebih dulu, lalu disusulkan ke Supabase oleh sinkron.js.
@@ -1533,6 +1534,7 @@ function updateUserBar() {
   $("#daftarBtn").hidden = !(Auth.enabled() && !Auth.getUserId() && Auth.pendaftaranTerbuka());
   $("#navHome").textContent = Auth.localMode() || on ? "Dashboard" : "Beranda";
   if (on) $("#userChip").textContent = Auth.getProfile().nama;
+  Notif.segarkan(on ? Auth.getUserId() : null);
 }
 
 function afterAuthChange(fallback) {
@@ -1695,7 +1697,23 @@ async function route() {
     await renderBab(n);
     return;
   }
-  // Ujian (UTS/UAS): halaman fokus tanpa sidebar. Tahap ditentukan dari keadaan ujian, bukan dari alamat.
+  // Hasil pengerjaan ujian (setelah diterbitkan dosen), dan ujiannya sendiri (halaman fokus tanpa sidebar; tahap
+  // ditentukan dari keadaan ujian, bukan dari alamat).
+  const hasil = /^#k\/([a-z0-9-]+)\/ujian\/([a-z0-9-]+)\/hasil$/.exec(hash);
+  if (hasil) {
+    const c = await loadCourse(hasil[1]);
+    if (stale()) return;
+    if (!c || !c.aktif || c.ujian !== true) {
+      setPage("kuliah");
+      renderTidakAda();
+      return;
+    }
+    useCourse(c, true);
+    setPage("ujian");
+    window.scrollTo(0, 0);
+    await UjianUI.renderHasil($("#main"), c, hasil[2]);
+    return;
+  }
   if ((m = /^#k\/([a-z0-9-]+)\/ujian\/([a-z0-9-]+)$/.exec(hash))) {
     const c = await loadCourse(m[1]);
     if (stale()) return;

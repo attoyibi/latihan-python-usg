@@ -19,6 +19,10 @@ Pilihan ganda Tahap 2 diganti **pertanyaan terbuka kecil** (`config.stage2.mode 
 - **Dosen** (tab Ujian di dashboard): unduh CSV untuk analisis (satu baris per pertanyaan per peserta, dengan pembanding Tahap 1), unduh format hasil analisis (`id_baris, peserta_id, konsistensi, skor, catatan`), unggah hasil analisis yang sudah diisi AI (disimpan di server dan tampil di bawah tiap jawaban), unduh PDF satu peserta atau semua peserta. `konsistensi` salah satu dari `konsisten`, `sebagian`, `tidak_konsisten`, `tidak_jelas`; `skor` 0-100 (boleh kosong).
 - Tanpa migrasi 0011 semuanya tetap jalan kecuali penguncian di server dan penyimpanan analisis (dosen mendapat pesan jelas).
 
+## Penilaian dan hasil untuk peserta
+Tab **Penilaian** (migrasi `0014_penilaian.sql`): menilai dengan bantuan AI atau manual, mengoreksi, lalu menerbitkan hasil per
+kelas atau per peserta. Sebelum diterbitkan, peserta tidak melihat nilai apa pun. Lihat [PENILAIAN.md](PENILAIAN.md).
+
 ## Penggunaan AI yang bertanggung jawab
 Tujuannya mengukur penggunaan AI yang terarah, bukan melarangnya: AI boleh dipakai di Tahap 1 (dan dideklarasikan), tetapi jawaban harus diramu sendiri dan bisa dipertanggungjawabkan di Tahap 2.
 - Layar peserta menekankan parafrase: teori minimal 60 kata (rentang 80-200 kata untuk UTS/UAS), dengan kalimat sendiri dan contoh sendiri.

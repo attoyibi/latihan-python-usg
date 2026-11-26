@@ -31,6 +31,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top .right{display:flex;gap:8px;align-items:center}
 .chip{font-size:12px;font-weight:600;padding:3px 12px;border-radius:var(--r-pill);background:var(--soft);color:var(--muted)}
 .chip.ready{background:var(--ok-bg);color:var(--ok)}
+.notif{position:relative}
+.notif[hidden],.notif-panel[hidden],.notif-badge[hidden]{display:none}
+.notif-btn{position:relative;min-width:40px;justify-content:center}
+.notif-badge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:var(--r-pill);background:var(--danger);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.notif-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(320px,calc(100vw - 28px));max-height:min(420px,70vh);overflow:auto;display:grid;gap:6px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.notif-panel p{margin:0;font-size:14px}
+.notif-item{display:grid;gap:2px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}
+.notif-item:hover{border-color:var(--brand)}
+.notif-item.baru{background:var(--brand-soft);border-color:var(--brand);font-weight:700}
+.notif-item small{color:var(--muted);font-weight:400}
+@media (max-width:900px){.notif{position:static}.notif-panel{left:14px;right:14px;width:auto;top:100%}}
 #menuBtn{display:none}
 
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;padding:5px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--card);box-shadow:var(--shadow)}

@@ -142,3 +142,24 @@ body.noscroll{overflow:hidden}
 .uj-dosen .badge.ok{background:var(--ok-bg);color:var(--ok)}.uj-dosen .badge.warn{background:var(--warn-bg);color:var(--warn)}
 .uj-dosen .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 @media (max-width:640px){.uj-dosen .uj-form .field{flex:1 1 100%}}
+
+/* hasil peserta dan penilaian dosen (migrasi 0014) */
+.uj-teks{white-space:pre-wrap;overflow-wrap:anywhere}
+.uj .quote{white-space:pre-wrap;overflow-wrap:anywhere}
+.uj-hasil .grid.uj-skor,.uj-dlg .grid.uj-skor{grid-template-columns:repeat(3,minmax(0,1fr))}
+.uj-hasil h2{margin-top:6px}
+.uj-hasil details{margin-top:6px}.uj-hasil summary,.uj-nilai summary{cursor:pointer}
+.uj-hasil-spanduk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:16px;border:1px solid var(--brand);border-radius:var(--r-btn);background:var(--brand-soft)}
+.uj-baris{display:grid;gap:6px}.uj-lihat-hasil{justify-self:start}
+.uj-nilai .grid.g4{margin-bottom:0}
+.uj-nilai .uj-isian{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.uj-nilai .uj-isian .field{margin:8px 0;min-width:140px}
+.uj-nilai .uj-isian .uj-lebar{flex:1 1 320px;min-width:0}
+.uj-nilai input[type=number],.uj-nilai select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-btn);background:var(--soft);color:var(--ink);max-width:100%}
+.uj-nilai input[type=number]{width:120px}
+.uj-nilai pre.block{max-height:360px;overflow:auto}
+.uj-nilai td .btn{white-space:nowrap}
+.uj-sebar{display:grid;grid-template-columns:62px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:.86rem;margin:4px 0}
+.uj-sebar i{display:block;height:12px;min-width:2px;border-radius:6px;background:var(--brand)}
+.uj-dlg-lebar{width:min(820px,96vw);max-height:92vh;overflow:auto}
+@media (max-width:760px){.uj-nilai .grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.uj-nilai .grid.g2{grid-template-columns:minmax(0,1fr)}.uj-hasil .grid.uj-skor,.uj-dlg .grid.uj-skor{grid-template-columns:minmax(0,1fr)}}

@@ -336,12 +336,65 @@
       sesi: s ? JSON.parse(JSON.stringify(s)) : null,
     };
   }
+  // Penilaian (migrasi 0014). ?tanpa0014=1 meniru proyek yang belum menjalankannya.
+  const TANPA_0014 = /[?&]tanpa0014=1/.test(location.search);
+  const NILAI = { ujian_nilai: ["user_id", "matakuliah_id", "ujian_id"], ujian_terbit: ["matakuliah_id", "ujian_id", "jenis", "sasaran"], ujian_analisis: ["user_id", "matakuliah_id", "ujian_id"], ujian_analisis_kelas: ["matakuliah_id", "ujian_id"] };
+  function bolehLihat(uid, mk, uj) {
+    const t = ujianTabel("ujian_terbit").filter((x) => x.matakuliah_id === mk && x.ujian_id === uj);
+    const orang = t.find((x) => x.jenis === "peserta" && x.sasaran === uid);
+    if (orang) return !!orang.terbit;
+    const s = ujianTabel("ujian_sesi").find((x) => x.user_id === uid && x.matakuliah_id === mk && x.ujian_id === uj);
+    const k = s && t.find((x) => x.jenis === "kelas" && x.sasaran === s.kelas);
+    return !!(k && k.terbit);
+  }
+  const terlihat = (n) => n.status === "disetujui" && !!n.tampil && bolehLihat(n.user_id, n.matakuliah_id, n.ujian_id);
+  function tabelNilai(nama, q) {
+    if (TANPA_0014) return { data: null, error: { code: "PGRST205", message: "Could not find the table 'public." + nama + "' in the schema cache" } };
+    const t = ujianTabel(nama);
+    const cocok = (r) => Object.keys(q.f).every((k) => String(r[k]) === String(q.f[k]));
+    if (q.op === "select") return { data: instruktur() ? JSON.parse(JSON.stringify(t.filter(cocok))) : [], error: null };
+    if (!instruktur()) return { data: null, error: { code: "42501", message: "new row violates row-level security policy" } };
+    if (q.op === "delete") {
+      db[nama] = t.filter((r) => !cocok(r));
+    } else {
+      for (const r of Array.isArray(q.rows) ? q.rows : [q.rows]) {
+        const i = t.findIndex((x) => NILAI[nama].every((k) => x[k] === r[k]));
+        const lama = i >= 0 ? t[i] : null;
+        const baris = Object.assign({}, lama || {}, JSON.parse(JSON.stringify(r)), { diperbarui_pada: new Date().toISOString() });
+        if (nama === "ujian_nilai") {
+          const berubah = !lama || JSON.stringify(lama.tampil) !== JSON.stringify(baris.tampil);
+          if (baris.status !== "disetujui") baris.disetujui_pada = null;
+          else if (!lama || lama.status !== "disetujui" || berubah) baris.disetujui_pada = new Date().toISOString();
+          if (berubah) baris.dibaca_pada = null;
+        }
+        if (i >= 0) t[i] = baris;
+        else t.push(baris);
+      }
+    }
+    save();
+    return { data: null, error: null };
+  }
   async function rpcUjian(nama, a) {
     if (TANPA_0010) return { data: null, error: { code: "PGRST202", message: "Could not find the function public." + nama + " in the schema cache" } };
     if (!db.session) return { data: null, error: { code: "42501", message: "harus masuk dulu" } };
     const uid = uidSaya();
     const sesi = () => ujianTabel("ujian_sesi").find((x) => x.user_id === uid && x.matakuliah_id === a.p_mk && x.ujian_id === a.p_ujian);
     const kunciUjian = async () => { const r = await fetch("/__kunci/ujian/" + (a.p_mk === "algoritma-python" ? "" : a.p_mk + "/") + a.p_ujian + ".json"); return r.ok ? r.json() : null; };
+    if (["ujian_hasil_daftar", "ujian_hasil_saya", "ujian_kunci_dosen"].includes(nama)) {
+      if (TANPA_0014) return { data: null, error: { code: "PGRST202", message: "Could not find the function public." + nama + " in the schema cache" } };
+      if (nama === "ujian_hasil_daftar") {
+        return { data: ujianTabel("ujian_nilai").filter((n) => n.user_id === uid && terlihat(n)).map((n) => ({ matakuliah_id: n.matakuliah_id, ujian_id: n.ujian_id, judul: n.tampil.judul, disetujui_pada: n.disetujui_pada, dibaca: !!n.dibaca_pada })), error: null };
+      }
+      if (nama === "ujian_hasil_saya") {
+        const n = ujianTabel("ujian_nilai").find((x) => x.user_id === uid && x.matakuliah_id === a.p_mk && x.ujian_id === a.p_ujian);
+        if (!n || !terlihat(n)) return { data: null, error: null };
+        n.dibaca_pada = n.dibaca_pada || new Date().toISOString();
+        save();
+        return { data: JSON.parse(JSON.stringify({ hasil: n.tampil, disetujui_pada: n.disetujui_pada })), error: null };
+      }
+      if (!instruktur()) return { data: null, error: { code: "42501", message: "hanya instruktur" } };
+      return { data: await kunciUjian(), error: null };
+    }
     if (nama === "ujian_status") return { data: statusUjian(a.p_mk, a.p_ujian), error: null };
     if (nama === "ujian_mulai") {
       if (!sesi()) {
@@ -392,7 +445,11 @@
       if (!instruktur()) return { data: null, error: { code: "42501", message: "hanya instruktur" } };
       const s = ujianTabel("ujian_sesi").find((x) => x.user_id === a.p_user && x.matakuliah_id === a.p_mk && x.ujian_id === a.p_ujian);
       if (!s) return { data: null, error: { code: "P0002", message: "sesi peserta tidak ditemukan" } };
-      s.analisis = a.p_analisis || {};
+      if (TANPA_0014) s.analisis = a.p_analisis || {};
+      else {
+        db.ujian_analisis = ujianTabel("ujian_analisis").filter((x) => !(x.user_id === a.p_user && x.matakuliah_id === a.p_mk && x.ujian_id === a.p_ujian));
+        db.ujian_analisis.push({ user_id: a.p_user, matakuliah_id: a.p_mk, ujian_id: a.p_ujian, isi: a.p_analisis || {} });
+      }
       save();
       return { data: null, error: null };
     }
@@ -414,6 +471,10 @@
     if (q.op === "select") return { data: JSON.parse(JSON.stringify(t.filter((r) => cocok(r) && boleh(r)))), error: null };
     if (q.op === "delete") {
       if (!instruktur()) return { data: null, error: null };
+      if (nama === "ujian_sesi") {
+        // Pemicu 0014: sesi dihapus, nilai dan analisisnya ikut hilang.
+        for (const lain of ["ujian_nilai", "ujian_analisis"]) db[lain] = ujianTabel(lain).filter((n) => !t.some((s) => cocok(s) && s.user_id === n.user_id && s.matakuliah_id === n.matakuliah_id && s.ujian_id === n.ujian_id));
+      }
       db[nama] = t.filter((r) => !cocok(r));
       save();
       return { data: null, error: null };
@@ -505,6 +566,7 @@
         if (nama === "percobaan" && q.op === "select" && /hasil|galat|petunjuk|cocok/.test(q.kolom || "")) return kolomHilang("percobaan.hasil");
         if (nama === "percobaan" && q.op === "insert" && (Array.isArray(q.rows) ? q.rows : [q.rows]).some((r) => "hasil" in r)) return { data: null, error: { code: "PGRST204", message: "Could not find the 'hasil' column of 'percobaan' in the schema cache" } };
       }
+      if (NILAI[nama]) return tabelNilai(nama, q);
       if (nama.startsWith("ujian_")) return tabelUjian(nama, q);
       if (nama === "kunci_jawaban") {
         if (TANPA_0009) return { data: null, error: { code: "PGRST205", message: "Could not find the table 'public.kunci_jawaban' in the schema cache" } };
