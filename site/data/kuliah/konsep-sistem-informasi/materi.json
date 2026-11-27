@@ -29,7 +29,14 @@
     "petunjuk": "Uji satu laporan atau catatan dengan enam saringan, lalu usulkan satu perbaikan yang bisa dijalankan minggu depan tanpa membeli apa pun.",
     "min": 100
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [
+    1,
+    2
+   ],
+   "sifat": "utama"
+  }
  },
  {
   "bab": 2,
@@ -61,7 +68,14 @@
     "petunjuk": "Tempatkan satu usulan perbaikan pada empat tingkat perubahan, lalu jelaskan konsekuensinya bagi orang yang bekerja.",
     "min": 100
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [
+    3,
+    5
+   ],
+   "sifat": "utama"
+  }
  },
  {
   "bab": 3,
@@ -93,7 +107,14 @@
     "petunjuk": "Tulis dua pilihan, yang kamu sarankan dan alasannya, ukuran berhasil, dan tanggal ditinjau.",
     "min": 100
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [
+    4,
+    7
+   ],
+   "sifat": "pendukung"
+  }
  },
  {
   "bab": 4,
@@ -125,7 +146,14 @@
     "petunjuk": "Tetapkan RTO dan RPO, cara cadangan, dan kapan pengembaliannya diuji.",
     "min": 80
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [
+    2,
+    6
+   ],
+   "sifat": "utama"
+  }
  },
  {
   "bab": 5,
@@ -157,7 +185,13 @@
     "petunjuk": "Sebut lima tugas uji, data yang dipakai, dan apa yang dicatat tiap tugas.",
     "min": 100
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [
+    2
+   ],
+   "sifat": "utama"
+  }
  },
  {
   "bab": 6,
@@ -189,7 +223,13 @@
     "petunjuk": "Usulkan siapa yang berwenang menambah dan mengubah data acuan, dan cara memeriksanya.",
     "min": 80
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [
+    2
+   ],
+   "sifat": "utama"
+  }
  },
  {
   "bab": 7,
@@ -221,7 +261,13 @@
     "petunjuk": "Susun rencana satu jam tanpa internet tanpa membeli apa pun: dua angka penentu, langkah, aturan memasukkan susulan, cara menguji.",
     "min": 100
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [
+    2
+   ],
+   "sifat": "utama"
+  }
  },
  {
   "bab": 8,
@@ -253,7 +299,14 @@
     "petunjuk": "Tahap pertama yang bisa jalan tanpa membangun apa pun, ukuran berhasil, ambang berhenti, dan satu risiko beserta tandanya.",
     "min": 120
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [
+    6,
+    7
+   ],
+   "sifat": "pendukung"
+  }
  },
  {
   "bab": 9,
@@ -285,7 +338,13 @@
     "petunjuk": "Terapkan pada satu permintaan akses (nyata atau rekaan) dan usulkan bentuk yang lebih sempit.",
     "min": 100
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [
+    14
+   ],
+   "sifat": "utama"
+  }
  },
  {
   "bab": 10,
@@ -317,7 +376,13 @@
     "petunjuk": "Dua usulan berbiaya kecil, satu hal yang dipertahankan, satu keputusan yang diminta beserta batas waktunya.",
     "min": 100
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [
+    13
+   ],
+   "sifat": "utama"
+  }
  },
  {
   "bab": 11,
@@ -349,7 +414,13 @@
     "petunjuk": "Pisahkan angka pasti dan asumsi, lalu cari titik balik untuk satu keputusanmu.",
     "min": 120
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [
+    5
+   ],
+   "sifat": "pendukung"
+  }
  },
  {
   "bab": 12,
@@ -381,7 +452,11 @@
     "petunjuk": "Susun gelombang pengerjaan, ketergantungan, biaya serta jam orang, dan usulan yang tidak dikerjakan beserta tanggal tinjau.",
     "min": 120
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [],
+   "sifat": "pengayaan"
+  }
  },
  {
   "bab": 13,
@@ -413,7 +488,11 @@
     "petunjuk": "Cara berpindah beserta alasan, tanggal cara lama berhenti, jalan kembali, serta pemeriksaan hari ke-30 dan ke-90.",
     "min": 120
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [],
+   "sifat": "pengayaan"
+  }
  },
  {
   "bab": 14,
@@ -445,6 +524,82 @@
     "petunjuk": "Tulis minimal lima baris hasil kerjamu sepanjang mata kuliah, berisi angka beserta penyebutnya.",
     "min": 150
    }
-  ]
+  ],
+  "rps": {
+   "minggu": [
+    15
+   ],
+   "sifat": "utama"
+  }
+ },
+ {
+  "bab": 15,
+  "judul": "Analisis dan Perancangan Sistem (materi tambahan)",
+  "ringkasan": "Merumuskan masalah dari pengamatan terukur, menggali kebutuhan, lalu menggambar flowchart, DFD, dan diagram UML.",
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Mengapa proses perlu diamati dan digambar dulu sebelum membuat aplikasi? Beri contoh dari lingkunganmu.",
+  "lembar": [
+   {
+    "id": "masalah",
+    "label": "Pengamatan dan pernyataan masalah",
+    "petunjuk": "Amati satu proses. Tulis apa yang dihitung, kapan diamati, temuannya, lalu satu kalimat pernyataan masalah.",
+    "min": 150
+   },
+   {
+    "id": "kebutuhan",
+    "label": "Daftar kebutuhan",
+    "petunjuk": "Tiga kebutuhan fungsional dan dua non-fungsional, masing-masing bisa diuji.",
+    "min": 120
+   },
+   {
+    "id": "gambar",
+    "label": "Penjelasan gambar",
+    "petunjuk": "Gambar flowchart dan DFD konteks di kertas, kumpulkan lewat LMS, lalu tulis di sini urutan langkahnya, entitas luar, dan aliran datanya.",
+    "min": 150
+   }
+  ],
+  "rps": {
+   "minggu": [
+    11
+   ],
+   "sifat": "utama"
+  }
+ },
+ {
+  "bab": 16,
+  "judul": "Studi Kasus Metode Pengembangan Sistem (materi tambahan)",
+  "ringkasan": "Memilih waterfall, prototipe, atau agile dari keadaan kasus, lalu menjalankan tahap analisis dan perancangan dalam kelompok.",
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Mengapa satu metode pengembangan tidak cocok untuk semua keadaan? Jelaskan dengan dua contoh.",
+  "lembar": [
+   {
+    "id": "kasus",
+    "label": "Kasus dan pilihan metode",
+    "petunjuk": "Kasus yang dipilih kelompokmu, keadaannya, metode yang dipilih, dan dua alasan.",
+    "min": 120
+   },
+   {
+    "id": "rencana",
+    "label": "Rencana tahap atau sprint",
+    "petunjuk": "Dua sprint pertama atau tahap yang akan dikerjakan, hasil tiap tahap, dan cara mengujinya.",
+    "min": 150
+   },
+   {
+    "id": "peran",
+    "label": "Bagianmu di kelompok",
+    "petunjuk": "Apa yang kamu kerjakan sendiri, apa yang masih dugaan, dan apa yang akan diperbaiki.",
+    "min": 80
+   }
+  ],
+  "rps": {
+   "minggu": [
+    12
+   ],
+   "sifat": "utama"
+  }
  }
 ]

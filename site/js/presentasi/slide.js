@@ -7,8 +7,17 @@ const gambar = (d, w, h, judul) => `<figure class="pr-gambar">${diagramSvg(d, w,
 const kepala = (s, alt) => `<h2>${esc(s.judul || alt)}</h2>`;
 const tabel = (s) => `<div class="pr-tabel"><table><thead><tr>${s.kepala.map((k) => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${s.baris.map((b, i) => `<tr data-l="${i + 1}">${b.map((c, j) => (j ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
 
+// Tanda minggu menurut RPS, dari kolom "rps" di materi.json: {"minggu": [11], "sifat": "utama" | "pendukung" | "pengayaan"}.
+export function labelRps(m) {
+  const r = m && m.rps;
+  if (!r) return '';
+  if (r.sifat === 'pengayaan') return 'Pengayaan (di luar jadwal mingguan RPS)';
+  const mg = r.minggu.join(' dan ');
+  return r.sifat === 'pendukung' ? `Pendukung Minggu ${mg} (RPS)` : `Minggu ${mg} (RPS)`;
+}
+
 export const JENIS_SLIDE = {
-  sampul: (s, k) => `<div class="pr-sampul"><div><p class="pr-label">${esc(k.mataKuliah)} · Bab ${k.bab}</p><h1>${esc(s.judul)}</h1><p class="pr-sub">${esc(s.subjudul || '')}</p><p class="pr-petunjuk">Tekan → atau spasi untuk lanjut · F untuk layar penuh</p></div>
+  sampul: (s, k) => `<div class="pr-sampul"><div><p class="pr-label">${esc(k.mataKuliah)} · Bab ${k.bab}</p>${k.jadwal ? `<p class="pr-minggu">Disampaikan: ${esc(k.jadwal)}</p>` : ''}<h1>${esc(s.judul)}</h1><p class="pr-sub">${esc(s.subjudul || '')}</p><p class="pr-petunjuk">Tekan → atau spasi untuk lanjut · F untuk layar penuh</p></div>
     <svg viewBox="0 0 360 360" aria-hidden="true">${(s.ikon || ['data', 'orang', 'komputer', 'ide']).slice(0, 4).map((n, i) => `<g><rect x="${(i % 2) * 180 + 10}" y="${Math.floor(i / 2) * 180 + 10}" width="160" height="160" rx="30" fill="${WARNA[i]}"/>${ikonSvg(n, (i % 2) * 180 + 45, Math.floor(i / 2) * 180 + 45, 90, '#ffffff')}</g>`).join('')}</svg></div>`,
   komik: (s) => `${kepala(s, 'Cerita')}<div class="pr-komik n${s.panel.length}">${s.panel.map((p, i) => `<figure data-l="${i + 1}">${panelSvg(p, i + 1, s.panel.length === 4 ? 700 : 560)}<figcaption><b>${i + 1}</b> ${esc(p.ket || '')}</figcaption></figure>`).join('')}</div>`,
   tujuan: (s) => `${kepala(s, 'Setelah bab ini kamu bisa')}<ol class="pr-kartu-nomor">${s.butir.map((b, i) => `<li data-l="${i + 1}"><b>${i + 1}</b><span>${esc(b)}</span></li>`).join('')}</ol>`,
@@ -26,7 +35,9 @@ export const JENIS_SLIDE = {
   salah: (s) => `${kepala(s, 'Kesalahan umum')}<p class="pr-catatan">Ketuk kartu untuk melihat perbaikannya.</p><div class="pr-salah">${s.pasangan.map(([a, b], i) => `<button type="button" data-balik aria-expanded="false" data-l="${i + 1}"><span class="x">✕ ${esc(a)}</span><span class="v">✓ ${esc(b)}</span></button>`).join('')}</div>`,
   diskusi: (s) => `${kepala(s, 'Diskusi kelas')}<ol class="pr-kartu-nomor">${s.tanya.map((t, i) => `<li data-l="${i + 1}"><b>${i + 1}</b><span>${esc(t)}</span></li>`).join('')}</ol><div class="pr-aksi"><button type="button" class="pr-btn" data-waktu="${(s.menit || 5) * 60}">Mulai waktu diskusi ${s.menit || 5} menit</button></div>`,
   rangkuman: (s) => `${kepala(s, 'Yang dibawa pulang')}<ul class="pr-rangkum">${s.butir.map((b, i) => `<li data-l="${i + 1}">${ikonSvgKecil(i)}<span>${esc(b)}</span></li>`).join('')}</ul>`,
-  sumber: (s, k) => `<h2>Sumber belajar</h2><div class="pr-sumber"><p>Materi ini diringkas dari <strong>${esc(k.sumber?.judul || 'buku ajar')}</strong>, Bab ${k.bab}${s.bagian ? `: ${esc(s.bagian)}` : ''}.</p>${k.sumber?.url ? `<p><a class="pr-btn" href="${esc(k.sumber.url)}" target="_blank" rel="noopener">Buka buku ajar (Google Docs)</a></p><p class="pr-url">${esc(k.sumber.url)}</p>` : ''}<p>Setelah kelas: kerjakan soal dan lembar isian Bab ${k.bab} di situs latihan.</p><p class="pr-catatan">Ringkasan, gambar, dan cerita disusun dengan bantuan AI dari isi buku ajar. Tokoh dan usaha dalam cerita bersifat rekaan untuk belajar. Bila berbeda dengan buku, ikuti buku dan tanyakan kepada dosen.</p></div>`,
+  sumber: (s, k) => s.luarBuku
+    ? `<h2>Sumber belajar</h2><div class="pr-sumber"><p><strong>Materi tambahan ${esc(k.jadwal || '')}.</strong> Topik ini ada di RPS tetapi tidak dibahas di buku ajar mata kuliah.</p><p>Bacaan yang disarankan:</p><ul class="pr-rujukan">${(s.rujukan || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>${k.sumber?.url ? `<p><a class="pr-btn" href="${esc(k.sumber.url)}" target="_blank" rel="noopener">Buka buku ajar (bab terkait)</a></p>` : ''}<p class="pr-catatan">Disusun dengan bantuan AI dari pengetahuan umum bidang sistem informasi, bukan kutipan dari bacaan di atas. Tokoh, usaha, dan angka dalam contoh bersifat rekaan untuk belajar. Ikuti arahan dosen bila ada perbedaan.</p></div>`
+    : `<h2>Sumber belajar</h2><div class="pr-sumber"><p>Materi ini diringkas dari <strong>${esc(k.sumber?.judul || 'buku ajar')}</strong>, Bab ${k.bab}${s.bagian ? `: ${esc(s.bagian)}` : ''}.</p>${k.sumber?.url ? `<p><a class="pr-btn" href="${esc(k.sumber.url)}" target="_blank" rel="noopener">Buka buku ajar (Google Docs)</a></p><p class="pr-url">${esc(k.sumber.url)}</p>` : ''}<p>Setelah kelas: kerjakan soal dan lembar isian Bab ${k.bab} di situs latihan.</p><p class="pr-catatan">Ringkasan, gambar, dan cerita disusun dengan bantuan AI dari isi buku ajar. Tokoh dan usaha dalam cerita bersifat rekaan untuk belajar. Bila berbeda dengan buku, ikuti buku dan tanyakan kepada dosen.</p></div>`,
 };
 
 function ikonSvgKecil(i) {

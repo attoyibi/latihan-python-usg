@@ -23,6 +23,7 @@ import * as Promo from "./promo.js";
 import * as UjianUI from "./ujian/index.js";
 import * as Notif from "./notif.js";
 import * as Presentasi from "./presentasi/tampil.js";
+import { labelRps } from "./presentasi/slide.js";
 
 // Penyimpanan di browser, dipisah per pengguna (supaya komputer bersama tidak bercampur).
 // Progres ditulis ke sini lebih dulu, lalu disusulkan ke Supabase oleh sinkron.js.
@@ -302,8 +303,31 @@ function daftarPresentasi(c) {
     { class: "card pr-daftar-bab", "aria-label": "Materi presentasi per bab" },
     h("h3", {}, "Materi bergambar per bab"),
     h("p", { class: "muted" }, "Untuk ditayangkan di kelas dan dipelajari sendiri. Bisa diunduh sebagai PDF atau berkas offline."),
-    h("div", { class: "actions" }, c.materi.map((m) => h("a", { class: "btn btn-sm", href: presentasiHref(c.id, m.bab), title: m.judul }, "Bab " + m.bab)))
+    h("div", { class: "actions" }, c.materi.map((m) => h("a", { class: "btn btn-sm", href: presentasiHref(c.id, m.bab), title: m.judul }, "Bab " + m.bab))),
+    jadwalRps(c)
   );
+}
+
+// Daftar minggu menurut RPS beserta bab yang disampaikan (dari kolom "rps" di materi.json).
+function jadwalRps(c) {
+  if (!c.materi.some((m) => m.rps)) return null;
+  const tautan = (m) => h("a", { href: presentasiHref(c.id, m.bab) }, "Bab " + m.bab + ": " + m.judul);
+  const baris = [];
+  for (let mg = 1; mg <= 16; mg++) {
+    const pada = (sifat) => c.materi.filter((m) => m.rps && m.rps.sifat === sifat && m.rps.minggu.includes(mg));
+    let isi;
+    if (mg === 8) isi = [h("strong", {}, "Ujian Tengah Semester (UTS)")];
+    else if (mg === 16) isi = [h("strong", {}, "Ujian Akhir Semester (UAS)")];
+    else {
+      const utama = pada("utama");
+      const pendukung = pada("pendukung");
+      isi = utama.map((m) => h("div", {}, tautan(m)));
+      if (pendukung.length) isi.push(h("div", { class: "muted" }, "Pendukung: ", pendukung.flatMap((m, i) => [i ? ", " : "", tautan(m)])));
+      if (!isi.length) isi = [h("span", { class: "muted" }, "Belum ada materi khusus di situs.")];
+    }
+    baris.push(h("tr", {}, h("th", { scope: "row" }, "Minggu " + mg), h("td", {}, isi)));
+  }
+  return h("details", { class: "pr-jadwal-rps" }, h("summary", {}, "Jadwal per minggu menurut RPS"), h("table", { class: "pr-jadwal-tabel" }, h("tbody", {}, baris)));
 }
 
 function caseView(r, idx) {
@@ -806,6 +830,7 @@ async function renderBab(n) {
       { class: "card bab-intro" },
       h("p", { class: "eyebrow" }, mark(m.bab), h("span", { id: "statusLine" }, "Bab " + m.bab + " - " + STATUS_TEXT[statusOf(m.bab)])),
       h("h2", {}, m.judul),
+      m.rps ? h("p", { class: "pr-jadwal" }, labelRps(m)) : null,
       h("p", {}, m.ringkasan),
       m.buku ? h("p", { class: "muted" }, "Baca selengkapnya di buku: " + m.buku.teks + (m.buku.halaman ? " (hlm. " + m.buku.halaman + ")" : "") + ".") : null
     ),

@@ -279,6 +279,12 @@ Bagaimana organisasi mengubah data menjadi keputusan: komponen, jenis, teknologi
   - Ringkasan: Menilai teknologi baru, lima teknologi, kecerdasan buatan di meja kerja, bekerja lintas negara, presentasi, dan portofolio.
   - Rujukan buku: Bab XIV, Tren Teknologi
   - Tantangan: "Saya tidak mau ketinggalan"
+- [Bab 15: Analisis dan Perancangan Sistem (materi tambahan)](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-15/)
+  - Ringkasan: Merumuskan masalah dari pengamatan terukur, menggali kebutuhan, lalu menggambar flowchart, DFD, dan diagram UML.
+  - Tantangan: Menemukan di mana pesanan hilang
+- [Bab 16: Studi Kasus Metode Pengembangan Sistem (materi tambahan)](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-16/)
+  - Ringkasan: Memilih waterfall, prototipe, atau agile dari keadaan kasus, lalu menjalankan tahap analisis dan perancangan dalam kelompok.
+  - Tantangan: Memilih metode dari keadaan kasus
 
 ## Pembuat
 

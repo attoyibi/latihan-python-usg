@@ -142,8 +142,116 @@ const panah = (x1, y1, x2, y2, warna = REDUP, l = 0) => {
 };
 const warnaKe = (i, d) => (d.satuWarna ? d.satuWarna : WARNA[i % WARNA.length]);
 
+// ---------- bagan: flowchart, DFD, dan UML ----------
+// Koordinat (x, y = titik tengah) memakai bidang d.ukuran = [lebar, tinggi], lalu diperbesar atau diperkecil sesuai slide.
+const BENTUK = {
+  mulai: { w: 170, h: 50, c: '#15803d' }, // terminator
+  io: { w: 230, h: 62, c: '#0369a1' }, // masukan atau keluaran (jajar genjang)
+  proses: { w: 230, h: 62, c: '#0b7f7c' },
+  keputusan: { w: 210, h: 100, c: '#b45309' },
+  entitas: { w: 180, h: 70, c: '#1d4ed8' }, // entitas luar DFD
+  bulat: { w: 140, h: 140, c: '#0b7f7c' }, // proses DFD
+  simpan: { w: 230, h: 56, c: '#7c3aed' }, // simpanan data DFD
+  aktor: { w: 120, h: 112, c: '#0b1b1c' },
+  kasus: { w: 250, h: 66, c: '#0b7f7c' }, // use case
+  kelas: { w: 240, h: 0, c: '#1d4ed8' },
+};
+export const NAMA_BENTUK = Object.keys(BENTUK);
+
+export function ukuranSimpul(s) {
+  const b = BENTUK[s.bentuk] || BENTUK.proses;
+  const w = s.w || b.w;
+  const h = s.bentuk === 'kelas' ? 38 + ((s.atribut || []).length * 22 + 10) + ((s.operasi || []).length * 22 + 10) : s.h || b.h;
+  return { w, h, warna: s.warna || b.c };
+}
+
+function tepi(s, ke) {
+  const { w, h } = ukuranSimpul(s);
+  const dx = ke[0] - s.x || 1e-6;
+  const dy = ke[1] - s.y || 1e-6;
+  let t;
+  if (s.bentuk === 'kasus' || s.bentuk === 'bulat') t = 1 / Math.hypot(dx / (w / 2), dy / (h / 2));
+  else if (s.bentuk === 'keputusan') t = 1 / (Math.abs(dx) / (w / 2) + Math.abs(dy) / (h / 2));
+  else t = Math.min(w / 2 / Math.abs(dx), h / 2 / Math.abs(dy));
+  return [s.x + dx * t, s.y + dy * t];
+}
+
+function simpulBagan(s) {
+  const { w, h, warna } = ukuranSimpul(s);
+  const x = s.x - w / 2;
+  const y = s.y - h / 2;
+  const gaya = `class="bentuk" fill="${muda(warna, 0.12)}" stroke="${warna}" stroke-width="2.5"`;
+  const tengah = (teks, lw, th, cy, o = {}) => {
+    const t = muatTeks(teks, lw, th, o.besar || 20, 12, 1.2);
+    return teksSvg(s.x, cy - t.tinggi / 2, t.baris, t.ukuran, { anchor: 'middle', tebal: o.tebal || 600, jarak: 1.2 });
+  };
+  let isi = '';
+  if (s.bentuk === 'mulai') isi = `<rect ${gaya} x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}"/>${tengah(s.j, w - 24, h - 6, s.y)}`;
+  else if (s.bentuk === 'io') isi = `<polygon ${gaya} points="${x + 26},${y} ${x + w},${y} ${x + w - 26},${y + h} ${x},${y + h}"/>${tengah(s.j, w - 60, h - 8, s.y)}`;
+  else if (s.bentuk === 'keputusan') isi = `<polygon ${gaya} points="${s.x},${y} ${x + w},${s.y} ${s.x},${y + h} ${x},${s.y}"/>${tengah(s.j, w * 0.62, h * 0.56, s.y, { besar: 18 })}`;
+  else if (s.bentuk === 'entitas') isi = `<rect ${gaya} x="${x}" y="${y}" width="${w}" height="${h}" style="stroke-width:4"/>${tengah(s.j, w - 16, h - 10, s.y, { tebal: 800 })}`;
+  else if (s.bentuk === 'bulat') isi = `<ellipse ${gaya} cx="${s.x}" cy="${s.y}" rx="${w / 2}" ry="${h / 2}"/>${s.nomor ? `${teksSvg(s.x, y + 12, [String(s.nomor)], 16, { anchor: 'middle', tebal: 800, warna })}<line x1="${x + w * 0.14}" x2="${x + w * 0.86}" y1="${y + 38}" y2="${y + 38}" stroke="${warna}" stroke-width="2"/>` : ''}${tengah(s.j, w * 0.76, h * 0.46, s.y + (s.nomor ? 14 : 0), { besar: 19 })}`;
+  else if (s.bentuk === 'simpan') isi = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${muda(warna, 0.1)}"/><path class="bentuk" d="M${x + w} ${y}H${x}V${y + h}H${x + w}M${x + 48} ${y}V${y + h}" fill="none" stroke="${warna}" stroke-width="2.5"/>${teksSvg(x + 24, s.y - 10, [String(s.nomor || 'D')], 16, { anchor: 'middle', tebal: 800, warna })}${(() => { const t = muatTeks(s.j, w - 66, h - 8, 19, 12, 1.2); return teksSvg(x + 48 + (w - 48) / 2, s.y - t.tinggi / 2, t.baris, t.ukuran, { anchor: 'middle', tebal: 600, jarak: 1.2 }); })()}`;
+  else if (s.bentuk === 'aktor') isi = `<g class="bentuk" fill="none" stroke="${warna}" stroke-width="3" stroke-linecap="round"><circle cx="${s.x}" cy="${y + 14}" r="11"/><path d="M${s.x} ${y + 25}v28M${s.x - 22} ${y + 36}h44M${s.x} ${y + 53}l-18 22M${s.x} ${y + 53}l18 22"/></g>${tengah(s.j, w, 32, y + h - 16, { besar: 18, tebal: 700 })}`;
+  else if (s.bentuk === 'kasus') isi = `<ellipse ${gaya} cx="${s.x}" cy="${s.y}" rx="${w / 2}" ry="${h / 2}"/>${tengah(s.j, w * 0.78, h * 0.8, s.y, { besar: 18 })}`;
+  else if (s.bentuk === 'kelas') {
+    const a = s.atribut || [];
+    const o = s.operasi || [];
+    const yA = y + 38;
+    const yO = yA + a.length * 22 + 10;
+    isi = `<rect class="bentuk" x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff" stroke="${warna}" stroke-width="2.5"/><rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="36" fill="${muda(warna, 0.2)}"/><path d="M${x} ${yA}h${w}M${x} ${yO}h${w}" stroke="${warna}" stroke-width="2"/>${tengah(s.j, w - 14, 32, y + 19, { besar: 19, tebal: 800 })}${a.map((t, i) => teksSvg(x + 12, yA + 5 + i * 22, [t], muatTeks(t, w - 20, 22, 16, 12).ukuran)).join('')}${o.map((t, i) => teksSvg(x + 12, yO + 5 + i * 22, [t], muatTeks(t, w - 20, 22, 16, 12).ukuran)).join('')}`;
+  } else isi = `<rect ${gaya} x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${tengah(s.j, w - 18, h - 8, s.y)}`;
+  // Kotak tak terlihat sebagai bidang klik dan batas teks.
+  return `<g class="d-butir" ${s.l ? `data-l="${s.l}"` : ''} data-ket="${esc(s.k ? `${s.j}: ${s.k}` : s.j)}" tabindex="0"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" stroke="none"/>${isi}</g>`;
+}
+
+function garisBagan(g, peta) {
+  const a = peta[g.dari];
+  const b = peta[g.ke];
+  const lewat = g.lewat || [];
+  const titik = [tepi(a, lewat[0] || [b.x, b.y]), ...lewat, tepi(b, lewat[lewat.length - 1] || [a.x, a.y])];
+  const n = titik.length;
+  const l = g.l ? `data-l="${g.l}"` : '';
+  let out = `<g ${l}><polyline points="${titik.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${REDUP}" stroke-width="2.5" ${g.putus ? 'stroke-dasharray="9 7"' : ''}/>`;
+  const sudut = (p, q) => Math.atan2(q[1] - p[1], q[0] - p[0]);
+  if (g.panah !== false) {
+    const t = sudut(titik[n - 2], titik[n - 1]);
+    const [px, py] = titik[n - 1];
+    const u = (d) => `${(px - 13 * Math.cos(t + d)).toFixed(1)},${(py - 13 * Math.sin(t + d)).toFixed(1)}`;
+    out += `<polygon points="${px.toFixed(1)},${py.toFixed(1)} ${u(0.45)} ${u(-0.45)}" fill="${REDUP}"/>`;
+  }
+  if (g.ujung === 'komposisi') {
+    const t = sudut(titik[0], titik[1]);
+    const [px, py] = titik[0];
+    const q = (jauh, sisi) => `${(px + jauh * Math.cos(t) - sisi * Math.sin(t)).toFixed(1)},${(py + jauh * Math.sin(t) + sisi * Math.cos(t)).toFixed(1)}`;
+    out += `<polygon points="${q(0, 0)} ${q(12, 8)} ${q(24, 0)} ${q(12, -8)}" fill="${TINTA}"/>`;
+  }
+  // Angka multiplisitas di dekat ujung garis.
+  for (const [teks, p, q] of [[g.a, titik[0], titik[1]], [g.b, titik[n - 1], titik[n - 2]]]) {
+    if (!teks) continue;
+    const t = sudut(p, q);
+    out += teksSvg(p[0] + 30 * Math.cos(t) - 16 * Math.sin(t), p[1] + 30 * Math.sin(t) + 16 * Math.cos(t) - 10, [teks], 17, { anchor: 'middle', tebal: 700 });
+  }
+  if (g.label) {
+    let terpanjang = 0;
+    for (let i = 1; i < n - 1; i++) if (Math.hypot(titik[i + 1][0] - titik[i][0], titik[i + 1][1] - titik[i][1]) > Math.hypot(titik[terpanjang + 1][0] - titik[terpanjang][0], titik[terpanjang + 1][1] - titik[terpanjang][1])) terpanjang = i;
+    const [mx, my] = g.lt || [(titik[terpanjang][0] + titik[terpanjang + 1][0]) / 2, (titik[terpanjang][1] + titik[terpanjang + 1][1]) / 2];
+    const t = bungkus(g.label, g.lw || 160, 15);
+    const lw = Math.max(...t.map((s) => lebarTeks(s, 15))) + 12;
+    out += `<rect x="${mx - lw / 2}" y="${my - (t.length * 18) / 2 - 3}" width="${lw}" height="${t.length * 18 + 6}" rx="6" fill="#ffffff" opacity="0.95"/>${teksSvg(mx, my - (t.length * 18) / 2, t, 15, { anchor: 'middle', jarak: 1.2 })}`;
+  }
+  return `${out}</g>`;
+}
+
+function bagan(d) {
+  const peta = Object.fromEntries(d.simpul.map((s) => [s.id, s]));
+  const batas = (d.batas || []).map((b) => `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="14" fill="none" stroke="${REDUP}" stroke-width="2" stroke-dasharray="4 6"/>${teksSvg(b.x + b.w / 2, b.y + 8, [b.j], 18, { anchor: 'middle', tebal: 800, warna: REDUP })}`).join('');
+  return batas + (d.garis || []).map((g) => garisBagan(g, peta)).join('') + d.simpul.map(simpulBagan).join('');
+}
+
 // ---------- jenis diagram ----------
 const JENIS = {
+  bagan,
   // Proses berurutan; lebih dari 4 butir pada bidang sempit dibuat dua baris atau ke bawah.
   alur(d, w, h) {
     const n = d.butir.length;
@@ -319,7 +427,8 @@ export const JENIS_DIAGRAM = Object.keys(JENIS);
 export function diagramSvg(d, w, h, judul = '') {
   const f = JENIS[d.jenis];
   if (!f) throw new Error(`jenis diagram tidak dikenal: ${d.jenis}`);
-  return `<svg viewBox="-2 -2 ${w + 4} ${h + 4}" role="img" aria-label="${esc(judul || 'Diagram')}" preserveAspectRatio="xMidYMid meet">${f(d, w, h)}</svg>`;
+  const [lw, th] = d.ukuran || [w, h];
+  return `<svg viewBox="-2 -2 ${lw + 4} ${th + 4}" role="img" aria-label="${esc(judul || 'Diagram')}" preserveAspectRatio="xMidYMid meet">${f(d, lw, th)}</svg>`;
 }
 
 // Teks setara diagram (untuk mode baca di layar kecil dan pembaca layar).
@@ -328,6 +437,13 @@ export function butirDiagram(d) {
   if (d.jenis === 'matriks') return d.kotak;
   if (d.jenis === 'batang') return d.data.map((x) => ({ j: x.j, k: String(x.label ?? x.n) }));
   if (d.jenis === 'rantai') return [...(d.penopang || []).map((p) => (typeof p === 'string' ? { j: p } : p)), ...d.butir];
+  if (d.jenis === 'bagan') {
+    const nama = Object.fromEntries(d.simpul.map((s) => [s.id, s.j]));
+    return [
+      ...d.simpul.map((s) => ({ j: s.nomor ? `${s.nomor} ${s.j}` : s.j, k: s.k || [...(s.atribut || []), ...(s.operasi || [])].join(', ') })),
+      ...(d.garis || []).map((g) => ({ j: `${nama[g.dari]} → ${nama[g.ke]}`, k: [g.label, g.a && g.b ? `${g.a} ke ${g.b}` : ''].filter(Boolean).join(', ') })),
+    ];
+  }
   if (d.jenis === 'relasi') {
     const nama = Object.fromEntries(d.simpul.map((s) => [s.id, s.j]));
     return [...d.simpul, ...(d.garis || []).filter((g) => g[2]).map(([a, b, l]) => ({ j: `${nama[a]} → ${nama[b]}`, k: l }))];

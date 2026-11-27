@@ -206,7 +206,7 @@ function halamanBab(c, i) {
 <p class="crumb"><a href="/">${esc(NAMA_SITUS)}</a> / <a href="/belajar/${c.id}/">${esc(c.nama)}</a> / Bab ${b.bab}</p>
 <h1>Bab ${b.bab}: ${esc(b.judul)}</h1>
 <p class="lead">${esc(b.ringkasan || "")}</p>
-<a class="cta" href="${esc(aplikasi(c.id, b.bab))}">Kerjakan bab ini (perlu masuk)</a>
+${b.rps && b.rps.sifat === "utama" ? `<p class="kecil">Disampaikan pada minggu ${esc(b.rps.minggu.join(" dan "))} menurut rencana pembelajaran.</p>\n` : ""}<a class="cta" href="${esc(aplikasi(c.id, b.bab))}">Kerjakan bab ini (perlu masuk)</a>
 ${b.buku ? `<h2>Rujukan buku ajar</h2>\n<p>${esc(b.buku.teks)}${b.buku.halaman ? ", halaman " + esc(b.buku.halaman) : ""}.</p>` : ""}
 ${video ? `<h2>Video pendamping</h2>\n<ul class="plain">\n${video}\n</ul>` : ""}
 ${latihan.length ? `<h2>Yang akan kamu kerjakan</h2>\n<ul class="plain">\n${latihan.join("\n")}\n</ul>` : ""}

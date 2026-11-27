@@ -5,8 +5,8 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { htmlSlide, JENIS_SLIDE } from "../site/js/presentasi/slide.js";
-import { JENIS_DIAGRAM, NAMA_IKON, LATAR } from "../site/js/presentasi/svg.js";
+import { htmlSlide, JENIS_SLIDE, labelRps } from "../site/js/presentasi/slide.js";
+import { JENIS_DIAGRAM, NAMA_IKON, NAMA_BENTUK, LATAR, ukuranSimpul } from "../site/js/presentasi/svg.js";
 
 const situs = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const baca = (...p) => JSON.parse(readFileSync(join(situs, ...p), "utf8"));
@@ -17,7 +17,8 @@ if (process.argv[2] === "--cetak") {
   const k = baca("data", "matakuliah.json").find((x) => x.id === mk);
   const d = baca("data", "kuliah", mk, "presentasi", `bab-${nn(bab)}.json`);
   const css = readFileSync(join(situs, "css", "presentasi.css"), "utf8");
-  const isi = d.slide.map((s, i) => `<article class="pr-slide jenis-${s.jenis}"><div class="pr-isi">${htmlSlide(s, { mataKuliah: k.nama, bab: Number(bab), sumber: k.sumber })}</div><footer><span>${k.nama} · Bab ${bab}</span><span>${i + 1} / ${d.slide.length}</span></footer></article>`).join("");
+  const jadwal = labelRps(baca("data", "kuliah", mk, "materi.json").find((x) => x.bab === Number(bab)));
+  const isi = d.slide.map((s, i) => `<article class="pr-slide jenis-${s.jenis}"><div class="pr-isi">${htmlSlide(s, { mataKuliah: k.nama, bab: Number(bab), sumber: k.sumber, jadwal })}</div><footer><span>${k.nama} · Bab ${bab} · ${jadwal}</span><span>${i + 1} / ${d.slide.length}</span></footer></article>`).join("");
   writeFileSync(keluar, `<!doctype html><html lang="id"><head><meta charset="utf-8"><style>:root{--line:#dbe6e5}body{margin:0;font-family:"Segoe UI",sans-serif}${css}</style></head><body class="pr-cetak"><div class="layout"><div class="pr pr-baca pr-offline"><div class="pr-panggung"><div class="pr-skala">${isi.replace(/<div class="pr-aksi">.*?<\/div>/g, "").replace(/ hidden>/g, ">")}</div></div></div></div></body></html>`);
   console.log("ditulis", keluar);
   process.exit(0);
@@ -30,6 +31,18 @@ const daftarTeks = (v, min = 1) => Array.isArray(v) && v.length >= min && v.ever
 
 function cekDiagram(w, g) {
   if (!g || !JENIS_DIAGRAM.includes(g.jenis)) return salah(w, `jenis diagram tidak dikenal: ${g && g.jenis}`);
+  if (g.jenis === "bagan") {
+    if (!Array.isArray(g.ukuran) || !Array.isArray(g.simpul) || g.simpul.length < 2 || g.simpul.length > 16) return salah(w, "bagan butuh ukuran dan 2..16 simpul");
+    const id = new Set(g.simpul.map((s) => s.id));
+    if (id.size !== g.simpul.length) salah(w, "id simpul bagan harus unik");
+    for (const s of g.simpul) {
+      if (!NAMA_BENTUK.includes(s.bentuk) || !teks(s.j)) salah(w, `simpul tidak sah: ${s.id}`);
+      const u = ukuranSimpul(s);
+      if (!(s.x - u.w / 2 >= 0 && s.x + u.w / 2 <= g.ukuran[0] && s.y - u.h / 2 >= 0 && s.y + u.h / 2 <= g.ukuran[1])) salah(w, `simpul ${s.id} keluar bidang (tinggi ${u.h})`);
+    }
+    for (const x of g.garis || []) if (!id.has(x.dari) || !id.has(x.ke)) salah(w, `garis menunjuk simpul yang tidak ada: ${x.dari}, ${x.ke}`);
+    return;
+  }
   const butir = g.jenis === "matriks" ? g.kotak : g.jenis === "banding" ? g.kolom : g.jenis === "batang" ? g.data : g.jenis === "relasi" ? g.simpul : g.butir;
   if (!Array.isArray(butir) || butir.length < 2 || butir.some((b) => !teks(b.j))) salah(w, "butir diagram minimal 2 dan berjudul");
   else {
@@ -91,6 +104,8 @@ for (const k of baca("data", "matakuliah.json").filter((x) => x.presentasi === t
     if (!existsSync(join(situs, "data", "kuliah", k.id, "presentasi", `bab-${nn(m.bab)}.json`))) { salah(w0, "berkas tidak ada"); continue; }
     const d = baca("data", "kuliah", k.id, "presentasi", `bab-${nn(m.bab)}.json`);
     if (d.bab !== m.bab) salah(w0, "kolom bab tidak cocok");
+    const r = m.rps;
+    if (!r || !["utama", "pendukung", "pengayaan"].includes(r.sifat) || !Array.isArray(r.minggu) || (r.sifat !== "pengayaan" && !r.minggu.length) || r.minggu.some((x) => !(x >= 1 && x <= 16))) salah(w0, "materi.json: kolom rps tidak sah");
     if (!Array.isArray(d.slide) || d.slide.length < 12) { salah(w0, "minimal 12 slide"); continue; }
     d.slide.forEach((s, i) => {
       const w = `${w0} slide ${i + 1}`;
@@ -98,7 +113,7 @@ for (const k of baca("data", "matakuliah.json").filter((x) => x.presentasi === t
       cekSlide(w, s);
       if (gagal !== sebelum) return;
       try {
-        const h = htmlSlide(s, { mataKuliah: k.nama, bab: m.bab, sumber: k.sumber });
+        const h = htmlSlide(s, { mataKuliah: k.nama, bab: m.bab, sumber: k.sumber, jadwal: labelRps(m) });
         if (/undefined|NaN|\[object/.test(h)) salah(w, "hasil gambar memuat undefined, NaN, atau [object]");
       } catch (e) {
         salah(w, `gagal digambar: ${e.message}`);

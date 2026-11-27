@@ -1,0 +1,28 @@
+{
+ "bab": 15,
+ "jenis": "konsep",
+ "judul": "Menemukan di mana pesanan hilang",
+ "soal": [
+  "Pesanan toko CV Sumber Barokah beberapa kali tidak sampai ke gudang. Sebelum ada aplikasi apa pun, analisis dan gambarkan prosesnya.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Materi bergambar Bab 15 (Minggu 11 menurut RPS)", "Valacich & George, Modern Systems Analysis and Design (tercantum di RPS)", "Buku ajar Bab I (sistem) dan Bab VI (rancangan data) sebagai bekal"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Tanyakan tiap diagram menjawab pertanyaan apa: urutan langkah, aliran data, atau siapa melakukan apa."},
+  {"jenis": "buku", "isi": "Topik ini tidak ada di buku ajar; bacalah rujukan yang tercantum di RPS, dan Bab I untuk konsep sistem."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 15, terutama slide simbol flowchart, aturan DFD, dan use case."}
+ ],
+ "butir": [
+  {"tipe": "pilgan", "tanya": "Pernyataan masalah yang paling terukur adalah...", "opsi": ["Pesanan sering hilang", "Admin kurang teliti", "6 dari 40 pesanan telepon selama 3 hari tidak tercatat pada hari yang sama", "Kita butuh aplikasi modern"], "benar": 2, "penjelasan": "Ada jumlah, penyebut, rentang waktu, dan kejadian yang bisa diperiksa."},
+  {"tipe": "banyak", "tanya": "Mana yang membuat observasi menjadi terukur?", "opsi": ["Menentukan apa yang dihitung sebelum mengamati", "Mencatat jam tiap kejadian", "Mengamati pada rentang waktu yang ditetapkan", "Menyimpulkan dari kesan sekilas", "Menebak angka dari cerita satu orang"], "benar": [0, 1, 2], "penjelasan": "Kesan dan tebakan tidak bisa menjadi pembanding."},
+  {"tipe": "seret", "tanya": "Pilah kebutuhan berikut.", "wadah": [{"id": "f", "nama": "Fungsional"}, {"id": "n", "nama": "Non-fungsional"}], "butir": [{"teks": "Admin dapat mencatat pesanan baru", "wadah": "f"}, {"teks": "Sistem membuat surat jalan", "wadah": "f"}, {"teks": "Pemilik dapat melihat laporan harian", "wadah": "f"}, {"teks": "Sisa stok tampil dalam 5 detik", "wadah": "n"}, {"teks": "Hanya admin yang boleh mengubah pesanan", "wadah": "n"}, {"teks": "Cadangan data dibuat setiap hari", "wadah": "n"}], "penjelasan": "Fungsional: apa yang dilakukan sistem. Non-fungsional: mutu dan batasannya."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan simbol flowchart dengan gunanya.", "pasangan": [["Oval", "Mulai atau selesai"], ["Jajar genjang", "Masukan atau keluaran"], ["Persegi panjang", "Proses"], ["Belah ketupat", "Keputusan bercabang"]], "penjelasan": "Garis panah menunjukkan arah alurnya."},
+  {"tipe": "urutkan", "tanya": "Urutkan alur pencatatan pesanan yang stoknya cukup.", "langkah": ["Terima pesanan toko", "Catat pesanan dan jamnya", "Periksa apakah stok cukup", "Buat surat jalan", "Serahkan ke gudang"], "penjelasan": "Pesanan dicatat dulu supaya tidak hilang, baru stok diperiksa."},
+  {"tipe": "banyak", "tanya": "Mana yang melanggar aturan DFD? Pilih semua.", "opsi": ["Entitas luar mengirim data langsung ke simpanan", "Proses punya data keluar tetapi tidak punya data masuk", "Simpanan mengalirkan data langsung ke simpanan lain", "Proses menerima data pesanan dan mengeluarkan surat jalan", "Garis aliran data diberi nama data"], "benar": [0, 1, 2], "penjelasan": "Data harus melewati proses, dan tiap proses punya masukan serta keluaran."},
+  {"tipe": "pilgan", "tanya": "Diagram konteks (level 0) berisi...", "opsi": ["Seluruh tabel basis data", "Satu proses yang mewakili sistem beserta entitas luar dan aliran datanya", "Urutan kode program", "Daftar kelas dan atributnya"], "benar": 1, "penjelasan": "Rinciannya baru dipecah pada level 1."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan pertanyaan dengan diagram yang paling menjawabnya.", "pasangan": [["Siapa memakai fungsi apa?", "UML use case"], ["Data mengalir dari mana ke mana?", "DFD"], ["Langkah dan cabang keputusannya apa?", "Flowchart"], ["Data apa saja dan bagaimana hubungannya?", "UML class"]], "penjelasan": "Pilih diagram dari pertanyaannya."},
+  {"tipe": "pilgan", "tanya": "Pada class diagram, hubungan Pelanggan 1 ke 0..* Pesanan berarti...", "opsi": ["Satu pesanan dimiliki banyak pelanggan", "Satu pelanggan boleh belum punya pesanan atau punya banyak; tiap pesanan milik satu pelanggan", "Setiap pelanggan wajib punya tepat satu pesanan", "Pesanan tidak berhubungan dengan pelanggan"], "benar": 1, "penjelasan": "0..* berarti nol atau lebih."},
+  {"tipe": "banyak", "tanya": "Teknik menggali kebutuhan dan titik butanya yang tepat?", "opsi": ["Wawancara: orang bisa menjawab cara ideal, bukan kenyataan", "Observasi: orang bisa bekerja lebih rapi saat diamati", "Telaah dokumen: formulir bisa saja sudah tidak dipakai", "Kuesioner: selalu bebas dari pengaruh susunan pertanyaan", "Satu teknik saja selalu cukup"], "benar": [0, 1, 2], "penjelasan": "Gabungkan teknik supaya titik buta saling tertutup."}
+ ]
+}

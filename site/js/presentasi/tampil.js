@@ -1,6 +1,6 @@
 // Penayang materi presentasi (#k/<mk>/presentasi/bab-N): mode tayang untuk dibagikan di layar (panah, layar penuh, daftar
 // slide, muncul bertahap), mode baca untuk peserta, dan unduhan PDF (lewat cetak browser) atau HTML yang bisa dibuka offline.
-import { htmlSlide, judulSlide } from './slide.js';
+import { htmlSlide, judulSlide, labelRps } from './slide.js';
 import { esc } from './svg.js';
 
 let lepas = () => {};
@@ -25,17 +25,18 @@ export async function renderPresentasi(main, kuliah, bab) {
     root.innerHTML = `<section class="card"><h2>Materi presentasi belum tersedia</h2><a class="btn btn-primary" href="${kembali}">Kembali ke bab</a></section>`;
     return;
   }
-  const konteks = { mataKuliah: kuliah.nama, bab, sumber: kuliah.sumber };
+  const jadwal = labelRps(m);
+  const konteks = { mataKuliah: kuliah.nama, bab, sumber: kuliah.sumber, jadwal };
   const slides = data.slide;
   const n = slides.length;
-  const buat = (s, i) => `<article class="pr-slide jenis-${s.jenis}" data-i="${i}" aria-label="Slide ${i + 1} dari ${n}: ${esc(judulSlide(s))}"><div class="pr-isi">${htmlSlide(s, konteks)}</div><footer><span>${esc(kuliah.nama)} · Bab ${bab}</span><span>${i + 1} / ${n}</span></footer></article>`;
+  const buat = (s, i) => `<article class="pr-slide jenis-${s.jenis}" data-i="${i}" aria-label="Slide ${i + 1} dari ${n}: ${esc(judulSlide(s))}"><div class="pr-isi">${htmlSlide(s, konteks)}</div><footer><span>${esc(kuliah.nama)} · Bab ${bab}${jadwal ? ` · ${esc(jadwal)}` : ''}</span><span>${i + 1} / ${n}</span></footer></article>`;
 
   root.innerHTML = `
     <div class="pr-bilah">
       <a class="btn btn-sm btn-ghost" href="${kembali}">← Bab ${bab}</a>
       <strong class="pr-judul">${esc(m ? m.judul : data.judul)}</strong>
       <span class="pr-alat">
-        <select class="pr-pilih-bab" aria-label="Pindah ke bab lain">${kuliah.materi.map((x) => `<option value="${x.bab}" ${x.bab === bab ? 'selected' : ''}>Bab ${x.bab}</option>`).join('')}</select>
+        <select class="pr-pilih-bab" aria-label="Pindah ke bab lain">${kuliah.materi.map((x) => `<option value="${x.bab}" ${x.bab === bab ? 'selected' : ''}>Bab ${x.bab}${x.rps && x.rps.sifat === 'utama' ? ` · Minggu ${x.rps.minggu.join(', ')}` : ''}</option>`).join('')}</select>
         <button type="button" class="btn btn-sm" data-mode>Mode baca</button>
         <button type="button" class="btn btn-sm" data-pdf>Unduh PDF</button>
         <button type="button" class="btn btn-sm" data-html>Unduh offline</button>

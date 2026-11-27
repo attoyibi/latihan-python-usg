@@ -37,7 +37,7 @@ Untuk peserta: **Mode baca** (otomatis di ponsel), **Unduh PDF** (jendela cetak 
 | `pilah` | tanya, wadah[2-4], kartu[[teks, indeks wadah]] (4-8) |
 | `salah` | pasangan[[keliru, perbaikan]] |
 | `diskusi` | tanya[], menit |
-| `sumber` | bagian |
+| `sumber` | bagian; untuk topik di luar buku: `luarBuku: true`, `rujukan[]` |
 
 Jenis diagram (`gambar.jenis`): `alur`, `tangga`, `siklus`, `lapisan`, `piramida`, `hub`, `banding`, `matriks`, `rantai`,
 `batang`, `relasi`. Butir: `{ "j": judul, "k": keterangan, "ikon": nama }`.
@@ -53,3 +53,12 @@ node tools/uji_presentasi.mjs
 
 Tata letak (teks terpotong atau keluar kotak) diperiksa di browser: jalankan `python tools/server_uji.py`, buka satu halaman
 presentasi, muat `/__alat/periksa_tata_presentasi.js`, lalu panggil `periksaTata()` di console.
+
+Diagram `bagan` (flowchart, DFD, UML): `ukuran` [lebar, tinggi], `simpul[{id, x, y (titik tengah), bentuk, j, ...}]`,
+`garis[{dari, ke, label, lewat, panah, putus, ujung: "komposisi", a, b}]`, `batas[]`. Bentuk: mulai, io, proses,
+keputusan, entitas, bulat, simpan, aktor, kasus, kelas.
+
+## Tanda minggu RPS
+
+Kolom `rps` pada tiap bab di `materi.json`: `{"minggu": [11], "sifat": "utama"}`; sifat lain: `pendukung`, `pengayaan`
+(minggu dikosongkan). Tandanya muncul di halaman bab, daftar jadwal mata kuliah, sampul dan kaki slide, serta unduhan.

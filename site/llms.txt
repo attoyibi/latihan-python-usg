@@ -64,6 +64,8 @@ Bagaimana organisasi mengubah data menjadi keputusan: komponen, jenis, teknologi
 - [Bab 12: Perencanaan Strategi Bisnis dan TI](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-12/): Rencana lawan daftar keinginan, sasaran terukur, portofolio, lembar nilai, biaya total kepemilikan, dan peta jalan.
 - [Bab 13: Keselarasan dan Penerapan Sistem Informasi](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-13/): Tiga bentuk kegagalan, enam pemeriksaan keselarasan, sebab penolakan, faktor keberhasilan, perpindahan, dan pemeriksaan pemakaian.
 - [Bab 14: Tren Teknologi dan TI Global](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-14/): Menilai teknologi baru, lima teknologi, kecerdasan buatan di meja kerja, bekerja lintas negara, presentasi, dan portofolio.
+- [Bab 15: Analisis dan Perancangan Sistem (materi tambahan)](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-15/): Merumuskan masalah dari pengamatan terukur, menggali kebutuhan, lalu menggambar flowchart, DFD, dan diagram UML.
+- [Bab 16: Studi Kasus Metode Pengembangan Sistem (materi tambahan)](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-16/): Memilih waterfall, prototipe, atau agile dari keadaan kasus, lalu menjalankan tahap analisis dan perancangan dalam kelompok.
 
 ## Pembuat
 
