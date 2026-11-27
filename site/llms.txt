@@ -45,6 +45,26 @@ Konsep kelas, objek, pewarisan, dan polimorfisme dengan Java.
 - [Bab 14: Pengantar design pattern](https://latihan-usg.vercel.app/belajar/pbo-java/bab-14/): Pola desain adalah resep yang sudah teruji. Singleton menjamin satu instance, Factory Method memusatkan pembuatan objek, MVC memisahkan data, tampilan, dan pengendali.
 - [Bab 15: Integrasi konsep dalam proyek](https://latihan-usg.vercel.app/belajar/pbo-java/bab-15/): Semua konsep Bab I sampai XIV dirakit menjadi satu aplikasi SIP-USG utuh lengkap dengan dokumentasi dan demonstrasi.
 
+## Konsep Sistem Informasi (Teori)
+
+Bagaimana organisasi mengubah data menjadi keputusan: komponen, jenis, teknologi, keamanan, etika, dan strategi sistem informasi. Tanpa kode.
+
+- [Ringkasan mata kuliah](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/)
+- [Bab 1: Dari Kejadian Menjadi Keputusan: Fondasi Sistem Informasi](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-01/): Membedakan data, informasi, dan pengetahuan; membongkar sistem menjadi masukan, proses, keluaran, umpan balik; mengenal lima komponen dan kualitas informasi.
+- [Bab 2: Dari Satu Meja ke Seluruh Organisasi](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-02/): Tingkat keputusan, jenis sistem informasi (TPS, MIS, DSS, EIS), sekat antar bagian, empat tingkat perubahan, dan bisnis digital.
+- [Bab 3: Barang yang Laku Belum Tentu Menguntungkan](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-03/): Margin, perputaran, modal mengendap, rantai nilai, lima kekuatan persaingan, cara bersaing, dan umur keunggulan.
+- [Bab 4: Perangkat Keras: Mulai dari Pekerjaan](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-04/): Beban kerja, leher botol, klien dan peladen, milik atau sewa, cadangan, dan usulan perangkat yang bisa dipertanggungjawabkan.
+- [Bab 5: Perangkat Lunak: Apa yang Sebenarnya Dibeli](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-05/): Tiga lapis perangkat lunak, yang ditambahkan aplikasi, beli-sewa-bangun, lisensi, titik bocor penerapan, dan uji coba.
+- [Bab 6: Manajemen Data dan Basis Data](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-06/): Penyakit berkas datar, tabel saling menunjuk, DBMS, data acuan dan transaksi, gudang data, dan mutu data.
+- [Bab 7: Jaringan dan Telekomunikasi](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-07/): Perjalanan data, kecepatan, jeda, keandalan, lingkup jaringan, nirkabel dan seluler, serta kesiapan saat sambungan putus.
+- [Bab 8: E-Business dan E-Commerce](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-08/): Beban yang berpindah ke sistem, model hubungan, sumber pendapatan, enam bagian penjualan daring, pilihan saluran, dan rencana bertahap.
+- [Bab 9: Keamanan Sistem Informasi](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-09/): Tiga sifat yang dilindungi, ancaman, pengendalian berlapis, tanggap insiden, akses yang pantas, dan penilaian risiko.
+- [Bab 10: Isu Sosial dan Etika](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-10/): Pemakaian ulang data, keputusan oleh sistem, perubahan pekerjaan, rantai tanggung jawab, dan telaah etika.
+- [Bab 11: Business Intelligence dan Sistem Pendukung Keputusan](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-11/): Empat tingkat pertanyaan, jalan sebuah angka, papan angka dengan ambang, dan perbandingan pilihan.
+- [Bab 12: Perencanaan Strategi Bisnis dan TI](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-12/): Rencana lawan daftar keinginan, sasaran terukur, portofolio, lembar nilai, biaya total kepemilikan, dan peta jalan.
+- [Bab 13: Keselarasan dan Penerapan Sistem Informasi](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-13/): Tiga bentuk kegagalan, enam pemeriksaan keselarasan, sebab penolakan, faktor keberhasilan, perpindahan, dan pemeriksaan pemakaian.
+- [Bab 14: Tren Teknologi dan TI Global](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-14/): Menilai teknologi baru, lima teknologi, kecerdasan buatan di meja kerja, bekerja lintas negara, presentasi, dan portofolio.
+
 ## Pembuat
 
 - [Muchson](https://muchson.web.id/)

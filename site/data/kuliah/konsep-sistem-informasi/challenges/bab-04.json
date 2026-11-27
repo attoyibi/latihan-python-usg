@@ -1,0 +1,28 @@
+{
+ "bab": 4,
+ "jenis": "konsep",
+ "judul": "Peladen Rp47,5 juta atau berkas bersama?",
+ "soal": [
+  "Penjual menawarkan peladen Rp47.500.000 kepada CV Sumber Barokah, padahal yang akan melihat layar stok hanya empat orang. Putuskan memakai konsep Bab 4.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Buku Bab IV bagian B dan C (beban kerja, empat bagian, leher botol)", "Buku Bab IV bagian D dan E (klien-peladen, milik atau sewa)", "Buku Bab IV bagian F (cadangan, RTO, RPO, umur pakai)"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Mulai dari pekerjaannya: berapa pemakai bersamaan, berapa kejadian pada jam tersibuk, dan apa akibatnya kalau perangkat mati."},
+  {"jenis": "buku", "isi": "Bab IV bagian B memuat lima pertanyaan beban kerja; bagian C leher botol."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 4, terutama slide empat bagian komputer."}
+ ],
+ "butir": [
+  {"tipe": "banyak", "tanya": "Mana yang termasuk pertanyaan beban kerja sebelum memilih perangkat?", "opsi": ["Berapa pemakai bersamaan?", "Berapa kejadian pada jam tersibuk?", "Merek apa yang sedang diskon?", "Berapa lama hasil boleh ditunggu?", "Apa akibatnya kalau perangkat mati?", "Berapa spesifikasi tertinggi yang tersedia di toko?"], "benar": [0, 1, 3, 4], "penjelasan": "Yang kelima: seberapa besar data sekali jalan. Merek dan diskon bukan beban kerja."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan bagian komputer dengan padanannya di dapur warung.", "pasangan": [["Pemroses (CPU)", "Juru masak"], ["Memori kerja (RAM)", "Meja kerja"], ["Penyimpanan", "Lemari bahan"], ["Jalur masuk keluar", "Pintu dapur"]], "penjelasan": "Empat penyebab lambat, empat perbaikan berbeda."},
+  {"tipe": "pilgan", "tanya": "Berkas kecil terbuka seketika, tetapi begitu rekap 26.000 baris dibuka seluruh komputer terasa berat. Dugaan leher botol yang paling masuk akal adalah...", "opsi": ["Memori kerja", "Pintu jaringan", "Monitor", "Papan ketik"], "benar": 0, "penjelasan": "Gejala seluruh komputer ikut berat saat berkas besar terbuka khas kekurangan memori."},
+  {"tipe": "urutkan", "tanya": "Urutkan cara mendiagnosis keluhan \"komputer saya lambat\".", "langkah": ["Ubah keluhan menjadi pertanyaan yang bisa diamati", "Cari perubahan yang terjadi bersamaan", "Cocokkan gejala dengan empat bagian", "Uji dengan pengelola tugas", "Pilih perbaikan termurah lebih dulu"], "penjelasan": "Perangkat jarang melambat sendiri; yang berubah biasanya bebannya."},
+  {"tipe": "pilgan", "tanya": "Kalimat yang paling tepat tentang klien dan peladen adalah...", "opsi": ["Peladen selalu perangkat khusus berharga mahal", "Keduanya adalah peran: yang satu melayani, yang lain meminta", "Klien selalu berupa ponsel", "Komputer biasa tidak mungkin menjadi peladen"], "benar": 1, "penjelasan": "Komputer biasa yang menyimpan berkas bersama sudah berperan sebagai peladen."},
+  {"tipe": "banyak", "tanya": "Apa yang harus masuk hitungan biaya kepemilikan tiga tahun perangkat milik sendiri?", "opsi": ["Harga beli dan pemasangan", "Listrik", "Waktu orang untuk merawat", "Penggantian bagian yang aus", "Hanya harga yang tertulis di penawaran", "Potongan harga yang pernah ditawarkan penjual lain"], "benar": [0, 1, 2, 3], "penjelasan": "Membandingkan harga beli langsung dengan sewa bulanan adalah kesalahan yang paling sering."},
+  {"tipe": "pilgan", "tanya": "Pilihan A: beli Rp12.000.000, listrik Rp60.000 dan perawatan Rp50.000 per bulan, ganti penyimpanan Rp2.000.000. Pilihan B: sewa Rp450.000 per bulan. Biaya tiga tahun keduanya adalah...", "opsi": ["A Rp17.960.000, B Rp16.200.000", "A Rp14.000.000, B Rp16.200.000", "A Rp12.000.000, B Rp450.000", "A Rp17.960.000, B Rp5.400.000"], "benar": 0, "penjelasan": "A = 12.000.000 + 36 x 110.000 + 2.000.000 = 17.960.000. B = 36 x 450.000 = 16.200.000."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan istilah pemulihan.", "pasangan": [["RTO", "Batas lama layanan boleh berhenti"], ["RPO", "Batas data terakhir yang boleh hilang"], ["Cadangan (backup)", "Salinan terpisah untuk dikembalikan"], ["Ketersediaan", "Bagian waktu layanan bisa dipakai"]], "penjelasan": "Dua angka RTO dan RPO menentukan tingkat kesiapan yang diperlukan."},
+  {"tipe": "banyak", "tanya": "Cadangan mana yang BELUM aman?", "opsi": ["Salinan di penyimpanan kedua pada komputer yang sama", "Penyimpanan luar yang selalu tercolok", "Cadangan yang belum pernah dicoba dikembalikan", "Dua salinan, satu di antaranya di tempat berbeda dan diuji berkala", "Salinan harian di penyimpanan terpisah yang rutin diuji pengembaliannya"], "benar": [0, 1, 2], "penjelasan": "Cadangan harus terpisah dari hal yang bisa merusak aslinya, dan pengembaliannya diuji."},
+  {"tipe": "pilgan", "tanya": "Sebelum komputer bekas kantor dijual atau disumbangkan, yang wajib dilakukan adalah...", "opsi": ["Mengosongkan tempat sampah saja", "Penghapusan menyeluruh atau pemusnahan penyimpanan, disertai catatan", "Mengganti latar layar", "Mencabut kabel jaringan"], "benar": 1, "penjelasan": "Menghapus berkas biasa tidak menghilangkan data. Kewajiban pelindungan data pribadi tetap berlaku."}
+ ]
+}

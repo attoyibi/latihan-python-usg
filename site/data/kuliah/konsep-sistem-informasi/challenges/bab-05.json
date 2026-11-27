@@ -1,0 +1,28 @@
+{
+ "bab": 5,
+ "jenis": "konsep",
+ "judul": "Tiga tawaran di meja Bu Har",
+ "soal": [
+  "Ada aplikasi berlangganan, tawaran keponakan membuatkan aplikasi, dan pilihan tidak mengganti apa pun. Bantu CV Sumber Barokah memakai konsep Bab 5.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Buku Bab V bagian B dan C (tiga lapis, yang ditambahkan aplikasi)", "Buku Bab V bagian D dan E (beli, sewa, bangun; lisensi)", "Buku Bab V bagian F (titik bocor, uji coba dengan bukti)"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Pikirkan pekerjaan yang harus bisa diselesaikan, bukan daftar fitur. Tanyakan juga siapa yang merawat bertahun-tahun kemudian."},
+  {"jenis": "buku", "isi": "Bab V bagian C sampai F."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 5, terutama slide beli, sewa, atau bangun."}
+ ],
+ "butir": [
+  {"tipe": "seret", "tanya": "Pilah menurut lapisannya.", "wadah": [{"id": "os", "nama": "Sistem operasi"}, {"id": "sis", "nama": "Perangkat lunak sistem lain"}, {"id": "app", "nama": "Aplikasi"}], "butir": [{"teks": "Windows atau Android", "wadah": "os"}, {"teks": "Penggerak (driver) pencetak struk", "wadah": "sis"}, {"teks": "Pengelola basis data", "wadah": "sis"}, {"teks": "Aplikasi kasir", "wadah": "app"}, {"teks": "Spreadsheet", "wadah": "app"}], "penjelasan": "Memilah persoalan ke lapisan yang tepat menentukan siapa yang menanganinya."},
+  {"tipe": "banyak", "tanya": "Empat hal tak terlihat yang bisa ditambahkan aplikasi dibanding berkas bersama adalah...", "opsi": ["Aturan yang dipaksakan", "Hak akses berbeda per orang", "Jejak perubahan", "Melayani banyak orang tanpa saling menimpa", "Warna tampilan yang lebih cerah", "Menjamin semua isian pasti sesuai kenyataan di rak"], "benar": [0, 1, 2, 3], "penjelasan": "Bedanya bukan pada tampilan."},
+  {"tipe": "pilgan", "tanya": "Mana kebutuhan yang paling bisa diuji?", "opsi": ["Harus ada validasi data", "Harus modern dan mudah", "Kepala penjualan bisa menemukan siapa yang mengubah stok barang tertentu dalam waktu kurang dari 2 menit", "Harus punya banyak fitur"], "benar": 2, "penjelasan": "Kebutuhan ditulis sebagai pekerjaan yang bisa diselesaikan dan diukur."},
+  {"tipe": "pilgan", "tanya": "Keponakan menawarkan membuatkan aplikasi gratis. Pertanyaan terpenting sebelum menerima adalah...", "opsi": ["Bahasa pemrograman apa yang dipakai?", "Siapa yang akan memperbaiki dan merawatnya bertahun-tahun?", "Bisa selesai berapa hari?", "Apakah ikonnya menarik?"], "benar": 1, "penjelasan": "Membangun hanya sebagian kecil pekerjaan. Tanpa perawat, jalan bangun sendiri bukan pilihan yang sah."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan jenis lisensi dengan cirinya.", "pasangan": [["Berbayar tertutup", "Jumlah pemasangan dibatasi, kode tidak dibuka"], ["Berlangganan", "Hak pakai berhenti saat pembayaran berhenti"], ["Sumber terbuka", "Kode dibuka, boleh diubah dengan syarat tertentu"], ["Gratis untuk pribadi", "Tidak boleh untuk keperluan usaha"]], "penjelasan": "Jenis gratis untuk pribadi paling sering dilanggar di kantor tanpa disadari."},
+  {"tipe": "banyak", "tanya": "Mana yang benar tentang lisensi di organisasi?", "opsi": ["Tanggung jawab menempel pada organisasi", "Bukti lisensi harus bisa ditunjukkan", "Sumber terbuka berarti bebas dari semua syarat", "Daftar perangkat lunak terpasang beserta dasar lisensinya layak disusun", "Staf yang memasang menanggung sendiri seluruh akibatnya"], "benar": [0, 1, 3], "penjelasan": "Sumber terbuka tetap punya syarat menurut jenisnya."},
+  {"tipe": "urutkan", "tanya": "Urutkan lima titik tempat penerapan aplikasi biasa bocor, mengikuti alur penerapan.", "langkah": ["Kebutuhan tidak ditulis", "Data awal tidak siap", "Cara kerja tidak disesuaikan", "Orang tidak dibekali", "Tidak ada yang memeriksa pemakaian"], "penjelasan": "Setiap titik bisa dikenali dan ditambal sejak awal."},
+  {"tipe": "pilgan", "tanya": "Petugas gudang tetap memakai buku tulis. Tindakan pertama yang tepat adalah...", "opsi": ["Memberi teguran", "Mengamati alurnya: berapa layar dan berapa lama dibanding cara lama", "Menambah pelatihan yang sama", "Mengganti petugas"], "benar": 1, "penjelasan": "Penolakan sering reaksi masuk akal terhadap sesuatu yang benar-benar lebih merepotkan."},
+  {"tipe": "pilgan", "tanya": "Ukuran keberhasilan penerapan yang paling dipercaya orang lapangan adalah...", "opsi": ["Jumlah fitur terpasang", "Nilai kepuasan saat pelatihan", "Bagian transaksi yang benar-benar masuk lewat aplikasi", "Harga langganan yang murah"], "benar": 2, "penjelasan": "Di bawah sekitar 80 persen pada minggu keempat menandakan ada titik bocor."},
+  {"tipe": "banyak", "tanya": "Apa yang sebaiknya dilakukan saat uji coba dua calon aplikasi?", "opsi": ["Memakai data sungguhan termasuk yang berantakan", "Menjalankan tugas yang sama sambil mengukur waktu", "Menguji mengeluarkan seluruh data", "Cukup menonton peragaan penjual", "Merapikan dulu semua data agar peragaan terlihat lancar"], "benar": [0, 1, 2], "penjelasan": "Pilih dari hasil mencoba, bukan dari brosur."}
+ ]
+}

@@ -3,7 +3,7 @@
 import { h } from "./dom.js";
 import * as Auth from "./auth.js";
 import { ambilSemua } from "./rekap.js";
-import { KOLOM } from "./laporan.js";
+import { kolomUntuk } from "./laporan.js";
 import { RUBRIK, susunDaftar, saringDaftar, validasiRubrik, csvPenilaian } from "./penilaian.js";
 
 let cache = null; // { cid, laporan, penilaian }
@@ -47,7 +47,7 @@ export async function render({ main, kepala, kuliah, unduh, peserta }) {
     }
   }
   const ulang = () => render({ main, kepala, kuliah, unduh, peserta });
-  const daftarSemua = susunDaftar({ laporan: cache.laporan, peserta, penilaian: cache.penilaian });
+  const daftarSemua = susunDaftar({ laporan: cache.laporan, peserta, penilaian: cache.penilaian, materi: kuliah.materi });
   const daftar = saringDaftar(daftarSemua, saring);
   const belum = daftarSemua.filter((x) => !x.dinilai).length;
 
@@ -88,7 +88,7 @@ export async function render({ main, kepala, kuliah, unduh, peserta }) {
       h("td", {}, String(r.menit)),
       h("td", { class: "muted" }, r.diekspor ? waktu(r.diekspor) : "belum"),
       h("td", {}, x.dinilai ? x.rata + " / 4" : h("span", { class: "muted" }, "belum dinilai")),
-      h("td", {}, h("button", { type: "button", class: "btn btn-sm", onclick: () => bukaNilai(x, ulang) }, x.dinilai ? "Baca dan ubah nilai" : "Baca dan nilai"))
+      h("td", {}, h("button", { type: "button", class: "btn btn-sm", onclick: () => bukaNilai(x, ulang, kolomUntuk(kuliah.materi.find((m) => m.bab === x.laporan.bab))) }, x.dinilai ? "Baca dan ubah nilai" : "Baca dan nilai"))
     );
   });
 
@@ -107,7 +107,7 @@ export async function render({ main, kepala, kuliah, unduh, peserta }) {
   );
 }
 
-function bukaNilai(x, ulang) {
+function bukaNilai(x, ulang, kolom) {
   const client = Auth.getClient();
   const dlg = h("dialog", { class: "putar", "aria-label": "Baca dan nilai laporan" });
   document.body.append(dlg);
@@ -147,7 +147,7 @@ function bukaNilai(x, ulang) {
   dlg.append(
     h("h3", {}, x.peserta.nama + ", bab " + l.bab),
     h("p", { class: "muted" }, "NIM " + (x.peserta.nim || "-") + ", kelas " + (x.peserta.kelas || "-") + ". Kode verifikasi " + (l.kode_verifikasi || "-") + ". " + r.terisi + " dari " + r.total + " kolom memadai, " + r.karakter + " karakter, " + (r.rasioKetik === null ? "" : Math.round(r.rasioKetik * 100) + " persen diketik langsung, ") + r.tempel + " percobaan tempel diblokir, " + r.menit + " menit menulis."),
-    ...KOLOM.map((k) => h("div", { class: "lap-baca" }, h("strong", {}, k.label), h("p", { class: j[k.id] ? "" : "muted" }, j[k.id] || "(belum diisi)"))),
+    ...kolom.map((k) => h("div", { class: "lap-baca" }, h("strong", {}, k.label), h("p", { class: j[k.id] ? "" : "muted" }, j[k.id] || "(belum diisi)"))),
     h("h3", {}, "Penilaian"),
     ...sel.map((s) => s.baris),
     h("div", { class: "field" }, h("label", { for: "rub-komentar" }, "Komentar (opsional)"), komentar),

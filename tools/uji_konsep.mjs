@@ -94,7 +94,7 @@ for (const kuliah of readdirSync(akar)) {
     }));
   }
 }
-cek("ada tantangan konsep untuk lima bab (Algoritma 3; PBO 4, 11, 12, 15)", jumlah === 5, String(jumlah));
+cek("ada 19 tantangan konsep (Algoritma 3; PBO 4, 11, 12, 15; Konsep Sistem Informasi 1 sampai 14)", jumlah === 19, String(jumlah));
 
 console.log(gagal ? "\n" + gagal + " uji GAGAL." : "\nSemua uji lulus.");
 process.exit(gagal ? 1 : 0);

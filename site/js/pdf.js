@@ -28,7 +28,7 @@ const TGL = (d) => d.toLocaleDateString("id-ID", { day: "numeric", month: "long"
 export function susunLaporan(d) {
   const blok = [];
   const kurang = d.kolom.filter((k) => String(d.jawaban[k.id] || "").trim().length < k.min);
-  blok.push({ t: "judul", teks: "LAPORAN PRAKTIKUM" });
+  blok.push({ t: "judul", teks: d.judulDokumen || "LAPORAN PRAKTIKUM" });
   blok.push({ t: "kv", baris: [["Mata kuliah", d.matakuliah], ["Materi", "Bab " + d.nomor + ": " + d.judul], ["Nama", d.nama], ["NIM", d.nim], ["Kelas", d.kelas], ["Diekspor", TGL(d.diekspor || new Date())]] });
   blok.push({
     t: "catatan",

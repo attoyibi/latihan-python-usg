@@ -907,14 +907,25 @@ console.log("\n== Tahap O: migrasi 0014 (penilaian dan penerbitan hasil) ==");
   await q("delete from public.ujian_sesi where ujian_id = 'uts'");
 }
 
+console.log("\n== Tahap N5: migrasi 0015 (mata kuliah Konsep Sistem Informasi) ==");
+{
+  const jumlah = async () => (await q("select count(*)::int as n from public.matakuliah")).rows[0].n;
+  const sebelum = await jumlah();
+  if (!(await jalankan("0015_matakuliah_konsep_si.sql berjalan", migrasi("0015_matakuliah_konsep_si.sql")))) process.exit(1);
+  cek("0015 aman dijalankan ulang", await jalankan("0015 diulang", migrasi("0015_matakuliah_konsep_si.sql")));
+  cek("0015 menambah tepat satu mata kuliah", (await jumlah()) === sebelum + 1);
+  const b = (await q("select jenis, bahasa, aktif from public.matakuliah where id = 'konsep-sistem-informasi'")).rows[0];
+  cek("baris Konsep Sistem Informasi: jenis teks, tanpa bahasa, aktif", !!b && b.jenis === "teks" && b.bahasa === null && b.aktif === true, JSON.stringify(b));
+}
+
 console.log("\n== Tahap K: skrip pemeriksa migrasi ==");
 {
   const periksa = readFileSync(join(root, "supabase", "periksa_migrasi.sql"), "utf8");
   const r = await q(periksa);
   const baris = r.rows && r.rows[0];
   const kolom = baris ? Object.keys(baris) : [];
-  cek("periksa_migrasi.sql berjalan dan memuat empat belas kolom", !r.error && kolom.length === 14, r.error || JSON.stringify(kolom));
-  cek("semua migrasi 0001 sampai 0014 terbaca terpasang", !!baris && kolom.every((k) => baris[k] === true), JSON.stringify(baris));
+  cek("periksa_migrasi.sql berjalan dan memuat lima belas kolom", !r.error && kolom.length === 15, r.error || JSON.stringify(kolom));
+  cek("semua migrasi 0001 sampai 0015 terbaca terpasang", !!baris && kolom.every((k) => baris[k] === true), JSON.stringify(baris));
 }
 
 console.log(gagal ? `\n${gagal} dari ${total} uji GAGAL.` : `\nSemua ${total} uji lulus.`);

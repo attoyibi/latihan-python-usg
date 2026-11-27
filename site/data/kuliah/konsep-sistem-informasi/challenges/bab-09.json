@@ -1,0 +1,28 @@
+{
+ "bab": 9,
+ "jenis": "konsep",
+ "judul": "Tiga kejadian dalam satu minggu",
+ "soal": [
+  "Nia menerima pesan menyamar, daftar 140 pelanggan beredar di grup pesan, dan Mbak Endah meminta akses harga beli. Tangani memakai konsep Bab 9.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Buku Bab IX bagian B dan C (tiga sifat, lima arah ancaman)", "Buku Bab IX bagian D dan E (lima lapis pengendalian, enam langkah tanggap insiden)", "Buku Bab IX bagian F dan G (empat pertanyaan akses, penilaian risiko)"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Tanyakan: sifat mana yang gagal? Dilihat orang yang tidak berhak, diubah, atau tidak bisa dipakai?"},
+  {"jenis": "buku", "isi": "Bab IX bagian B, D, dan E."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 9, terutama slide enam langkah tanggap insiden."}
+ ],
+ "butir": [
+  {"tipe": "cocokkan", "tanya": "Pasangkan kejadian dengan sifat yang gagal.", "pasangan": [["Daftar pelanggan tersebar ke pihak tak berhak", "Kerahasiaan"], ["Angka stok diubah tanpa jejak", "Keutuhan"], ["Semua berkas terkunci perangkat perusak", "Ketersediaan"]], "penjelasan": "Tindakan yang menjaga satu sifat belum tentu menjaga yang lain."},
+  {"tipe": "banyak", "tanya": "Komputer pendaftaran puskesmas dicuri. Sifat apa yang terancam?", "opsi": ["Kerahasiaan data pasien", "Ketersediaan layanan pendaftaran", "Tidak ada karena hanya perangkat", "Hanya warna tampilan"], "benar": [0, 1], "penjelasan": "Dua sifat gagal sekaligus; kebocoran tidak bisa ditarik kembali sehingga didahulukan."},
+  {"tipe": "banyak", "tanya": "Ciri pesan menyamar (phishing) yang perlu diwaspadai?", "opsi": ["Mendesak waktu", "Mengaku dari pihak berwenang", "Meminta tindakan di luar kebiasaan", "Selalu dikirim lewat surat pos", "Selalu berisi lampiran gambar produk"], "benar": [0, 1, 2], "penjelasan": "Nia tertahan karena saluran dan permintaannya tidak biasa."},
+  {"tipe": "pilgan", "tanya": "Pada organisasi kecil, sumber kerugian yang paling sering menurut bab ini adalah...", "opsi": ["Peretas canggih dari luar negeri", "Kesalahan orang dalam tanpa niat jahat", "Kerusakan monitor", "Pemadaman satelit"], "benar": 1, "penjelasan": "Pencegahannya murah tetapi berupa kebiasaan."},
+  {"tipe": "urutkan", "tanya": "Urutkan lima lapis pengendalian dari yang paling murah dengan hasil terbesar.", "langkah": ["Kebiasaan orang", "Hak akses seperlunya", "Kata sandi berbeda dan pengesahan dua langkah", "Cadangan yang pernah diuji", "Alat penyaring dan pemantauan"], "penjelasan": "Membeli alat mahal sementara akses mantan karyawan tidak dicabut sama dengan pintu belakang terbuka."},
+  {"tipe": "urutkan", "tanya": "Urutkan enam langkah tanggap insiden.", "langkah": ["Putus sambungan jaringan", "Lapor ke satu nama yang ditetapkan", "Catat jam dan yang terlihat", "Batasi: ganti kata sandi dan cabut akses", "Pulihkan dari cadangan", "Tinjau apa yang bolong"], "penjelasan": "Putus jaringan, jangan matikan perangkat."},
+  {"tipe": "pilgan", "tanya": "Mengapa perangkat yang terkena perusak sebaiknya diputus jaringannya, bukan dimatikan?", "opsi": ["Agar baterai hemat", "Karena mematikan bisa menghilangkan bukti dan kerusakan bisa berlanjut saat dinyalakan", "Karena tombol mati pasti rusak", "Agar pelaku tidak tahu"], "benar": 1, "penjelasan": "Putus dulu, lalu lapor."},
+  {"tipe": "banyak", "tanya": "Mana yang termasuk empat pertanyaan untuk permintaan akses yang sah secara teknis?", "opsi": ["Untuk keperluan apa persisnya?", "Adakah bentuk yang lebih sempit?", "Apa yang terjadi kalau disalahgunakan?", "Siapa yang berwenang memutuskan?", "Seberapa dekat saya dengan peminta?", "Seberapa senior jabatan peminta, agar langsung disetujui"], "benar": [0, 1, 2, 3], "penjelasan": "Pertanyaan ditujukan kepada peminta tentang keperluan, bukan menuduh orangnya."},
+  {"tipe": "pilgan", "tanya": "Usulan yang paling tepat untuk Mbak Endah adalah...", "opsi": ["Memberi seluruh harga beli saat itu juga", "Menolak tanpa penjelasan", "Menyiapkan kolom batas potongan per barang, dan menyerahkan keputusan akses harga beli kepada Bu Har", "Memberi akses diam-diam"], "benar": 2, "penjelasan": "Bentuk yang lebih sempit menjawab keperluan, dan wewenang ada pada pemilik."},
+  {"tipe": "banyak", "tanya": "Saat magang kamu menemukan celah keamanan. Tindakan yang benar?", "opsi": ["Melapor tertutup dan tertulis kepada yang berwenang", "Menjelaskan apa yang diamati dan akibatnya tanpa langkah rinci memanfaatkannya", "Mencobanya sendiri berkali-kali untuk memastikan", "Menyebarkannya di grup angkatan"], "benar": [0, 1], "penjelasan": "Menguji tanpa izin tertulis berisiko pidana, dan menyebarkan membuka pintu bagi orang lain."}
+ ]
+}

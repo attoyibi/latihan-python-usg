@@ -41,6 +41,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         jalur = self.path.split("?")[0]
+        if jalur == "/__alat/periksa_tata_presentasi.js":
+            self.kirim_skrip((ROOT / "tools" / "periksa_tata_presentasi.js").read_text(encoding="utf8"))
+            return
         if jalur.startswith("/__gagal/"):
             _, _, bahasa, mode = jalur.split("/")[:4]
             if bahasa in GAGAL and mode in ("mati", "diam", "normal"):

@@ -1,0 +1,28 @@
+{
+ "bab": 3,
+ "jenis": "konsep",
+ "judul": "Barang laris belum tentu menguntungkan",
+ "soal": [
+  "Bu Har ingin tahu barang mana yang sebenarnya menguntungkan dan mengapa tiga toko pindah ke UD Karya Lancar padahal harganya sama. Jawab memakai konsep Bab 3.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Buku Bab III bagian B (margin, perputaran, modal mengendap)", "Buku Bab III bagian C dan D (rantai nilai, lima kekuatan)", "Buku Bab III bagian E sampai G (empat cara bersaing, umur keunggulan, satu halaman analisis)"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Imbal per bulan = untung kotor sebulan dibagi modal yang mengendap. Untung kotor = margin per unit dikali jumlah terjual."},
+  {"jenis": "buku", "isi": "Bab III bagian B memuat Contoh Terpakai 1 dengan lima langkah."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 3, terutama slide empat jenis barang dan rantai nilai."}
+ ],
+ "butir": [
+  {"tipe": "pilgan", "tanya": "Barang X: beli Rp40.000, jual Rp50.000, terjual 100 unit sebulan, persediaan rata-rata 50 unit. Berapa imbal per bulannya terhadap modal mengendap?", "opsi": ["20 persen", "25 persen", "50 persen", "200 persen"], "benar": 2, "penjelasan": "Untung kotor 100 x 10.000 = 1.000.000. Modal 50 x 40.000 = 2.000.000. Imbal 50 persen."},
+  {"tipe": "pilgan", "tanya": "Barang Y: beli Rp200.000, jual Rp260.000, terjual 6 unit, persediaan rata-rata 24 unit. Dibanding barang X (imbal 50 persen), manakah yang benar?", "opsi": ["Y lebih menguntungkan karena margin per unitnya lebih besar", "Y imbalnya 7,5 persen, jauh lebih lambat mengembalikan modal", "Keduanya sama menguntungkan", "Tidak bisa dihitung"], "benar": 1, "penjelasan": "Untung 6 x 60.000 = 360.000. Modal 24 x 200.000 = 4.800.000. Imbal 7,5 persen."},
+  {"tipe": "banyak", "tanya": "Cat dan kloset menahan sekitar 45 persen modal tetapi hanya menyumbang 13 persen untung. Tindakan apa yang tepat sebelum memutuskan? Pilih semua yang benar.", "opsi": ["Langsung menghentikan keduanya hari ini", "Memeriksa apakah keduanya pelengkap yang dicari pembeli semen", "Mempertimbangkan mengurangi jumlah simpanan", "Menyerahkan angka beserta pertanyaan lanjutannya kepada pemilik", "Menyimpan stoknya lebih banyak lagi agar terlihat lengkap"], "benar": [1, 2, 3], "penjelasan": "Menghentikan tanpa memeriksa keterkaitan bisa menurunkan penjualan barang lain."},
+  {"tipe": "pilgan", "tanya": "Penjual menjawab \"nanti saya cek dulu\" saat toko menanyakan stok. Menurut rantai nilai, masalah utamanya adalah...", "opsi": ["Kekurangan barang di pabrik", "Informasi stok tidak ada di tangan penjual saat dibutuhkan", "Harga jual terlalu mahal", "Truk pengiriman kurang"], "benar": 1, "penjelasan": "Informasinya ada di perusahaan, tetapi tidak berada di tempat dan waktu ketika dibutuhkan."},
+  {"tipe": "seret", "tanya": "Pilah kegiatan CV Sumber Barokah.", "wadah": [{"id": "u", "nama": "Kegiatan utama"}, {"id": "p", "nama": "Kegiatan pendukung"}], "butir": [{"teks": "Penerimaan dan penyimpanan barang", "wadah": "u"}, {"teks": "Penjualan", "wadah": "u"}, {"teks": "Pengiriman", "wadah": "u"}, {"teks": "Keuangan", "wadah": "p"}, {"teks": "Kepegawaian", "wadah": "p"}, {"teks": "Penyediaan teknologi", "wadah": "p"}], "penjelasan": "Kegiatan utama menyentuh produk atau pelanggan. Pendukung menopang tanpa menyentuh produk langsung."},
+  {"tipe": "banyak", "tanya": "Mana yang termasuk lima kekuatan persaingan?", "opsi": ["Kekuatan tawar pemasok", "Kekuatan tawar pembeli", "Ancaman produk pengganti", "Kecepatan komputer kantor", "Ancaman pendatang baru", "Kekuatan tawar bagian gudang sendiri"], "benar": [0, 1, 2, 4], "penjelasan": "Yang kelima adalah persaingan antar pemain yang sudah ada."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan tindakan dengan cara bersaing.", "pasangan": [["Menggabungkan pesanan satu wilayah dalam satu rute", "Menekan biaya"], ["Menjawab ketersediaan stok dalam 30 detik", "Membedakan diri"], ["Paket khusus kontraktor kecil, kirim bertahap", "Menyasar ceruk"], ["Riwayat pesanan tersimpan: \"seperti bulan lalu\"", "Mengikat hubungan"]], "penjelasan": "Keempatnya punya syarat dan kecepatan ditiru yang berbeda."},
+  {"tipe": "urutkan", "tanya": "Urutkan umur sebuah keunggulan berbasis sistem informasi.", "langkah": ["Pesaing belum menyadari", "Pesaing sadar tetapi belum bisa meniru", "Ditiru sebagian", "Menjadi syarat ikut bertanding"], "penjelasan": "Setelah menjadi syarat, yang tidak punya tersingkir tetapi yang punya tidak otomatis unggul."},
+  {"tipe": "banyak", "tanya": "Apa yang paling sulit ditiru pesaing?", "opsi": ["Aplikasi yang bisa dibeli siapa saja", "Riwayat pesanan tiga tahun", "Kebiasaan pelanggan yang sudah terbentuk", "Keterampilan orang dan aturan kerja yang teruji", "Spesifikasi komputer terbaru yang dijual umum"], "benar": [1, 2, 3], "penjelasan": "Teknologi bisa dibeli besok pagi. Riwayat data, kebiasaan, dan keterampilan perlu waktu."},
+  {"tipe": "pilgan", "tanya": "Kalimat pembuka terbaik untuk satu halaman analisis yang dibaca pemilik usaha adalah...", "opsi": ["Penjelasan apa itu model lima kekuatan", "Kekalahan kita bukan soal harga, melainkan lambatnya menjawab ketersediaan barang", "Daftar semua rujukan", "Sejarah singkat perusahaan"], "benar": 1, "penjelasan": "Mulai dari temuan. Kerangka bekerja di belakang layar."}
+ ]
+}

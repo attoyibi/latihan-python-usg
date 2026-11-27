@@ -225,7 +225,7 @@ function tampilkan(main, kuliahAktif, kuliah) {
   const ringkas = h(
     "section",
     { class: "card" },
-    h("div", { class: "d-stats" }, kartu(ringkasan.jumlahPeserta, "peserta"), kartu(ringkasan.rataSelesai + " dari " + ringkasan.totalBabKode, "rata-rata bab kode selesai"), kartu(ringkasan.belumMulai, "belum mulai"), kartu(ringkasan.tersangkut, "tersangkut (kirim " + AMBANG_TERSANGKUT + " kali atau lebih, belum lulus)"), kartu(ringkasan.adaTempel, "pernah mencoba menempel"), ...(rekapP ? [kartu(rekapP.selesai, "lulus semua praktik (dari " + praktik.babs.length + " bab)")] : [])),
+    h("div", { class: "d-stats" }, kartu(ringkasan.jumlahPeserta, "peserta"), kartu(ringkasan.rataSelesai + " dari " + ringkasan.totalBabKode, kuliah.presentasi ? "rata-rata bab selesai" : "rata-rata bab kode selesai"), kartu(ringkasan.belumMulai, "belum mulai"), kartu(ringkasan.tersangkut, "tersangkut (kirim " + AMBANG_TERSANGKUT + " kali atau lebih, belum lulus)"), kartu(ringkasan.adaTempel, "pernah mencoba menempel"), ...(rekapP ? [kartu(rekapP.selesai, "lulus semua praktik (dari " + praktik.babs.length + " bab)")] : [])),
     h("p", { class: "muted" }, "Data diambil " + formatWaktu(diambil) + ". Muat ulang untuk melihat yang terbaru.")
   );
 

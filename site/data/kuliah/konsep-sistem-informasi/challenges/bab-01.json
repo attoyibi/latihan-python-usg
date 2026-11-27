@@ -1,0 +1,90 @@
+{
+ "bab": 1,
+ "jenis": "konsep",
+ "judul": "Dari catatan gudang sampai keputusan",
+ "soal": [
+  "Pagi ini Bu Har, pemilik CV Sumber Barokah, ditanya pelanggan: bisakah 300 sak semen dikirim besok? Jawab soal-soal berikut memakai konsep Bab 1.",
+  "Soal bertanda pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": [
+  "Buku Bab I bagian B dan C (data, informasi, pengetahuan)",
+  "Buku Bab I bagian D (sistem dan lima komponen)",
+  "Buku Bab I bagian E (kualitas informasi, SI dan TI)"
+ ],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Tanyakan pada tiap contoh: ini menjawab pertanyaan siapa? Kalau belum menjawab pertanyaan siapa pun, ia masih data."},
+  {"jenis": "buku", "isi": "Bab I bagian C menjelaskan tangga data, informasi, dan pengetahuan. Bagian D menjelaskan lima komponen."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 1, terutama slide tangga data dan lima komponen."}
+ ],
+ "butir": [
+  {
+   "tipe": "pilgan",
+   "tanya": "Petugas gudang menulis di buku: \"3 Feb, semen PCC 40 kg, 400 sak, dari PT ABC\". Catatan itu adalah...",
+   "opsi": ["Data", "Informasi", "Pengetahuan", "Umpan balik"],
+   "benar": 0,
+   "penjelasan": "Itu catatan mentah tentang satu kejadian. Belum diolah untuk menjawab pertanyaan siapa pun."
+  },
+  {
+   "tipe": "banyak",
+   "tanya": "Pilih semua yang masih berupa data.",
+   "opsi": ["Foto kemasan semen penyok yang dikirim sebuah toko", "Rekaman suara keluhan pelanggan di telepon", "Tanda tangan di surat jalan", "Kalimat: stok semen bebas tinggal 268 sak, jadi pesanan 300 sak belum aman dijanjikan", "Pemahaman bahwa permintaan semen biasa naik menjelang akhir bulan"],
+   "benar": [0, 1, 2],
+   "penjelasan": "Data tidak harus angka. Foto, suara, dan tanda tangan masih data selama belum diolah. Kalimat soal 268 sak sudah informasi, dan pemahaman pola adalah pengetahuan."
+  },
+  {
+   "tipe": "banyak",
+   "tanya": "Apa saja yang terjadi ketika data naik menjadi informasi? Pilih semua yang benar.",
+   "opsi": ["Data dikumpulkan dari beberapa tempat", "Data diberi pembanding, misalnya target atau periode lalu", "Data diarahkan menjawab pertanyaan orang tertentu", "Data ditulis ulang dengan huruf yang lebih rapi", "Data selalu diubah menjadi grafik"],
+   "benar": [0, 1, 2],
+   "penjelasan": "Tiga perubahan di buku: dikumpulkan, diberi pembanding, dan punya pemesan. Bentuk huruf atau grafik tidak menentukan."
+  },
+  {
+   "tipe": "pilgan",
+   "tanya": "Portal KRS menampilkan peringatan \"kelas sudah penuh\", lalu mahasiswa mengganti pilihan kelas. Peringatan itu berperan sebagai...",
+   "opsi": ["Masukan", "Perangkat keras", "Umpan balik", "Batas sistem"],
+   "benar": 2,
+   "penjelasan": "Umpan balik adalah keluaran yang kembali untuk memperbaiki masukan atau proses berikutnya."
+  },
+  {
+   "tipe": "cocokkan",
+   "tanya": "Pasangkan contoh di gudang CV Sumber Barokah dengan komponen sistem informasinya.",
+   "pasangan": [["Petugas yang menghitung muatan", "Manusia"], ["Komputer dan printer di kantor", "Perangkat keras"], ["Aplikasi spreadsheet", "Perangkat lunak"], ["Jumlah dan nama barang yang tersimpan", "Data"], ["Aturan batas jam pencatatan harian", "Proses"]],
+   "penjelasan": "Lima komponen: manusia, perangkat keras, perangkat lunak, data, dan proses."
+  },
+  {
+   "tipe": "pilgan",
+   "tanya": "Selisih stok selalu muncul pada hari petugas pulang lebih awal, karena barang yang datang sore baru dicatat besoknya. Komponen yang perlu diperbaiki terlebih dahulu adalah...",
+   "opsi": ["Perangkat keras: tambah komputer baru", "Proses: tetapkan aturan batas waktu pencatatan", "Perangkat lunak: ganti spreadsheet", "Data: hapus catatan yang selisih"],
+   "benar": 1,
+   "penjelasan": "Masalahnya lubang pada aturan kerja (cut off). Membeli perangkat tidak menyentuh penyebabnya."
+  },
+  {
+   "tipe": "banyak",
+   "tanya": "Laporan penjualan 22 halaman, seluruhnya akurat, dikirim tanggal 15 bulan berikutnya. Pemilik harus memutuskan pembelian stok tiap awal bulan. Saringan mana yang paling jelas gagal?",
+   "opsi": ["Akurat", "Tepat waktu", "Ringkas", "Bisa ditelusuri: pasti gagal karena halamannya banyak"],
+   "benar": [1, 2],
+   "penjelasan": "Angkanya akurat, tetapi datang setelah keputusan diambil dan terlalu panjang untuk dibaca."
+  },
+  {
+   "tipe": "urutkan",
+   "tanya": "Urutkan cara menelusuri keluhan \"sistem stok error terus\".",
+   "langkah": ["Ubah keluhan menjadi pertanyaan yang bisa diperiksa", "Telusuri mundur dari keluaran ke masukan", "Uji satu per satu dengan bukti", "Periksa prosesnya, bukan hanya orangnya", "Tetapkan komponen yang rusak dan perbaikannya"],
+   "penjelasan": "Mulai dari gejala yang pasti ada, telusuri mundur, buktikan, baru tentukan perbaikan."
+  },
+  {
+   "tipe": "seret",
+   "tanya": "Pilah: mana yang termasuk teknologi informasi (alat), dan mana yang membuatnya menjadi sistem informasi (orang, aturan, tujuan)?",
+   "wadah": [{"id": "ti", "nama": "Teknologi informasi (alat)"}, {"id": "si", "nama": "Orang, aturan, tujuan"}],
+   "butir": [{"teks": "Server baru", "wadah": "ti"}, {"teks": "Jaringan kantor", "wadah": "ti"}, {"teks": "Aplikasi persediaan terpasang", "wadah": "ti"}, {"teks": "Penanggung jawab koreksi selisih", "wadah": "si"}, {"teks": "Batas waktu pencatatan harian", "wadah": "si"}, {"teks": "Kebutuhan pemilik: tahu stok yang aman dijual", "wadah": "si"}],
+   "penjelasan": "Teknologi informasi adalah alatnya. Sistem informasi adalah alat ditambah orang, aturan, dan tujuan organisasi."
+  },
+  {
+   "tipe": "pilgan",
+   "tanya": "Berkas penjualan punya beberapa baris tanpa kode barang. Cara yang paling dapat dipertanggungjawabkan adalah...",
+   "opsi": ["Menghapus baris itu agar laporan rapi", "Mengisi kode dengan tebakan tanpa memberi catatan", "Memisahkannya, menghitung jumlahnya, dan menyebut alasannya di laporan", "Menunda laporan sampai bulan depan"],
+   "benar": 2,
+   "penjelasan": "Baris bermasalah tidak dihapus tanpa jejak. Pembaca harus tahu apa yang belum masuk hitungan."
+  }
+ ]
+}

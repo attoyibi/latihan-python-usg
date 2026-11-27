@@ -1,0 +1,28 @@
+{
+ "bab": 8,
+ "jenis": "konsep",
+ "judul": "Perlu toko online atau tidak?",
+ "soal": [
+  "Toko langganan ingin memesan tengah malam, pesaing berjualan di lokapasar, dan tukang membandingkan harga eceran. Bu Har bertanya perlu toko online atau tidak. Jawab dengan konsep Bab 8.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Buku Bab VIII bagian B dan C (pelanggan melayani diri; model hubungan)", "Buku Bab VIII bagian D dan E (sumber pendapatan, enam bagian penjualan daring)", "Buku Bab VIII bagian F (memilih saluran, rencana penerapan)"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Pisahkan dulu kelompok pelanggannya. Lalu tanyakan: bagian mana dari rantai pemesanan yang paling sering gagal?"},
+  {"jenis": "buku", "isi": "Bab VIII bagian C dan E."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 8, terutama slide enam bagian penjualan daring."}
+ ],
+ "butir": [
+  {"tipe": "banyak", "tanya": "Apa yang justru bertambah berat ketika pelanggan melayani dirinya sendiri?", "opsi": ["Keterangan produk harus lengkap dan benar", "Kesalahan stok terlihat langsung oleh pelanggan", "Kecepatan pemenuhan menjadi janji yang dinilai", "Keluhan terbuka dan terlihat calon pembeli", "Jam layanan menjadi lebih pendek", "Biaya menerima pesanan lewat telepon menjadi lebih mahal"], "benar": [0, 1, 2, 3], "penjelasan": "Jam layanan justru melebar. Pekerjaan tidak hilang, ia berpindah."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan keadaan dengan model hubungannya.", "pasangan": [["Pabrik roti menjual ke 20 toko dengan pembayaran mingguan", "B2B"], ["Toko menjual semen eceran kepada pemilik rumah", "B2C"], ["Mahasiswa menjual sepatu bekas lewat lokapasar", "C2C"], ["Percetakan menerima pesanan dinas pemerintah", "B2G"]], "penjelasan": "Model hubungan menentukan bentuk sistem."},
+  {"tipe": "banyak", "tanya": "Apa yang dituntut sistem pemesanan antar usaha (B2B)?", "opsi": ["Harga kesepakatan per pelanggan", "Satuan pembelian besar", "Pemantauan pembayaran tempo", "Menyalin pesanan sebelumnya", "Wajib bayar seketika untuk semua pesanan", "Tampilan harus sama persis dengan toko eceran"], "benar": [0, 1, 2, 3], "penjelasan": "Meniru tampilan toko eceran membuat sistem grosir tidak dipakai."},
+  {"tipe": "pilgan", "tanya": "Lokapasar hidup terutama dari komisi. Akibatnya pada penjual, hal apa yang sangat diperhatikan penyelenggara?", "opsi": ["Jumlah iklan penjual", "Transaksi selesai dan pembatalan", "Warna logo toko", "Lama jam buka gudang"], "benar": 1, "penjelasan": "Pendapatan komisi bergantung pada transaksi yang berhasil diselesaikan."},
+  {"tipe": "urutkan", "tanya": "Urutkan enam bagian penjualan daring.", "langkah": ["Ditemukan", "Dilihat", "Dipesan", "Dibayar", "Dipenuhi", "Dilayani setelahnya"], "penjelasan": "Pembicaraan sering berhenti di dua bagian pertama, padahal kegagalan mahal ada di pemenuhan."},
+  {"tipe": "pilgan", "tanya": "Dari 40 pesanan, 31 selesai, 6 batal karena stok habis, 3 salah ukuran, lalu peringkat toko turun. Perbaikan pertama yang tepat?", "opsi": ["Menyewa fotografer produk", "Memperbaiki pencatatan stok dan proses gudang; sementara sembunyikan barang berstok tipis", "Menambah anggaran iklan", "Mengganti nama toko"], "benar": 1, "penjelasan": "Semua sembilan kegagalan ada di bagian pemenuhan pesanan."},
+  {"tipe": "seret", "tanya": "Pilah keuntungan dan beban tiap saluran.", "wadah": [{"id": "l", "nama": "Menumpang lokapasar"}, {"id": "s", "nama": "Membangun sendiri"}], "butir": [{"teks": "Pengunjung sudah tersedia", "wadah": "l"}, {"teks": "Membayar komisi tiap transaksi", "wadah": "l"}, {"teks": "Daftar pembeli bukan milik penjual", "wadah": "l"}, {"teks": "Kendali penuh tampilan dan data pelanggan", "wadah": "s"}, {"teks": "Harus menarik pengunjung sendiri", "wadah": "s"}, {"teks": "Merawat sistem sendiri", "wadah": "s"}], "penjelasan": "Keduanya bisa dipakai untuk kelompok pelanggan yang berbeda."},
+  {"tipe": "pilgan", "tanya": "Stok CV Sumber Barokah masih sering berselisih. Langkah tahap pertama yang paling masuk akal?", "opsi": ["Membangun saluran terpadu sekarang", "Membereskan pencatatan stok lebih dulu", "Menampilkan seluruh ratusan jenis barang di lokapasar", "Membeli aplikasi pembayaran daring"], "benar": 1, "penjelasan": "Data dulu, baru saluran. Tahap ditentukan oleh kesiapan, bukan besarnya peluang."},
+  {"tipe": "banyak", "tanya": "Rencana penerapan yang baik memuat...", "opsi": ["Kelompok pelanggan sasaran yang jelas", "Tahap pertama kecil tetapi utuh", "Ukuran keberhasilan berangka dan batas waktu", "Ambang berhenti dan risiko beserta tanda awalnya", "Janji pasti sukses tanpa syarat", "Meluncurkan seluruh barang sekaligus pada tahap pertama"], "benar": [0, 1, 2, 3], "penjelasan": "Ambang berhenti harus benar-benar bisa membatalkan tahap berikutnya."},
+  {"tipe": "banyak", "tanya": "Aturan main yang perlu diperhatikan saat berjualan lewat sistem?", "opsi": ["Bukti transaksi elektronik disimpan dan bisa ditelusuri", "Harga jelas apakah sudah termasuk ongkos kirim dan pajak", "Kewajiban pendaftaran penyelenggara sistem elektronik bila menjalankan sistem sendiri", "Biaya tambahan boleh disembunyikan sampai langkah terakhir", "Riwayat pesanan boleh dihapus segera setelah barang dikirim"], "benar": [0, 1, 2], "penjelasan": "Biaya yang muncul di akhir membuat pesanan ditinggalkan dan berisiko secara hukum."}
+ ]
+}

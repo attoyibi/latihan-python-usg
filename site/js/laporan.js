@@ -15,6 +15,23 @@ export const KOLOM = [
   { id: "kesimpulan", label: "Kesimpulan", petunjuk: "Apa yang sekarang kamu pahami yang sebelumnya belum?", min: 40 },
 ];
 
+/**
+ * Kolom laporan untuk satu bab. Bab teori yang punya "lembar" di materi.json (isian khusus bab) memakai isian itu sebagai
+ * pengganti "Langkah pengerjaan"; bab lain tetap memakai lima kolom di atas.
+ */
+export function kolomUntuk(materi) {
+  const lembar = materi && materi.lembar;
+  if (!Array.isArray(lembar) || !lembar.length) return KOLOM;
+  const umum = Object.fromEntries(KOLOM.map((k) => [k.id, k]));
+  return [
+    Object.assign({}, umum.tujuan, { petunjuk: "Setelah membaca bab ini, apa yang ingin kamu pahami lebih dalam di kelas? Tulis dengan kalimatmu sendiri." }),
+    umum.konsep,
+    ...lembar,
+    Object.assign({}, umum.kendala, { label: "Yang masih membingungkan", petunjuk: "Bagian mana yang belum kamu pahami? Tulis pertanyaan yang ingin kamu ajukan di kelas." }),
+    umum.kesimpulan,
+  ];
+}
+
 export const kodeVerifikasiBaru = () => {
   const b = new Uint8Array(8);
   (globalThis.crypto || window.crypto).getRandomValues(b);
@@ -62,7 +79,8 @@ export function gabungkan(lokal, baris) {
  */
 export function laporanCard(c) {
   let lap = Object.assign(laporanKosong(), c.store.get(c.kunci, null) || {});
-  const kolom = KOLOM.map((k) => (k.id === "konsep" ? Object.assign({}, k, { petunjuk: c.pertanyaan || "Jelaskan konsep utama bab ini dengan bahasamu sendiri." }) : k));
+  const lembarKerja = !!c.lembarKerja;
+  const kolom = (c.kolom || KOLOM).map((k) => (k.id === "konsep" ? Object.assign({}, k, { petunjuk: c.pertanyaan || "Jelaskan konsep utama bab ini dengan bahasamu sendiri." }) : k));
   const pesan = h("p", { class: "form-msg", role: "status", "aria-live": "polite" });
   const status = h("span", { class: "muted lap-status" });
   let timerSimpan = null;
@@ -117,7 +135,7 @@ export function laporanCard(c) {
       lap.diekspor = new Date().toISOString();
       clearTimeout(timerSimpan);
       simpan();
-      const data = { matakuliah: c.mataKuliah.nama, matakuliahId: c.mataKuliah.id, nomor: c.bab, judul: c.judul, nama: c.profil.nama, nim: c.profil.nim, kelas: c.profil.kelas, kolom, jawaban: lap.jawaban, kodeVerifikasi: lap.kode, lampiran: c.lampiran(), lampiranPraktik: c.lampiranPraktik ? c.lampiranPraktik() : null, diekspor: new Date() };
+      const data = { matakuliah: c.mataKuliah.nama, matakuliahId: c.mataKuliah.id, nomor: c.bab, judul: c.judul, nama: c.profil.nama, nim: c.profil.nim, kelas: c.profil.kelas, kolom, jawaban: lap.jawaban, kodeVerifikasi: lap.kode, lampiran: c.lampiran(), lampiranPraktik: c.lampiranPraktik ? c.lampiranPraktik() : null, diekspor: new Date(), judulDokumen: lembarKerja ? "LEMBAR KERJA BAB" : undefined };
       const blob = await buatPdf(data);
       const a = h("a", { href: URL.createObjectURL(blob), download: namaBerkas(data) });
       document.body.append(a);
@@ -137,9 +155,9 @@ export function laporanCard(c) {
 
   const kartu = h(
     "section",
-    { class: "card bab-laporan", "aria-label": "Laporan praktikum" },
-    h("h3", {}, "Laporan praktikum"),
-    h("p", { class: "muted" }, "Laporan selalu terbuka dan bisa diekspor kapan saja, walaupun tantangannya belum lulus atau kodenya masih gagal. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis."),
+    { class: "card bab-laporan", "aria-label": lembarKerja ? "Lembar kerja" : "Laporan praktikum" },
+    h("h3", {}, lembarKerja ? "Lembar kerja sebelum kelas" : "Laporan praktikum"),
+    h("p", { class: "muted" }, lembarKerja ? "Isi sebelum kelas dengan contoh dari sekitarmu. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis dan bisa diekspor ke PDF kapan saja." : "Laporan selalu terbuka dan bisa diekspor kapan saja, walaupun tantangannya belum lulus atau kodenya masih gagal. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis."),
     ...medan,
     h("div", { class: "actions" }, unduh, status),
     pesan

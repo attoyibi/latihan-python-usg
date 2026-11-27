@@ -20,5 +20,19 @@
     "praktik": true,
     "ujian": true,
     "urutan": 20
+  },
+  {
+    "id": "konsep-sistem-informasi",
+    "nama": "Konsep Sistem Informasi",
+    "deskripsi": "Bagaimana organisasi mengubah data menjadi keputusan: komponen, jenis, teknologi, keamanan, etika, dan strategi sistem informasi. Tanpa kode.",
+    "bahasa": null,
+    "jenis": "teks",
+    "aktif": true,
+    "presentasi": true,
+    "sumber": {
+      "judul": "Buku Ajar Konsep Sistem Informasi",
+      "url": "https://docs.google.com/document/d/1n62z8vIIbBfAeD4t7uHeWPTsb18DEtrb/edit?usp=sharing"
+    },
+    "urutan": 30
   }
 ]

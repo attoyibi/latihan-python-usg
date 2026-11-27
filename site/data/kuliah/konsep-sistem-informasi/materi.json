@@ -1,0 +1,450 @@
+[
+ {
+  "bab": 1,
+  "judul": "Dari Kejadian Menjadi Keputusan: Fondasi Sistem Informasi",
+  "ringkasan": "Membedakan data, informasi, dan pengetahuan; membongkar sistem menjadi masukan, proses, keluaran, umpan balik; mengenal lima komponen dan kualitas informasi.",
+  "buku": {
+   "teks": "Bab I, Dari Kejadian Menjadi Keputusan"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Ambil satu kejadian nyata di sekitarmu. Mana yang data, mana yang informasi, dan mana yang pengetahuan? Jelaskan alasannya.",
+  "lembar": [
+   {
+    "id": "proses",
+    "label": "Peta proses pilihanmu",
+    "petunjuk": "Pilih satu proses nyata (warung, UKM, masjid, tata usaha). Tulis masukan, proses, keluaran, umpan balik, dan satu hal di lingkungannya.",
+    "min": 120
+   },
+   {
+    "id": "komponen",
+    "label": "Lima komponen",
+    "petunjuk": "Untuk proses yang sama, isi: manusia, perangkat keras, perangkat lunak, data, proses. Tandai komponen yang paling rawan dan alasannya.",
+    "min": 120
+   },
+   {
+    "id": "usulan",
+    "label": "Uji kualitas dan usulan perbaikan",
+    "petunjuk": "Uji satu laporan atau catatan dengan enam saringan, lalu usulkan satu perbaikan yang bisa dijalankan minggu depan tanpa membeli apa pun.",
+    "min": 100
+   }
+  ]
+ },
+ {
+  "bab": 2,
+  "judul": "Dari Satu Meja ke Seluruh Organisasi",
+  "ringkasan": "Tingkat keputusan, jenis sistem informasi (TPS, MIS, DSS, EIS), sekat antar bagian, empat tingkat perubahan, dan bisnis digital.",
+  "buku": {
+   "teks": "Bab II, Dari Satu Meja ke Seluruh Organisasi"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Mengapa kepala gudang, kepala penjualan, dan pemilik butuh jenis informasi yang berbeda walaupun datanya sama? Beri contoh dari organisasi yang kamu kenal.",
+  "lembar": [
+   {
+    "id": "tiga",
+    "label": "Tiga pembaca, tiga keluaran",
+    "petunjuk": "Pilih satu organisasi. Tulis pertanyaan operasional, taktis, dan strategisnya, serta bentuk keluaran untuk tiap pembaca.",
+    "min": 150
+   },
+   {
+    "id": "sekat",
+    "label": "Sekat antar bagian",
+    "petunjuk": "Cari satu istilah yang diartikan berbeda oleh dua bagian. Tulis arti masing-masing dan usulan arti bersama.",
+    "min": 100
+   },
+   {
+    "id": "tingkat",
+    "label": "Tingkat perubahan",
+    "petunjuk": "Tempatkan satu usulan perbaikan pada empat tingkat perubahan, lalu jelaskan konsekuensinya bagi orang yang bekerja.",
+    "min": 100
+   }
+  ]
+ },
+ {
+  "bab": 3,
+  "judul": "Barang yang Laku Belum Tentu Menguntungkan",
+  "ringkasan": "Margin, perputaran, modal mengendap, rantai nilai, lima kekuatan persaingan, cara bersaing, dan umur keunggulan.",
+  "buku": {
+   "teks": "Bab III, Barang yang Laku Belum Tentu Menguntungkan"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Mengapa produk terlaris belum tentu paling menguntungkan? Jelaskan dengan margin, perputaran, dan modal mengendap.",
+  "lembar": [
+   {
+    "id": "hitung",
+    "label": "Hitung dua produk",
+    "petunjuk": "Untuk dua produk nyata atau rekaan: harga beli, harga jual, terjual sebulan, persediaan rata-rata. Hitung margin, untung kotor, modal mengendap, imbal per bulan, lalu simpulkan.",
+    "min": 150
+   },
+   {
+    "id": "rantai",
+    "label": "Rantai nilai",
+    "petunjuk": "Petakan 4 sampai 6 perhentian sebuah organisasi, tandai satu titik bocor beserta bukti pengamatan.",
+    "min": 120
+   },
+   {
+    "id": "saran",
+    "label": "Dua pilihan tindakan",
+    "petunjuk": "Tulis dua pilihan, yang kamu sarankan dan alasannya, ukuran berhasil, dan tanggal ditinjau.",
+    "min": 100
+   }
+  ]
+ },
+ {
+  "bab": 4,
+  "judul": "Perangkat Keras: Mulai dari Pekerjaan",
+  "ringkasan": "Beban kerja, leher botol, klien dan peladen, milik atau sewa, cadangan, dan usulan perangkat yang bisa dipertanggungjawabkan.",
+  "buku": {
+   "teks": "Bab IV, Perangkat Keras"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Mengapa memilih perangkat harus dimulai dari pekerjaannya, bukan dari spesifikasi? Beri satu contoh.",
+  "lembar": [
+   {
+    "id": "beban",
+    "label": "Lima pertanyaan beban kerja",
+    "petunjuk": "Pilih satu kegiatan. Jawab: pemakai bersamaan, jam tersibuk, besar data, batas tunggu, dan akibat kalau mati. Tulis cara kamu memperoleh angkanya.",
+    "min": 120
+   },
+   {
+    "id": "biaya",
+    "label": "Bandingkan pilihan tiga tahun",
+    "petunjuk": "Susun tiga pilihan (berkas bersama, sewa, milik sendiri) dengan biaya tiga tahun. Boleh angka perkiraan asal disebut perkiraan.",
+    "min": 120
+   },
+   {
+    "id": "gagal",
+    "label": "Rencana kalau gagal",
+    "petunjuk": "Tetapkan RTO dan RPO, cara cadangan, dan kapan pengembaliannya diuji.",
+    "min": 80
+   }
+  ]
+ },
+ {
+  "bab": 5,
+  "judul": "Perangkat Lunak: Apa yang Sebenarnya Dibeli",
+  "ringkasan": "Tiga lapis perangkat lunak, yang ditambahkan aplikasi, beli-sewa-bangun, lisensi, titik bocor penerapan, dan uji coba.",
+  "buku": {
+   "teks": "Bab V, Perangkat Lunak"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Apa yang sebenarnya dibeli ketika organisasi membeli aplikasi, dibanding memakai berkas bersama?",
+  "lembar": [
+   {
+    "id": "kebutuhan",
+    "label": "Keluhan menjadi kebutuhan teruji",
+    "petunjuk": "Ambil satu keluhan nyata, ubah menjadi minimal tiga kebutuhan yang bisa diuji beserta cara mengukurnya. Tandai wajib atau bagus kalau ada.",
+    "min": 150
+   },
+   {
+    "id": "jalan",
+    "label": "Beli, sewa, atau bangun",
+    "petunjuk": "Pilih jalan untuk organisasimu, alasannya, dan siapa yang akan merawat bertahun-tahun.",
+    "min": 100
+   },
+   {
+    "id": "uji",
+    "label": "Rancangan uji coba",
+    "petunjuk": "Sebut lima tugas uji, data yang dipakai, dan apa yang dicatat tiap tugas.",
+    "min": 100
+   }
+  ]
+ },
+ {
+  "bab": 6,
+  "judul": "Manajemen Data dan Basis Data",
+  "ringkasan": "Penyakit berkas datar, tabel saling menunjuk, DBMS, data acuan dan transaksi, gudang data, dan mutu data.",
+  "buku": {
+   "teks": "Bab VI, Manajemen Data"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Mengapa satu toko bisa tercatat sebagai empat pelanggan, dan mengapa itu bukan kesalahan teknis aplikasinya?",
+  "lembar": [
+   {
+    "id": "tabel",
+    "label": "Pecah berkas menjadi tabel",
+    "petunjuk": "Ambil satu catatan nyata. Sebut tabel-tabelnya, kunci utama dan kunci tamu, serta satu kalimat alasan tiap pemecahan.",
+    "min": 150
+   },
+   {
+    "id": "mutu",
+    "label": "Enam pemeriksaan mutu",
+    "petunjuk": "Periksa kelengkapan, keunikan, keabsahan, kecocokan, kemutakhiran, ketertelusuran. Tulis hasil sebagai pecahan.",
+    "min": 120
+   },
+   {
+    "id": "wewenang",
+    "label": "Siapa menjaga data acuan",
+    "petunjuk": "Usulkan siapa yang berwenang menambah dan mengubah data acuan, dan cara memeriksanya.",
+    "min": 80
+   }
+  ]
+ },
+ {
+  "bab": 7,
+  "judul": "Jaringan dan Telekomunikasi",
+  "ringkasan": "Perjalanan data, kecepatan, jeda, keandalan, lingkup jaringan, nirkabel dan seluler, serta kesiapan saat sambungan putus.",
+  "buku": {
+   "teks": "Bab VII, Jaringan"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Mengapa menaikkan kecepatan langganan belum tentu menyelesaikan keluhan jaringan lambat?",
+  "lembar": [
+   {
+    "id": "ukur",
+    "label": "Pengukuran ping",
+    "petunjuk": "Jalankan ping ke satu alamat tetap pada tiga waktu berbeda (jeda rata-rata dan paket hilang). Tulis hasil dan tiga temuan.",
+    "min": 120
+   },
+   {
+    "id": "peta",
+    "label": "Peta jaringan dan wewenang",
+    "petunjuk": "Gambarkan dengan kata-kata jaringan satu tempat: bagian yang bisa diperbaiki sendiri dan yang hanya bisa dilaporkan.",
+    "min": 100
+   },
+   {
+    "id": "rencana",
+    "label": "Rencana sambungan putus",
+    "petunjuk": "Susun rencana satu jam tanpa internet tanpa membeli apa pun: dua angka penentu, langkah, aturan memasukkan susulan, cara menguji.",
+    "min": 100
+   }
+  ]
+ },
+ {
+  "bab": 8,
+  "judul": "E-Business dan E-Commerce",
+  "ringkasan": "Beban yang berpindah ke sistem, model hubungan, sumber pendapatan, enam bagian penjualan daring, pilihan saluran, dan rencana bertahap.",
+  "buku": {
+   "teks": "Bab VIII, E-Business"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Mengapa pesanan yang sudah masuk lewat sistem bisa menjadi titik gagal paling mahal?",
+  "lembar": [
+   {
+    "id": "pelanggan",
+    "label": "Pisahkan kelompok pelanggan",
+    "petunjuk": "Untuk satu usaha, tulis kelompok pelanggannya, model hubungannya, dan satu tuntutan sistem tiap kelompok.",
+    "min": 120
+   },
+   {
+    "id": "kesiapan",
+    "label": "Kesiapan enam bagian",
+    "petunjuk": "Nilai ditemukan, dilihat, dipesan, dibayar, dipenuhi, dilayani: siap, belum siap (sebabnya), atau tidak berlaku. Minimal dua disertai angka.",
+    "min": 150
+   },
+   {
+    "id": "rencana",
+    "label": "Rencana bertahap",
+    "petunjuk": "Tahap pertama yang bisa jalan tanpa membangun apa pun, ukuran berhasil, ambang berhenti, dan satu risiko beserta tandanya.",
+    "min": 120
+   }
+  ]
+ },
+ {
+  "bab": 9,
+  "judul": "Keamanan Sistem Informasi",
+  "ringkasan": "Tiga sifat yang dilindungi, ancaman, pengendalian berlapis, tanggap insiden, akses yang pantas, dan penilaian risiko.",
+  "buku": {
+   "teks": "Bab IX, Keamanan Sistem Informasi"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Ambil satu kejadian keamanan di sekitarmu. Sifat mana yang gagal, dan pengendalian termurah apa yang bisa mencegahnya?",
+  "lembar": [
+   {
+    "id": "risiko",
+    "label": "Tiga risiko",
+    "petunjuk": "Untuk satu organisasi: tiga risiko, sifat yang terancam, tindakan, biaya, penanggung jawab (peran). Samarkan nama.",
+    "min": 150
+   },
+   {
+    "id": "insiden",
+    "label": "Rencana tanggap satu halaman",
+    "petunjuk": "Tulis enam langkah untuk organisasi itu, lalu catat kata yang membuat temanmu ragu saat membacanya.",
+    "min": 100
+   },
+   {
+    "id": "akses",
+    "label": "Empat pertanyaan akses",
+    "petunjuk": "Terapkan pada satu permintaan akses (nyata atau rekaan) dan usulkan bentuk yang lebih sempit.",
+    "min": 100
+   }
+  ]
+ },
+ {
+  "bab": 10,
+  "judul": "Isu Sosial dan Etika",
+  "ringkasan": "Pemakaian ulang data, keputusan oleh sistem, perubahan pekerjaan, rantai tanggung jawab, dan telaah etika.",
+  "buku": {
+   "teks": "Bab X, Isu Sosial dan Etika"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Sebutkan satu keputusan otomatis yang pernah kamu alami. Apakah ada keterjelasan, jalan banding, dan penanggung jawab?",
+  "lembar": [
+   {
+    "id": "terdampak",
+    "label": "Pihak terdampak dan empat sudut",
+    "petunjuk": "Pilih satu kasus. Sebut semua yang terdampak, lalu telaah dari akibat, kewajiban, keadilan, dan keteladanan.",
+    "min": 150
+   },
+   {
+    "id": "rantai",
+    "label": "Rantai tanggung jawab",
+    "petunjuk": "Telusuri pemberi tugas, perancang, penyedia, pelaksana, dan yang terdampak pada kasus itu.",
+    "min": 100
+   },
+   {
+    "id": "keputusan",
+    "label": "Usulan dan keputusan yang diminta",
+    "petunjuk": "Dua usulan berbiaya kecil, satu hal yang dipertahankan, satu keputusan yang diminta beserta batas waktunya.",
+    "min": 100
+   }
+  ]
+ },
+ {
+  "bab": 11,
+  "judul": "Business Intelligence dan Sistem Pendukung Keputusan",
+  "ringkasan": "Empat tingkat pertanyaan, jalan sebuah angka, papan angka dengan ambang, dan perbandingan pilihan.",
+  "buku": {
+   "teks": "Bab XI, Business Intelligence"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Mengapa laporan yang benar bisa tidak berguna? Jelaskan dengan tingkat pertanyaan dan keputusan.",
+  "lembar": [
+   {
+    "id": "keputusan",
+    "label": "Kepala keputusan dan ukuran",
+    "petunjuk": "Tulis siapa memutuskan apa dan seberapa sering, lalu tiga ukuran beserta ambang tindakannya.",
+    "min": 120
+   },
+   {
+    "id": "arti",
+    "label": "Arti ukuran dan keterangan data",
+    "petunjuk": "Tulis rumus tiap ukuran dalam kalimat biasa, sumber data, dan kekurangan data beserta penyebutnya.",
+    "min": 100
+   },
+   {
+    "id": "banding",
+    "label": "Bandingkan dua pilihan",
+    "petunjuk": "Pisahkan angka pasti dan asumsi, lalu cari titik balik untuk satu keputusanmu.",
+    "min": 120
+   }
+  ]
+ },
+ {
+  "bab": 12,
+  "judul": "Perencanaan Strategi Bisnis dan TI",
+  "ringkasan": "Rencana lawan daftar keinginan, sasaran terukur, portofolio, lembar nilai, biaya total kepemilikan, dan peta jalan.",
+  "buku": {
+   "teks": "Bab XII, Perencanaan Strategi"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Apa yang membuat sebuah rencana teknologi berbeda dari daftar keinginan?",
+  "lembar": [
+   {
+    "id": "sasaran",
+    "label": "Sasaran dan penghambat",
+    "petunjuk": "Dua sasaran terukur dari satu organisasi beserta penghambat nyatanya.",
+    "min": 100
+   },
+   {
+    "id": "portofolio",
+    "label": "Empat usulan dan kotaknya",
+    "petunjuk": "Tempatkan empat usulan pada portofolio, satu kalimat alasan tiap usulan, dan nilai bobotnya.",
+    "min": 150
+   },
+   {
+    "id": "jalan",
+    "label": "Peta jalan",
+    "petunjuk": "Susun gelombang pengerjaan, ketergantungan, biaya serta jam orang, dan usulan yang tidak dikerjakan beserta tanggal tinjau.",
+    "min": 120
+   }
+  ]
+ },
+ {
+  "bab": 13,
+  "judul": "Keselarasan dan Penerapan Sistem Informasi",
+  "ringkasan": "Tiga bentuk kegagalan, enam pemeriksaan keselarasan, sebab penolakan, faktor keberhasilan, perpindahan, dan pemeriksaan pemakaian.",
+  "buku": {
+   "teks": "Bab XIII, Keselarasan dan Penerapan"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Mengapa sistem yang selesai tepat waktu bisa tidak mengubah apa pun?",
+  "lembar": [
+   {
+    "id": "amati",
+    "label": "Pengamatan satu sistem",
+    "petunjuk": "Pilih sistem di sekitarmu. Hitung langkah cara lama dan baru, lalu tentukan bentuk kegagalan atau bukti berhasilnya.",
+    "min": 150
+   },
+   {
+    "id": "tali",
+    "label": "Enam pemeriksaan keselarasan",
+    "petunjuk": "Tandai tali yang tersambung dan putus beserta buktinya.",
+    "min": 120
+   },
+   {
+    "id": "pindah",
+    "label": "Rencana perpindahan",
+    "petunjuk": "Cara berpindah beserta alasan, tanggal cara lama berhenti, jalan kembali, serta pemeriksaan hari ke-30 dan ke-90.",
+    "min": 120
+   }
+  ]
+ },
+ {
+  "bab": 14,
+  "judul": "Tren Teknologi dan TI Global",
+  "ringkasan": "Menilai teknologi baru, lima teknologi, kecerdasan buatan di meja kerja, bekerja lintas negara, presentasi, dan portofolio.",
+  "buku": {
+   "teks": "Bab XIV, Tren Teknologi"
+  },
+  "video": [],
+  "jenis": "konsep",
+  "challenge": true,
+  "pertanyaanKonsep": "Bagaimana kamu menilai sebuah tawaran teknologi baru tanpa ikut-ikutan?",
+  "lembar": [
+   {
+    "id": "saring",
+    "label": "Lima pertanyaan penyaring",
+    "petunjuk": "Terapkan pada satu tawaran nyata, lalu simpulkan: tanggapi sekarang, amati dengan syarat, atau tidak perlu.",
+    "min": 150
+   },
+   {
+    "id": "ai",
+    "label": "Cara memakai AI",
+    "petunjuk": "Ceritakan satu pemakaian AI: apa yang kamu serahkan, bagaimana memeriksanya, dan data apa yang tidak boleh masuk.",
+    "min": 100
+   },
+   {
+    "id": "portofolio",
+    "label": "Baris portofolio",
+    "petunjuk": "Tulis minimal lima baris hasil kerjamu sepanjang mata kuliah, berisi angka beserta penyebutnya.",
+    "min": 150
+   }
+  ]
+ }
+]

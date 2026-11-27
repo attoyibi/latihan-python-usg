@@ -1,0 +1,28 @@
+{
+ "bab": 7,
+ "jenis": "konsep",
+ "judul": "Tiga keluhan \"jaringannya lemot\"",
+ "soal": [
+  "Dalam seminggu ada tiga keluhan: kantor berat tiap Senin pagi, internet putus tiga jam hari Rabu, dan sales di Lamongan kadang gagal membuka aplikasi. Pisahkan memakai konsep Bab 7.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Buku Bab VII bagian B dan C (perjalanan data; kecepatan, jeda, keandalan)", "Buku Bab VII bagian D dan E (lingkup jaringan, nirkabel dan seluler)", "Buku Bab VII bagian F (kesiapan sambungan putus, laporan gangguan)"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Untuk tiap keluhan tulis tiga hal: kapan, siapa, dan apa yang gagal. Lalu tentukan di sisi mana garis wewenangnya."},
+  {"jenis": "buku", "isi": "Bab VII bagian C membedakan kecepatan, jeda, dan keandalan."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 7, terutama slide perjalanan data."}
+ ],
+ "butir": [
+  {"tipe": "urutkan", "tanya": "Urutkan titik yang dilewati permintaan dari ponsel atau komputer sampai ke data.", "langkah": ["Perangkat pemakai", "Jaringan di dalam gedung", "Sambungan penyedia ke luar", "Internet umum", "Pusat data tempat aplikasi berjalan", "Aplikasi dan basis data"], "penjelasan": "Organisasi hanya berkuasa penuh atas dua titik pertama."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan pekerjaan dengan ukuran sambungan yang paling memengaruhinya.", "pasangan": [["Mengunduh berkas besar", "Kecepatan (bandwidth)"], ["Aplikasi ringan yang bolak-balik meminta data", "Jeda (latency)"], ["Rapat daring dengan suara", "Keandalan (paket hilang, jitter)"]], "penjelasan": "Tiga ukuran berbeda, tiga cara memeriksa yang berbeda."},
+  {"tipe": "pilgan", "tanya": "Langganan 100 megabit per detik. Secara teori, berkas 100 megabyte paling cepat selesai dalam sekitar...", "opsi": ["1 detik", "8 detik", "80 detik", "100 detik"], "benar": 1, "penjelasan": "1 byte = 8 bit. 100 MB = 800 megabit, dibagi 100 megabit per detik = 8 detik."},
+  {"tipe": "pilgan", "tanya": "Berkas besar tetap terunduh cepat, tetapi membuka halaman biasa terasa berat. Kesimpulan yang tepat adalah...", "opsi": ["Kecepatan bukan penyebabnya; periksa jeda dan paket hilang", "Naikkan paket langganan", "Ganti semua komputer", "Internet sudah pasti normal"], "benar": 0, "penjelasan": "Menaikkan kecepatan hampir tidak mengubah jeda dan keandalan."},
+  {"tipe": "seret", "tanya": "Pilah menurut wewenang organisasi.", "wadah": [{"id": "p", "nama": "Bisa diperbaiki sendiri"}, {"id": "l", "nama": "Hanya diukur dan dilaporkan"}], "butir": [{"teks": "Titik akses Wi-Fi kantor", "wadah": "p"}, {"teks": "Kabel dan sakelar di gudang", "wadah": "p"}, {"teks": "Komputer pemakai", "wadah": "p"}, {"teks": "Jaringan penyedia internet", "wadah": "l"}, {"teks": "Pusat data penyedia aplikasi", "wadah": "l"}, {"teks": "Menara seluler operator", "wadah": "l"}], "penjelasan": "Garis wewenang menentukan bentuk pekerjaannya: memperbaiki atau mengumpulkan bukti."},
+  {"tipe": "pilgan", "tanya": "Mengapa memperbaiki Wi-Fi kantor tidak menyelesaikan keluhan sales di Lamongan?", "opsi": ["Karena Wi-Fi kantor terlalu cepat", "Karena perjalanan datanya lewat jaringan seluler dan tidak melewati jaringan kantor", "Karena aplikasinya hanya untuk komputer", "Karena ponselnya pasti rusak"], "benar": 1, "penjelasan": "Sales memakai seluler yang kualitasnya berubah menurut tempat."},
+  {"tipe": "banyak", "tanya": "Apa yang benar tentang jaringan nirkabel di gedung?", "opsi": ["Semua perangkat pada satu titik akses berbagi kemampuan yang sama", "Tembok dan rak logam mengurangi sinyal", "Menambah titik akses pada saluran yang sama selalu memperbaiki keadaan", "Dua titik akses berdekatan di saluran sama bisa saling mengganggu", "Makin banyak perangkat, makin cepat sambungan tiap perangkat"], "benar": [0, 1, 3], "penjelasan": "Saluran perlu ditata; menambah titik akses bisa memperburuk."},
+  {"tipe": "banyak", "tanya": "Mana yang sebaiknya ada dalam laporan gangguan ke penyedia?", "opsi": ["Tanggal dan jam kejadian", "Siapa terdampak dan siapa tidak", "Bukti pengukuran dari dua sumber", "Akibat yang bisa dihitung dan permintaan tertulis", "Kalimat \"internet lambat, tolong dicek\" saja", "Dugaan nama petugas penyedia yang bersalah"], "benar": [0, 1, 2, 3], "penjelasan": "Bukti mengubah keluhan menjadi laporan yang ditindaklanjuti."},
+  {"tipe": "pilgan", "tanya": "Dua langganan internet dari dua penyedia otomatis membuat aman dari putus?", "opsi": ["Ya, selalu aman", "Tidak, perlu dipastikan jalur fisiknya benar-benar berbeda", "Ya, asal kecepatannya sama", "Tidak ada gunanya sama sekali"], "benar": 1, "penjelasan": "Keduanya bisa memakai kabel di jalan yang sama atau satu menyewa dari yang lain."},
+  {"tipe": "banyak", "tanya": "Rencana menghadapi sambungan putus yang baik mencakup...", "opsi": ["Formulir kertas cadangan dengan jam sebenarnya", "Aturan memasukkan data susulan", "Uji berkala dengan memutus sambungan pada jam yang disepakati", "Mengandalkan ingatan petugas setelah tersambung", "Menambah paket kecepatan sebagai satu-satunya rencana"], "benar": [0, 1, 2], "penjelasan": "Catatan dari ingatan hampir selalu berbeda dari kejadian."}
+ ]
+}

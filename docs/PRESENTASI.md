@@ -1,0 +1,55 @@
+# Materi bergambar (presentasi per bab)
+
+Dipakai oleh mata kuliah yang di `site/data/matakuliah.json` bertanda `"presentasi": true` (sekarang: `konsep-sistem-informasi`).
+Mata kuliah lain tidak terpengaruh.
+
+## Cara memakai di kelas
+
+1. Buka mata kuliah, tekan nomor bab pada kartu **Materi bergambar per bab** (atau tombol **Buka materi** di halaman bab).
+2. Tombol **Layar penuh** (atau tekan F) sebelum membagikan layar. Tombol Esc untuk keluar.
+3. Kendali: panah kanan atau spasi = lanjut, panah kiri = mundur, Home dan End = awal dan akhir, **Daftar slide** untuk melompat.
+4. Slide yang bisa dimainkan: klik bagian diagram untuk membaca keterangannya; kuis (pilih lalu **Lihat jawaban**);
+   pilah kartu (ketuk kartu, ketuk kotak); kartu kesalahan umum (ketuk untuk perbaikannya); hitung mundur diskusi.
+
+Untuk peserta: **Mode baca** (otomatis di ponsel), **Unduh PDF** (jendela cetak browser, pilih "Simpan sebagai PDF"), dan
+**Unduh offline** (satu berkas HTML yang bisa dibuka tanpa internet).
+
+## Berkas
+
+- `site/data/kuliah/<mk>/presentasi/bab-NN.json`  isi slide: `{ "bab": 1, "judul": "...", "slide": [ ... ] }`
+- `site/js/presentasi/svg.js`  ikon, diagram, komik (digambar dari data, tanpa berkas gambar)
+- `site/js/presentasi/slide.js`  jenis slide
+- `site/js/presentasi/tampil.js`  penayang dan unduhan
+- `site/css/presentasi.css`
+
+## Jenis slide
+
+| jenis | kolom |
+|---|---|
+| `sampul` | judul, subjudul, ikon[4] |
+| `komik` | judul, panel[2-4]: latar, ket, tokoh[{n, gaya, muka, baju}], balon[[indeks tokoh, teks]] (maks 2 balon) |
+| `tujuan`, `aturan`, `rangkuman` | butir[] (2-6) |
+| `konsep` | judul, kunci, sederhana, penting, gambar |
+| `gambar` | judul, kunci?, gambar, catatan? |
+| `tabel` | judul, kunci?, kepala[], baris[][], catatan? |
+| `contoh` | judul, situasi, langkah[[judul, isi]] (maks 5), hasil? |
+| `kuis` | tanya, opsi[3-5], benar[indeks], jelaskan |
+| `pilah` | tanya, wadah[2-4], kartu[[teks, indeks wadah]] (4-8) |
+| `salah` | pasangan[[keliru, perbaikan]] |
+| `diskusi` | tanya[], menit |
+| `sumber` | bagian |
+
+Jenis diagram (`gambar.jenis`): `alur`, `tangga`, `siklus`, `lapisan`, `piramida`, `hub`, `banding`, `matriks`, `rantai`,
+`batang`, `relasi`. Butir: `{ "j": judul, "k": keterangan, "ikon": nama }`.
+Latar komik: gudang, kantor, toko, rapat, jalan, rumah, kelas, server. Muka: senang, biasa, cemas, bingung, kaget.
+
+Soal pada slide `kuis` sebaiknya berbeda dari soal di halaman bab, karena slide menampilkan jawabannya.
+
+## Memeriksa
+
+```powershell
+node tools/uji_presentasi.mjs
+```
+
+Tata letak (teks terpotong atau keluar kotak) diperiksa di browser: jalankan `python tools/server_uji.py`, buka satu halaman
+presentasi, muat `/__alat/periksa_tata_presentasi.js`, lalu panggil `periksaTata()` di console.

@@ -1,0 +1,28 @@
+{
+ "bab": 10,
+ "jenis": "konsep",
+ "judul": "\"Maaf, sistemnya begitu\"",
+ "soal": [
+  "Pesanan Toko Bangun Rejo, pelanggan enam tahun, ditolak otomatis; nomor pelanggan akan dipakai promosi; dan pekerjaan Nia berkurang sepertiga. Telaah dengan konsep Bab 10.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Buku Bab X bagian B (perpindahan keperluan)", "Buku Bab X bagian C dan D (tiga penyangga keputusan, perubahan pekerjaan)", "Buku Bab X bagian E sampai G (rantai tanggung jawab, tangga tindakan, telaah)"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Tanyakan: siapa yang dirugikan, apakah ia tahu, dan siapa yang bisa dimintai jawaban."},
+  {"jenis": "buku", "isi": "Bab X bagian B dan C."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 10, terutama slide rantai tanggung jawab."}
+ ],
+ "butir": [
+  {"tipe": "pilgan", "tanya": "Nomor telepon dikumpulkan untuk mengabari pengiriman, lalu dipakai mengirim promosi massal. Ini disebut...", "opsi": ["Perpindahan keperluan", "Kebocoran data dari luar", "Cadangan data", "Enkripsi"], "benar": 0, "penjelasan": "Data tidak dicuri, tetapi dipakai untuk keperluan yang tidak disampaikan saat dikumpulkan."},
+  {"tipe": "banyak", "tanya": "Mana yang termasuk empat pertanyaan sebelum memakai ulang data?", "opsi": ["Dulu dikumpulkan untuk apa?", "Apakah pemiliknya akan terkejut?", "Apa untung ruginya bagi pemilik data?", "Adakah cara lain tanpa data ini?", "Berapa uang yang bisa diperoleh organisasi saja?", "Apakah datanya tersimpan rapi sehingga bebas dipakai?"], "benar": [0, 1, 2, 3], "penjelasan": "Penilaian dilihat dari sisi pemilik data."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan penyangga keputusan otomatis dengan maknanya.", "pasangan": [["Keterjelasan", "Orang tahu keputusan dibuat sistem dan atas dasar apa"], ["Jalan banding", "Ada manusia yang bisa membatalkan atau mengubah"], ["Penanggung jawab", "Ada peran jelas yang menjawab atas keputusan"]], "penjelasan": "Ketiganya berbiaya mendekati nol dan sering tidak ada."},
+  {"tipe": "pilgan", "tanya": "Penilaian otomatis sering menghukum seluruh toko di wilayah berjalan rusak yang terlambat bayar. Akar masalahnya...", "opsi": ["Komputer terlalu lambat", "Data masa lalu memuat keadaan yang alasannya tidak dicatat sehingga hasilnya berpihak", "Toko tidak punya internet", "Harga terlalu murah"], "benar": 1, "penjelasan": "Catat alasan kejadian dan periksa hasil penilaian per kelompok."},
+  {"tipe": "banyak", "tanya": "Tindakan berbiaya kecil yang mengurangi bias penilaian?", "opsi": ["Mencatat alasan di balik keterlambatan", "Memeriksa hasil penilaian menurut wilayah atau lama berlangganan", "Menghapus semua pelanggan lama", "Menyembunyikan cara penilaian dari semua orang"], "benar": [0, 1], "penjelasan": "Keduanya memberi cara menemukan keadaan yang tidak adil."},
+  {"tipe": "urutkan", "tanya": "Urutkan tangga tindakan ketika tidak setuju, dari yang paling ringan.", "langkah": ["Bertanya tanpa menuduh", "Menawarkan bentuk yang lebih sempit", "Mengingatkan secara tertulis", "Menaikkan ke tingkat di atas sambil memberi tahu", "Menolak mengerjakan yang melanggar hukum atau membahayakan", "Keluar sebagai pilihan terakhir"], "penjelasan": "Hampir semua keadaan selesai di anak tangga pertama atau kedua."},
+  {"tipe": "pilgan", "tanya": "Pelanggan bertanya mengapa pesanannya ditolak. Jawaban yang paling bertanggung jawab?", "opsi": ["\"Maaf, sistemnya begitu\"", "Menjelaskan apa yang bisa dan tidak bisa diubah, siapa yang berwenang, dan kapan ia mendapat jawaban", "Mengabaikan pesan", "Menyalahkan penyedia aplikasi"], "benar": 1, "penjelasan": "Jalan keluar bagi orang yang terdampak sekaligus informasi bahwa penilaian bisa keliru."},
+  {"tipe": "banyak", "tanya": "Apa yang termasuk tanggung jawab perancang sistem?", "opsi": ["Mengingatkan akibat yang bisa diperkirakan", "Menyediakan keterjelasan dan jalan banding", "Menuliskan hal yang tidak disetujuinya", "Menjamin sistem tidak pernah merugikan siapa pun", "Menanggung sendiri semua keputusan yang diambil pelaksana"], "benar": [0, 1, 2], "penjelasan": "Janji tidak pernah merugikan tidak bisa dipenuhi siapa pun."},
+  {"tipe": "seret", "tanya": "Pilah perubahan pekerjaan.", "wadah": [{"id": "p", "nama": "Tugas berpindah ke yang lebih bernilai"}, {"id": "s", "nama": "Menyempit jadi pemantauan"}, {"id": "k", "nama": "Berkurang tanpa pengganti"}], "butir": [{"teks": "Admin tidak lagi mengetik pesanan, kini menindaklanjuti piutang", "wadah": "p"}, {"teks": "Petugas hanya memantau layar dan menangani pengecualian", "wadah": "s"}, {"teks": "Sepertiga jam kerja hilang dan belum ada tugas lain", "wadah": "k"}], "penjelasan": "Tanggapan yang wajar untuk ketiganya berbeda; jangan ada yang diputuskan diam-diam."},
+  {"tipe": "pilgan", "tanya": "Penutup telaah etika yang paling berguna adalah...", "opsi": ["\"Mohon menjadi perhatian\"", "Satu keputusan yang diminta, kepada siapa, dan batas waktunya", "Daftar pasal tanpa usulan", "Permintaan agar otomatisasi dihentikan selamanya"], "benar": 1, "penjelasan": "Rapat dipaksa menghasilkan sesuatu."}
+ ]
+}

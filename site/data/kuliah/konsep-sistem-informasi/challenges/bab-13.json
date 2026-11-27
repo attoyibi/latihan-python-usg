@@ -1,0 +1,28 @@
+{
+ "bab": 13,
+ "jenis": "konsep",
+ "judul": "Selesai tepat waktu, tetapi tidak dipakai",
+ "soal": [
+  "Hanya 11 dari 40 toko memesan lewat halaman pesanan, buku tulis piutang masih diisi tiap hari, dan papan angka tidak mengubah keputusan. Periksa dengan konsep Bab 13.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Buku Bab XIII bagian B (tiga bentuk kegagalan, enam pemeriksaan keselarasan)", "Buku Bab XIII bagian C dan D (sebab penolakan, faktor keberhasilan)", "Buku Bab XIII bagian E dan F (cara berpindah, jalan kembali, pemeriksaan pemakaian)"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Periksa dulu sebelum menyalahkan orangnya. Hitung langkah kerja cara lama dan cara baru."},
+  {"jenis": "buku", "isi": "Bab XIII bagian B, C, dan E."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 13, terutama slide cara berpindah."}
+ ],
+ "butir": [
+  {"tipe": "cocokkan", "tanya": "Pasangkan bentuk kegagalan dengan contohnya.", "pasangan": [["Tidak dipakai sama sekali", "Toko punya akun tetapi tidak pernah masuk"], ["Dipakai berdampingan dengan cara lama", "Modul piutang diisi, buku tulis tetap jalan"], ["Dipakai tetapi keputusan tidak berubah", "Papan angka dibuka, toko yang ditelepon tetap sama"]], "penjelasan": "Bentuk kedua dan ketiga sering tidak terlihat di laporan proyek."},
+  {"tipe": "banyak", "tanya": "Mana yang termasuk enam pemeriksaan keselarasan bisnis dan TI?", "opsi": ["Kegiatan TI menyebut sasaran usaha yang sama", "Keberhasilan diukur dengan ukuran usaha", "Ada peran sisi usaha yang bertanggung jawab atas hasil", "Rencana usaha mengakui batas kemampuan sistem", "Server memakai merek terbaru", "Semua pegawai sudah memiliki akun sistem"], "benar": [0, 1, 2, 3], "penjelasan": "Dua lainnya: pertemuan tetap, dan rencana TI ikut ditinjau saat rencana usaha berubah."},
+  {"tipe": "banyak", "tanya": "Sebab penolakan sistem baru yang dibahas di bab ini?", "opsi": ["Pekerjaan bertambah", "Kehilangan kendali atas pekerjaan", "Ukuran penilaian berubah tanpa diberi tahu", "Tidak dilibatkan sebelum dipasang", "Cara lama sudah cukup baginya", "Logo aplikasinya berbeda warna dari seragam", "Pemakai diberi pelatihan sebelum sistem dipasang"], "benar": [0, 1, 2, 3, 4], "penjelasan": "Lima sebab pertama dibahas di buku. Sosialisasi hanya mengatasi ketidaktahuan."},
+  {"tipe": "pilgan", "tanya": "Mencatat piutang di buku 3 langkah, di modul baru 7 langkah. Tindakan yang paling masuk akal?", "opsi": ["Mengulang sosialisasi lima kali", "Memangkas isian yang tidak dipakai dan menunjukkan manfaat yang meringankan pekerjaannya", "Memberi teguran", "Menyembunyikan buku tulis"], "benar": 1, "penjelasan": "Penolakan itu masuk akal; perbaiki alurnya."},
+  {"tipe": "pilgan", "tanya": "Siapa yang paling tepat menjadi pemilik proses perluasan pemesanan?", "opsi": ["Pembuat aplikasinya", "Kepala penjualan yang bertanggung jawab atas hasil dan berwenang mengubah cara kerja", "Penyedia internet", "Pelanggan paling muda"], "benar": 1, "penjelasan": "Tanggung jawab atas hasil berbeda dari tanggung jawab atas pengerjaan."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan cara berpindah dengan keadaan yang cocok.", "pasangan": [["Sekaligus", "Sistem kecil, pemakai sedikit"], ["Bertahap", "Organisasi bisa dipisah per bagian atau cabang"], ["Paralel", "Kesalahan berakibat besar, menyangkut uang"], ["Percontohan", "Rancangan belum diuji pada pemakai nyata"]], "penjelasan": "Perluasan 35 toko seharusnya dimulai dari percontohan."},
+  {"tipe": "banyak", "tanya": "Rencana jalan kembali yang baik mencakup...", "opsi": ["Siapa berwenang memutuskan kembali dan batas waktunya", "Langkah teknis", "Nasib data yang sudah masuk sistem baru", "Sudah pernah diuji", "Cukup disebut dalam kalimat \"kalau gagal, kembali\"", "Menunggu tanpa batas waktu sambil berharap membaik"], "benar": [0, 1, 2, 3], "penjelasan": "Yang tidak diuji belum bisa disebut ada."},
+  {"tipe": "pilgan", "tanya": "Pemeriksaan hari ke-30 terutama menjawab...", "opsi": ["Apakah sistem dipakai dan cara lama sudah berhenti", "Apakah keuntungan tahunan naik", "Apakah sistem perlu diganti total", "Berapa harga server"], "benar": 0, "penjelasan": "Hasil usaha diperiksa sekitar hari ke-90."},
+  {"tipe": "urutkan", "tanya": "Urutkan penyusunan penghentian buku tulis piutang.", "langkah": ["Pilih cara paralel tiga minggu dan alasannya", "Tetapkan tanggal berhenti cara lama oleh yang berwenang", "Tulis langkah kerja baru per peran", "Tetapkan syarat kelulusan masa paralel", "Tulis dan uji jalan kembali", "Tetapkan pemeriksaan hari ke-30 dan ke-90"], "penjelasan": "Hampir semuanya bukan urusan perangkat lunak."},
+  {"tipe": "pilgan", "tanya": "Sistem dipakai dengan baik tetapi ukuran usaha tidak bergerak. Arti yang paling penting?", "opsi": ["Tim harus disalahkan", "Dugaan yang mendasari usulan mungkin keliru dan perlu disampaikan apa adanya", "Pemeriksaan dihentikan", "Pemakai pasti belum terbiasa"], "benar": 1, "penjelasan": "Temuan jujur lebih berharga daripada laporan yang menutupinya."}
+ ]
+}

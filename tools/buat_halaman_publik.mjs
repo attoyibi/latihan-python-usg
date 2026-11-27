@@ -26,6 +26,8 @@ const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 const baca = (p) => JSON.parse(readFileSync(p, "utf8"));
 const dua = (n) => String(n).padStart(2, "0");
 const bahasaNama = { python: "Python", java: "Java" };
+// Mata kuliah tanpa bahasa pemrograman (teori).
+const namaBahasa = (c) => bahasaNama[c.bahasa] || c.bahasa || "Teori";
 
 const keluaran = new Map(); // jalur relatif terhadap site -> isi
 
@@ -106,7 +108,7 @@ const orang = { "@type": "Person", name: PEMBUAT.nama, url: PEMBUAT.url };
 
 function halamanIndeks(mks) {
   const jalur = "/belajar/";
-  const items = mks.map((c) => `<div class="kartu"><h3><a href="/belajar/${c.id}/">${esc(c.nama)}</a></h3><p class="kecil">${esc(bahasaNama[c.bahasa] || c.bahasa)} &middot; ${c.bab.length} bab</p><p>${esc(c.deskripsi)}</p></div>`).join("\n");
+  const items = mks.map((c) => `<div class="kartu"><h3><a href="/belajar/${c.id}/">${esc(c.nama)}</a></h3><p class="kecil">${esc(namaBahasa(c))} &middot; ${c.bab.length} bab</p><p>${esc(c.deskripsi)}</p></div>`).join("\n");
   const jsonld = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: NAMA_SITUS, item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Mata kuliah", item: SITE + jalur }] },
     { "@context": "https://schema.org", "@type": "ItemList", itemListElement: mks.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + "/belajar/" + c.id + "/", name: c.nama })) },
@@ -126,7 +128,8 @@ ${items}
 
 function halamanKuliah(c) {
   const jalur = "/belajar/" + c.id + "/";
-  const bhs = bahasaNama[c.bahasa] || c.bahasa;
+  const bhs = namaBahasa(c);
+  const teori = !c.bahasa;
   const daftar = c.bab.map((b) => `<li><a href="/belajar/${c.id}/bab-${dua(b.bab)}/">Bab ${b.bab}: ${esc(b.judul)}</a><br><span class="kecil">${esc(b.ringkasan || "")}</span></li>`).join("\n");
   const jsonld = [
     {
@@ -140,7 +143,7 @@ function halamanKuliah(c) {
       provider: { "@type": "Organization", name: "Universitas Qomaruddin (USG) Gresik" },
       author: orang,
       educationalLevel: "Pemula",
-      teaches: bhs,
+      teaches: teori ? c.nama : bhs,
       hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: "PT" + c.bab.length * 2 + "H" },
       offers: { "@type": "Offer", price: "0", priceCurrency: "IDR", category: "Free" },
       hasPart: c.bab.map((b) => ({ "@type": "LearningResource", name: "Bab " + b.bab + ": " + b.judul, url: SITE + jalur + "bab-" + dua(b.bab) + "/" })),
@@ -148,10 +151,10 @@ function halamanKuliah(c) {
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: NAMA_SITUS, item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Mata kuliah", item: SITE + "/belajar/" }, { "@type": "ListItem", position: 3, name: c.nama, item: SITE + jalur }] },
   ];
   return (
-    kepala({ judul: c.nama + " dengan " + bhs + ": " + c.bab.length + " bab latihan gratis | " + NAMA_SITUS, deskripsi: c.deskripsi + " " + c.bab.length + " bab, gratis, tanpa instal.", jalur, jsonld }) +
+    kepala({ judul: teori ? c.nama + ": " + c.bab.length + " bab materi bergambar dan latihan | " + NAMA_SITUS : c.nama + " dengan " + bhs + ": " + c.bab.length + " bab latihan gratis | " + NAMA_SITUS, deskripsi: c.deskripsi + " " + c.bab.length + " bab, gratis, tanpa instal.", jalur, jsonld }) +
     `<div class="wrap">
 <p class="crumb"><a href="/">${esc(NAMA_SITUS)}</a> / <a href="/belajar/">Mata kuliah</a> / ${esc(c.nama)}</p>
-<h1>${esc(c.nama)} dengan ${esc(bhs)}</h1>
+<h1>${esc(teori ? c.nama : c.nama + " dengan " + bhs)}</h1>
 <p class="lead">${esc(c.deskripsi)}</p>
 <a class="cta" href="${esc(aplikasi(c.id))}">Mulai belajar (perlu masuk)</a>
 <h2>Isi mata kuliah: ${c.bab.length} bab</h2>
@@ -160,9 +163,10 @@ ${daftar}
 </ol>
 <h2>Cara belajarnya</h2>
 <ul class="plain">
-<li>Tulis kode ${esc(bhs)} langsung di browser, tanpa instal apa pun, dan lihat hasilnya saat itu juga.</li>
-<li>Tiap bab punya tantangan koding yang diperiksa otomatis, dan sebagian bab punya praktik dua bagian.</li>
-<li>Kerjakan dengan urutan bebas; progresmu tersimpan dan bisa dijadikan laporan PDF.</li>
+${(teori
+  ? ["Pelajari materi bergambar tiap bab: cerita, diagram, dan latihan singkat.", "Tiap bab punya soal pilihan yang diperiksa otomatis dan lembar kerja untuk diisi sebelum kelas.", "Kerjakan dengan urutan bebas; progresmu tersimpan dan lembar kerja bisa dijadikan PDF."]
+  : ["Tulis kode " + bhs + " langsung di browser, tanpa instal apa pun, dan lihat hasilnya saat itu juga.", "Tiap bab punya tantangan koding yang diperiksa otomatis, dan sebagian bab punya praktik dua bagian.", "Kerjakan dengan urutan bebas; progresmu tersimpan dan bisa dijadikan laporan PDF."]
+).map((s) => `<li>${esc(s)}</li>`).join("\n")}
 </ul>
 </div>
 ` + kaki
@@ -172,7 +176,7 @@ ${daftar}
 function halamanBab(c, i) {
   const b = c.bab[i];
   const jalur = "/belajar/" + c.id + "/bab-" + dua(b.bab) + "/";
-  const bhs = bahasaNama[c.bahasa] || c.bahasa;
+  const bhs = namaBahasa(c);
   const sebelum = c.bab[i - 1];
   const sesudah = c.bab[i + 1];
   const video = (b.video || []).map((v) => `<li><a href="${esc(ytUrl(v.id))}" rel="noopener" target="_blank">${esc(v.judul)}</a>${v.channel ? ' <span class="kecil">(' + esc(v.channel) + ")</span>" : ""}</li>`).join("\n");
@@ -213,7 +217,7 @@ ${latihan.length ? `<h2>Yang akan kamu kerjakan</h2>\n<ul class="plain">\n${lati
 }
 
 function prarender(mks) {
-  const kartu = mks.map((c) => `<li><a href="/belajar/${c.id}/"><strong>${esc(c.nama)}</strong></a> (${esc(bahasaNama[c.bahasa] || c.bahasa)}, ${c.bab.length} bab): ${esc(c.deskripsi)}</li>`).join("\n");
+  const kartu = mks.map((c) => `<li><a href="/belajar/${c.id}/"><strong>${esc(c.nama)}</strong></a> (${esc(namaBahasa(c))}, ${c.bab.length} bab): ${esc(c.deskripsi)}</li>`).join("\n");
   return `<!--PRARENDER-->
 <section class="prarender" style="max-width:820px;margin:0 auto;padding:24px 0">
 <h1>${esc(NAMA_SITUS)}: belajar Python dan Java langsung di browser</h1>
@@ -267,7 +271,7 @@ function llms(mks, penuh) {
   const t = [`# ${NAMA_SITUS}`, "", `> Situs latihan koding gratis tanpa instal: tulis dan jalankan kode Python dan Java langsung di browser. Dibuat oleh ${PEMBUAT.nama} (${PEMBUAT.url}) untuk mahasiswa Universitas Qomaruddin (USG) Gresik dan pemula umum. Bahasa: Indonesia.`, ""];
   t.push("Aplikasi latihan memerlukan akun; halaman di bawah ini adalah ringkasan publik tiap mata kuliah dan bab.", "");
   for (const c of mks) {
-    t.push(`## ${c.nama} (${bahasaNama[c.bahasa] || c.bahasa})`, "", c.deskripsi, "", `- [Ringkasan mata kuliah](${SITE}/belajar/${c.id}/)`);
+    t.push(`## ${c.nama} (${namaBahasa(c)})`, "", c.deskripsi, "", `- [Ringkasan mata kuliah](${SITE}/belajar/${c.id}/)`);
     for (const b of c.bab) {
       t.push(`- [Bab ${b.bab}: ${b.judul}](${SITE}/belajar/${c.id}/bab-${dua(b.bab)}/)${penuh ? "" : ": " + (b.ringkasan || "")}`);
       if (penuh) {
