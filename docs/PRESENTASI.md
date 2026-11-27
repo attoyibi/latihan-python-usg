@@ -58,6 +58,9 @@ Diagram `bagan` (flowchart, DFD, UML): `ukuran` [lebar, tinggi], `simpul[{id, x,
 `garis[{dari, ke, label, lewat, panah, putus, ujung: "komposisi", a, b}]`, `batas[]`. Bentuk: mulai, io, proses,
 keputusan, entitas, bulat, simpan, aktor, kasus, kelas.
 
+Slide di luar buku ajar diberi kolom `"tambahan": "topik (RPS minggu N)"`; tandanya muncul di slide, dan slide `sumber`
+bab itu mencantumkan `rujukan[]`.
+
 ## Tanda minggu RPS
 
 Kolom `rps` pada tiap bab di `materi.json`: `{"minggu": [11], "sifat": "utama"}`; sifat lain: `pendukung`, `pengayaan`

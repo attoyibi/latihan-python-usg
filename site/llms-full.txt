@@ -260,7 +260,7 @@ Bagaimana organisasi mengubah data menjadi keputusan: komponen, jenis, teknologi
   - Rujukan buku: Bab IX, Keamanan Sistem Informasi
   - Tantangan: Tiga kejadian dalam satu minggu
 - [Bab 10: Isu Sosial dan Etika](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-10/)
-  - Ringkasan: Pemakaian ulang data, keputusan oleh sistem, perubahan pekerjaan, rantai tanggung jawab, dan telaah etika.
+  - Ringkasan: Pemakaian ulang data, keputusan oleh sistem, perubahan pekerjaan, rantai tanggung jawab, dan telaah etika. Ditambah kekayaan intelektual (HAKI).
   - Rujukan buku: Bab X, Isu Sosial dan Etika
   - Tantangan: "Maaf, sistemnya begitu"
 - [Bab 11: Business Intelligence dan Sistem Pendukung Keputusan](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-11/)
@@ -276,7 +276,7 @@ Bagaimana organisasi mengubah data menjadi keputusan: komponen, jenis, teknologi
   - Rujukan buku: Bab XIII, Keselarasan dan Penerapan
   - Tantangan: Selesai tepat waktu, tetapi tidak dipakai
 - [Bab 14: Tren Teknologi dan TI Global](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-14/)
-  - Ringkasan: Menilai teknologi baru, lima teknologi, kecerdasan buatan di meja kerja, bekerja lintas negara, presentasi, dan portofolio.
+  - Ringkasan: Menilai teknologi baru, lima teknologi, kecerdasan buatan di meja kerja, bekerja lintas negara, presentasi, dan portofolio. Ditambah mobile computing.
   - Rujukan buku: Bab XIV, Tren Teknologi
   - Tantangan: "Saya tidak mau ketinggalan"
 - [Bab 15: Analisis dan Perancangan Sistem (materi tambahan)](https://latihan-usg.vercel.app/belajar/konsep-sistem-informasi/bab-15/)

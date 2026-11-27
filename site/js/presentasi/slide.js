@@ -37,7 +37,7 @@ export const JENIS_SLIDE = {
   rangkuman: (s) => `${kepala(s, 'Yang dibawa pulang')}<ul class="pr-rangkum">${s.butir.map((b, i) => `<li data-l="${i + 1}">${ikonSvgKecil(i)}<span>${esc(b)}</span></li>`).join('')}</ul>`,
   sumber: (s, k) => s.luarBuku
     ? `<h2>Sumber belajar</h2><div class="pr-sumber"><p><strong>Materi tambahan ${esc(k.jadwal || '')}.</strong> Topik ini ada di RPS tetapi tidak dibahas di buku ajar mata kuliah.</p><p>Bacaan yang disarankan:</p><ul class="pr-rujukan">${(s.rujukan || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>${k.sumber?.url ? `<p><a class="pr-btn" href="${esc(k.sumber.url)}" target="_blank" rel="noopener">Buka buku ajar (bab terkait)</a></p>` : ''}<p class="pr-catatan">Disusun dengan bantuan AI dari pengetahuan umum bidang sistem informasi, bukan kutipan dari bacaan di atas. Tokoh, usaha, dan angka dalam contoh bersifat rekaan untuk belajar. Ikuti arahan dosen bila ada perbedaan.</p></div>`
-    : `<h2>Sumber belajar</h2><div class="pr-sumber"><p>Materi ini diringkas dari <strong>${esc(k.sumber?.judul || 'buku ajar')}</strong>, Bab ${k.bab}${s.bagian ? `: ${esc(s.bagian)}` : ''}.</p>${k.sumber?.url ? `<p><a class="pr-btn" href="${esc(k.sumber.url)}" target="_blank" rel="noopener">Buka buku ajar (Google Docs)</a></p><p class="pr-url">${esc(k.sumber.url)}</p>` : ''}<p>Setelah kelas: kerjakan soal dan lembar isian Bab ${k.bab} di situs latihan.</p><p class="pr-catatan">Ringkasan, gambar, dan cerita disusun dengan bantuan AI dari isi buku ajar. Tokoh dan usaha dalam cerita bersifat rekaan untuk belajar. Bila berbeda dengan buku, ikuti buku dan tanyakan kepada dosen.</p></div>`,
+    : `<h2>Sumber belajar</h2><div class="pr-sumber"><p>Materi ini diringkas dari <strong>${esc(k.sumber?.judul || 'buku ajar')}</strong>, Bab ${k.bab}${s.bagian ? `: ${esc(s.bagian)}` : ''}.</p>${k.sumber?.url ? `<p><a class="pr-btn" href="${esc(k.sumber.url)}" target="_blank" rel="noopener">Buka buku ajar (Google Docs)</a></p><p class="pr-url">${esc(k.sumber.url)}</p>` : ''}${s.rujukan?.length ? `<p>Slide bertanda <strong>Tambahan</strong> tidak ada di buku ajar. Bacaan untuk memeriksanya:</p><ul class="pr-rujukan">${s.rujukan.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}<p>Setelah kelas: kerjakan soal dan lembar isian Bab ${k.bab} di situs latihan.</p><p class="pr-catatan">Ringkasan, gambar, dan cerita disusun dengan bantuan AI dari isi buku ajar. Tokoh dan usaha dalam cerita bersifat rekaan untuk belajar. Bila berbeda dengan buku, ikuti buku dan tanyakan kepada dosen.</p></div>`,
 };
 
 function ikonSvgKecil(i) {
@@ -47,7 +47,9 @@ function ikonSvgKecil(i) {
 export function htmlSlide(s, konteks) {
   const f = JENIS_SLIDE[s.jenis];
   if (!f) throw new Error(`jenis slide tidak dikenal: ${s.jenis}`);
-  return f(s, konteks);
+  // Slide di luar buku ajar diberi tanda supaya peserta tahu sumbernya berbeda.
+  const tanda = s.tambahan ? `<span class="pr-tambahan">Tambahan di luar buku: ${esc(s.tambahan)}</span>` : '';
+  return tanda + f(s, konteks);
 }
 
 export const judulSlide = (s) => s.judul || { sampul: 'Sampul', komik: 'Cerita', tujuan: 'Tujuan', contoh: 'Contoh terpakai', kuis: 'Coba jawab', pilah: 'Pilah bersama', aturan: 'Cara memutuskan', salah: 'Kesalahan umum', diskusi: 'Diskusi kelas', rangkuman: 'Rangkuman', sumber: 'Sumber belajar' }[s.jenis] || s.jenis;
