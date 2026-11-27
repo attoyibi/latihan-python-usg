@@ -7,6 +7,7 @@ import { setBahasa } from './bahasa.js';
 import { muatIndeks, pakaiUjian, examStage, simpanSekarang, getExam } from './data.js';
 import { isOpen } from './logic/open.js';
 import * as store from './store.js';
+import * as server from './server.js';
 import { initCodeTools, syncScrollLock } from './codetools.js';
 import { pasangPenjagaFokus } from './fokus.js';
 import { html, show } from './ui.js';
@@ -50,8 +51,28 @@ export function kartuUjian(kuliah, userId) {
         return html`<a class="uj-item" href="#k/${kuliah.id}/ujian/${u.id}"><span><strong>${u.judul}</strong><br><span class="muted small">Bab ${u.babDari}–${u.babSampai}</span></span><span class="uj-lencana">${u.latihan ? html`<span class="badge info">Simulasi · boleh diulang</span>` : ''}<span class="badge ${st === 'selesai' ? 'ok' : st === 'belum' ? '' : 'warn'}">${LABEL[st]}</span></span></a>`;
       })}</div>`);
     el.hidden = false;
+    // Hasil yang sudah diterbitkan dosen: tombol di bawah ujiannya. Gagal (mis. server belum siap) = tanpa tombol.
+    server.hasilDaftar().then((hasil) => {
+      for (const x of (hasil || []).filter((h) => h.matakuliah_id === kuliah.id)) {
+        const item = el.querySelector(`a.uj-item[href="#k/${kuliah.id}/ujian/${x.ujian_id}"]`);
+        if (!item) continue;
+        const a = Object.assign(document.createElement('a'), { className: 'btn btn-primary btn-sm uj-lihat-hasil', href: `#k/${kuliah.id}/ujian/${x.ujian_id}/hasil`, textContent: 'Lihat hasil pengerjaan' });
+        item.after(a);
+        // Status di perangkat ini bisa "Belum dimulai" (ujian dikerjakan di perangkat lain): hasil terbit berarti selesai.
+        const lencana = item.querySelector('.uj-lencana .badge:last-child');
+        if (lencana) Object.assign(lencana, { className: 'badge ok', textContent: LABEL.selesai });
+      }
+    }).catch(() => {});
   });
   return el;
+}
+
+// Spanduk di atas halaman ujian bila hasilnya sudah terbit untuk akun ini.
+function spandukHasil(wadah, mk, ujianId) {
+  server.hasilDaftar().then((hasil) => {
+    if (!wadah.isConnected || !(hasil || []).some((h) => h.matakuliah_id === mk && h.ujian_id === ujianId)) return;
+    show(wadah, html`<div class="uj-hasil-spanduk" role="status"><strong>Hasil pengerjaanmu sudah terbit.</strong><a class="btn btn-primary btn-sm" href="#k/${mk}/ujian/${ujianId}/hasil">Lihat hasil pengerjaan</a></div>`);
+  }).catch(() => {});
 }
 
 // peserta = { id, nama, nim, kelas, peran }
@@ -63,7 +84,10 @@ export async function renderUjian(main, kuliah, ujianId, peserta) {
   const meta = daftar.find((u) => u.id === ujianId);
   const root = document.createElement('div');
   root.className = 'uj';
-  main.replaceChildren(root);
+  const spanduk = document.createElement('div');
+  spanduk.className = 'uj';
+  main.replaceChildren(spanduk, root);
+  if (meta) spandukHasil(spanduk, kuliah.id, ujianId);
   if (!meta) {
     show(root, html`<section class="card"><h2>Ujian tidak ditemukan</h2><p>Ujian ini belum dibuka untuk mata kuliah ${kuliah.nama}.</p><a class="btn btn-primary" href="#k/${kuliah.id}">Kembali ke mata kuliah</a></section>`);
     return;
@@ -102,6 +126,9 @@ export async function renderUjian(main, kuliah, ujianId, peserta) {
 
 // Tab "Ujian" di dashboard instruktur (jadwal, akomodasi, rekap nilai): lihat dosen.js.
 export { renderTabDosen } from './dosen.js';
+// Tab "Penilaian" instruktur dan halaman hasil peserta (migrasi 0014).
+export { renderTabNilai } from './penilaian-dosen.js';
+export { renderHasil } from './hasil.js';
 
 // Hanya untuk uji lokal (server_uji): menghapus keadaan ujian akun ini di browser.
 export function hapusLokal() { store.reset(); }

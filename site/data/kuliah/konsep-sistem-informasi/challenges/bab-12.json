@@ -1,0 +1,28 @@
+{
+ "bab": 12,
+ "jenis": "konsep",
+ "judul": "Enam usulan, satu anggaran",
+ "soal": [
+  "Anggaran teknologi Bu Har Rp25.000.000, usulan yang masuk Rp56.400.000. Tentukan yang dikerjakan dan alasannya memakai konsep Bab 12.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Buku Bab XII bagian B dan C (daftar keinginan, penurunan dari tujuan usaha)", "Buku Bab XII bagian D dan E (portofolio, lembar nilai, biaya total kepemilikan)", "Buku Bab XII bagian F (peta jalan bergelombang)"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Ukur semua usulan dengan penggaris yang sama: sasaran usaha. Hitung juga waktu orang."},
+  {"jenis": "buku", "isi": "Bab XII bagian C sampai F."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 12, terutama slide rantai penurunan dan peta jalan."}
+ ],
+ "butir": [
+  {"tipe": "banyak", "tanya": "Empat tanda pembeda rencana teknologi dari daftar keinginan adalah...", "opsi": ["Kaitan tiap usulan ke tujuan usaha", "Urutan beserta hal yang dikorbankan", "Kelengkapan biaya termasuk waktu orang", "Penanggung jawab dan waktunya", "Jumlah halaman yang banyak", "Memakai nama teknologi terbaru pada tiap usulan"], "benar": [0, 1, 2, 3], "penjelasan": "Menyebut apa yang tidak dikerjakan adalah bagian yang tidak bisa dipalsukan."},
+  {"tipe": "urutkan", "tanya": "Urutkan penurunan dari tujuan usaha sampai penanggung jawab.", "langkah": ["Tujuan usaha menurut pemilik", "Sasaran terukur", "Penghambat yang nyata", "Usulan tindakan", "Ukuran yang akan berubah", "Penanggung jawab"], "penjelasan": "Tanpa penghambat, usulan menjawab gejala."},
+  {"tipe": "pilgan", "tanya": "Mana sasaran yang terukur?", "opsi": ["Meningkatkan pelayanan pelanggan", "Menurunkan pelanggan yang berhenti memesan dari 23 menjadi paling banyak 10 pada akhir tahun depan", "Menjadi distributor modern", "Memakai teknologi terbaru"], "benar": 1, "penjelasan": "Angka, arah, dan batas waktu."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan kotak portofolio dengan cara menilainya.", "pasangan": [["Tulang punggung operasi", "Keandalan dan biaya"], ["Pengubah keadaan", "Sumbangan pada sasaran usaha"], ["Masih dicoba", "Biaya mencoba dan cepatnya tahu hasil"], ["Penunjang", "Dikerjakan semurah mungkin"]], "penjelasan": "Tiap kelompok dinilai dan dibiayai berbeda."},
+  {"tipe": "pilgan", "tanya": "Kapan bobot lembar nilai sebaiknya ditetapkan?", "opsi": ["Setelah tahu usulan mana yang menang", "Sebelum penilaian, pada pertemuan yang berbeda", "Tidak perlu bobot", "Oleh penawar produk"], "benar": 1, "penjelasan": "Agar lembar nilai tidak menjadi alat membenarkan pilihan yang sudah diambil."},
+  {"tipe": "banyak", "tanya": "Biaya mana yang hampir tidak pernah muncul di penawaran tetapi masuk biaya total kepemilikan?", "opsi": ["Waktu orang di dalam organisasi", "Biaya perubahan cara kerja", "Biaya mengakhiri sistem", "Harga lisensi yang tertulis", "Harga perangkat yang tercantum di faktur penawaran"], "benar": [0, 1, 2], "penjelasan": "Waktu orang sering menjadi sebab penerapan gagal."},
+  {"tipe": "pilgan", "tanya": "Waktu orang untuk penerapan 312 jam dengan nilai Rp40.000 per jam bernilai...", "opsi": ["Rp1.248.000", "Rp12.480.000", "Rp124.800.000", "Rp312.000"], "benar": 1, "penjelasan": "312 x 40.000 = 12.480.000."},
+  {"tipe": "pilgan", "tanya": "\"Peningkatan kepuasan pelanggan\" yang tidak bisa dihitung sebaiknya ditulis...", "opsi": ["Dengan angka rupiah perkiraan agar balik modal cepat", "Sebagai kalimat di bagian manfaat tanpa angka", "Dihapus karena tidak penting", "Dijadikan satu-satunya alasan"], "benar": 1, "penjelasan": "Satu angka yang terbukti dikarang merusak kepercayaan pada angka lain."},
+  {"tipe": "banyak", "tanya": "Mengapa peringkat tidak sama dengan urutan pengerjaan?", "opsi": ["Sebagian usulan bergantung pada usulan lain", "Usulan memperebutkan orang yang sama", "Anggaran tidak bisa dibagi sama sekali", "Peringkat selalu salah"], "benar": [0, 1], "penjelasan": "Anggaran bisa dibagi; orang tidak bisa dibelah."},
+  {"tipe": "banyak", "tanya": "Ciri peta jalan yang baik?", "opsi": ["Gelombang pertama bisa segera dimulai dan memberi bukti", "Ketergantungan digambar jelas", "Usulan yang ditunda punya tanggal peninjauan", "Semua usulan dimulai di bulan pertama", "Usulan tertunda dicoret tanpa keterangan"], "benar": [0, 1, 2], "penjelasan": "Menjalankan semuanya sekaligus dengan orang yang sama membuat tak satu pun selesai."}
+ ]
+}

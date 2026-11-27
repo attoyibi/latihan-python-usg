@@ -96,7 +96,14 @@ export async function bacaSesi(mk) {
   let { data, error } = await klien().from('ujian_sesi').select(`${dasar},selesai_pada,analisis`).eq('matakuliah_id', mk);
   if (error && /selesai_pada|analisis|column/i.test(error.message || '')) ({ data, error } = await klien().from('ujian_sesi').select(dasar).eq('matakuliah_id', mk));
   if (error) throw galat(error);
-  return data || [];
+  const rows = data || [];
+  // Sejak migrasi 0014 analisis disimpan di tabel khusus instruktur (kolom lama bisa dibaca peserta). Sebelum 0014: lewati.
+  const baru = await klien().from('ujian_analisis').select('user_id,ujian_id,isi').eq('matakuliah_id', mk);
+  for (const a of baru.error ? [] : baru.data || []) {
+    const r = rows.find((x) => x.user_id === a.user_id && x.ujian_id === a.ujian_id);
+    if (r) r.analisis = a.isi;
+  }
+  return rows;
 }
 // Hasil analisis (AI atau dosen) per peserta, disimpan di server supaya bisa dilihat kembali. Hanya instruktur (migrasi 0011).
 export async function simpanAnalisis(mk, ujian, userId, analisis) {
@@ -120,3 +127,24 @@ export async function bacaProfil() {
   if (error) throw galat(error);
   return data || [];
 }
+
+// ---------- penilaian dan hasil (migrasi 0014) ----------
+const ambil = async (permintaan) => {
+  const { data, error } = await permintaan;
+  if (error) throw galat(error);
+  return data || [];
+};
+const tabel = (nama, kolom, mk, ujian) => ambil(klien().from(nama).select(kolom).eq('matakuliah_id', mk).eq('ujian_id', ujian));
+// Semua sesi satu ujian, termasuk jawaban Tahap 1 yang dikunci server (snapshot). Hanya instruktur.
+export const bacaSesiNilai = (mk, ujian) => tabel('ujian_sesi', 'user_id,ujian_id,kelas,mulai_pada,terkunci_pada,selesai_pada,terlambat,snapshot,hash,keadaan', mk, ujian);
+export const bacaNilai = (mk, ujian) => tabel('ujian_nilai', 'user_id,matakuliah_id,ujian_id,ai,dosen,tampil,status,disetujui_pada,dibaca_pada,diperbarui_pada', mk, ujian);
+export const bacaTerbit = (mk, ujian) => tabel('ujian_terbit', 'matakuliah_id,ujian_id,jenis,sasaran,terbit', mk, ujian);
+export const bacaAnalisisKelas = async (mk, ujian) => (await tabel('ujian_analisis_kelas', 'isi', mk, ujian))[0]?.isi || null;
+export const simpanNilai = (rows) => ambil(klien().from('ujian_nilai').upsert(rows, { onConflict: 'user_id,matakuliah_id,ujian_id' }));
+export const simpanTerbit = (rows) => ambil(klien().from('ujian_terbit').upsert(rows, { onConflict: 'matakuliah_id,ujian_id,jenis,sasaran' }));
+export const hapusTerbit = (mk, ujian, jenis, sasaran) => ambil(klien().from('ujian_terbit').delete().eq('matakuliah_id', mk).eq('ujian_id', ujian).eq('jenis', jenis).eq('sasaran', sasaran));
+export const simpanAnalisisKelas = (mk, ujian, isi) => ambil(klien().from('ujian_analisis_kelas').upsert({ matakuliah_id: mk, ujian_id: ujian, isi }, { onConflict: 'matakuliah_id,ujian_id' }));
+export const kunciDosen = (mk, ujian) => rpc('ujian_kunci_dosen', { p_mk: mk, p_ujian: ujian });
+// Peserta: hanya hasil miliknya yang sudah disetujui dan diterbitkan.
+export const hasilDaftar = () => rpc('ujian_hasil_daftar', {});
+export const hasilSaya = (mk, ujian) => rpc('ujian_hasil_saya', { p_mk: mk, p_ujian: ujian });

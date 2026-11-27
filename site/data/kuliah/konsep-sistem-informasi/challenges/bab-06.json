@@ -1,0 +1,28 @@
+{
+ "bab": 6,
+ "jenis": "konsep",
+ "judul": "Satu toko, empat nama",
+ "soal": [
+  "Bu Har meminta laporan penjualan per pelanggan per wilayah. Gagal: satu toko tercatat sebagai empat pelanggan dan wilayah menempel di kolom alamat. Perbaiki memakai konsep Bab 6.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Buku Bab VI bagian B dan C (berkas datar, tabel, kunci utama dan kunci tamu)", "Buku Bab VI bagian D dan E (DBMS, data acuan dan transaksi)", "Buku Bab VI bagian F (gudang data, enam pemeriksaan mutu)"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Tanyakan pada tiap kolom: ini fakta tentang apa? Dan kalau nilainya berubah besok, apakah baris lama harus ikut berubah?"},
+  {"jenis": "buku", "isi": "Bab VI bagian C memuat contoh memecah berkas dalam lima langkah."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 6, terutama slide tabel saling menunjuk."}
+ ],
+ "butir": [
+  {"tipe": "cocokkan", "tanya": "Pasangkan penyakit berkas datar dengan contohnya.", "pasangan": [["Pengulangan berlebihan", "Alamat toko ditulis ulang di setiap baris pembelian"], ["Ketidakcocokan", "\"Toko Jaya\" dan \"TK Jaya\" terhitung dua pelanggan"], ["Gangguan penambahan", "Pelanggan baru tak bisa didaftarkan sebelum bertransaksi"], ["Gangguan penghapusan", "Menghapus transaksi lama ikut menghilangkan nomor telepon"]], "penjelasan": "Merapikan dengan tangan tidak menyelesaikan; bentuk penyimpanannya yang harus berubah."},
+  {"tipe": "pilgan", "tanya": "Pilihan kunci utama pelanggan yang paling baik adalah...", "opsi": ["Nama toko", "Nomor telepon pemilik", "Kode khusus seperti PLG-001 yang tidak pernah dipakai ulang", "Alamat toko"], "benar": 2, "penjelasan": "Kunci utama jangan memakai sesuatu yang bisa berubah."},
+  {"tipe": "pilgan", "tanya": "Kolom kode_pelanggan di tabel PENJUALAN yang menunjuk ke tabel PELANGGAN disebut...", "opsi": ["Kunci utama", "Kunci tamu", "Data cadangan", "Indeks harga"], "benar": 1, "penjelasan": "Kunci tamu berisi kunci utama tabel lain."},
+  {"tipe": "pilgan", "tanya": "Mengapa harga saat transaksi disimpan di baris penjualan padahal harga sudah ada di tabel BARANG?", "opsi": ["Itu pengulangan yang harus dihapus", "Keduanya fakta berbeda: harga sekarang dan harga waktu itu", "Agar berkas lebih besar", "Karena DBMS mewajibkan semua kolom diulang"], "benar": 1, "penjelasan": "Tanpanya, nota lama ikut berubah nilai ketika harga naik."},
+  {"tipe": "banyak", "tanya": "Pekerjaan apa yang dikerjakan sistem pengelola basis data (DBMS)?", "opsi": ["Menjaga perubahan bersamaan tidak saling menimpa", "Memaksakan hubungan antar tabel", "Memastikan satu rangkaian perubahan terjadi seluruhnya atau tidak sama sekali", "Mengatur hak lihat dan ubah", "Memutuskan kode pelanggan mana yang benar dipilih petugas", "Menentukan arti setiap kolom untuk organisasi"], "benar": [0, 1, 2, 3], "penjelasan": "Yang kelima adalah menemukan data dengan cepat. Ketepatan isian tetap tugas orang dan proses."},
+  {"tipe": "seret", "tanya": "Pilah data CV Sumber Barokah.", "wadah": [{"id": "a", "nama": "Data acuan"}, {"id": "t", "nama": "Data transaksi"}], "butir": [{"teks": "Daftar barang", "wadah": "a"}, {"teks": "Daftar pelanggan", "wadah": "a"}, {"teks": "Daftar wilayah", "wadah": "a"}, {"teks": "Nota penjualan hari ini", "wadah": "t"}, {"teks": "Catatan barang masuk", "wadah": "t"}, {"teks": "Retur minggu lalu", "wadah": "t"}], "penjelasan": "Data acuan hanya boleh ditambah sedikit orang dengan pemeriksaan."},
+  {"tipe": "pilgan", "tanya": "Kamu menemukan \"Toko Jaya\" dan \"TK Jaya Makmur\" yang tampak kembar. Tindakan yang tepat adalah...", "opsi": ["Menggabungkannya sendiri agar laporan jadi", "Menghapus salah satu", "Menyusun bukti dugaan kembar dan menyerahkan keputusan kepada yang berwenang", "Membiarkan tanpa memberi tahu siapa pun"], "benar": 2, "penjelasan": "Kalau ternyata dua pemilik berbeda, riwayat yang tercampur tidak bisa dipisahkan lagi."},
+  {"tipe": "banyak", "tanya": "Tanda bahwa gudang data mulai diperlukan adalah...", "opsi": ["Laporan bulanan memakan waktu bermenit-menit", "Pekerjaan harian melambat saat laporan dijalankan", "Perlu menggabungkan data dari beberapa sistem", "Ingin punya tempat cadangan", "Basis data utama akan dipakai sebagai tempat cadangan"], "benar": [0, 1, 2], "penjelasan": "Gudang data bukan cadangan; isinya sengaja disusun ulang."},
+  {"tipe": "banyak", "tanya": "Mana yang termasuk enam pemeriksaan mutu data?", "opsi": ["Kelengkapan", "Keunikan data acuan", "Keabsahan bentuk isian", "Kecocokan antar tabel", "Keindahan huruf", "Jumlah warna pada lembar kerja"], "benar": [0, 1, 2, 3], "penjelasan": "Dua lainnya: kemutakhiran dan ketertelusuran."},
+  {"tipe": "banyak", "tanya": "Sikap yang benar terhadap data pribadi dalam rancangan dan latihan adalah...", "opsi": ["Kumpulkan hanya kolom yang punya alasan pemakaian", "Batasi siapa yang bisa melihat", "Pakai salinan data asli dari tempat magang untuk tugas kuliah", "Samarkan nama dan nomor sebelum dipakai berlatih", "Menyimpan semua nomor identitas walau belum ada gunanya"], "benar": [0, 1, 3], "penjelasan": "Membawa data asli untuk latihan memindahkan data orang lain ke tempat yang tidak terkendali."}
+ ]
+}

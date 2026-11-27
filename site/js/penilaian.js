@@ -1,6 +1,6 @@
 // Logika murni untuk layar penilaian laporan di dashboard instruktur: ringkasan tiap laporan dan antrean "belum dinilai".
 // Diuji dengan tools/uji_penilaian.mjs.
-import { KOLOM } from "./laporan.js";
+import { KOLOM, kolomUntuk } from "./laporan.js";
 
 export const RUBRIK = [
   { id: "skor_konsep", label: "Ketepatan konsep" },
@@ -33,14 +33,14 @@ export function rataSkor(n) {
  * Menggabungkan laporan, peserta, dan penilaian menjadi baris tabel.
  * @param {{laporan:object[], peserta:object[], penilaian:object[]}} d
  */
-export function susunDaftar({ laporan, peserta, penilaian }) {
+export function susunDaftar({ laporan, peserta, penilaian, materi = [] }) {
   const orang = new Map(peserta.map((p) => [p.id, p]));
   const nilai = new Map(penilaian.map((n) => [n.laporan_id, n]));
   return laporan
     .filter((l) => orang.has(l.user_id))
     .map((l) => {
       const n = nilai.get(l.id) || null;
-      return { laporan: l, peserta: orang.get(l.user_id), ringkas: ringkasLaporan(l), nilai: n, rata: rataSkor(n), dinilai: !!n };
+      return { laporan: l, peserta: orang.get(l.user_id), ringkas: ringkasLaporan(l, kolomUntuk(materi.find((m) => m.bab === l.bab))), nilai: n, rata: rataSkor(n), dinilai: !!n };
     })
     .sort((a, b) => a.laporan.bab - b.laporan.bab || (a.peserta.nama || "").localeCompare(b.peserta.nama || "", "id"));
 }

@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/ujian.css">
+<link rel="stylesheet" href="css/presentasi.css">
 </head>
 <body class="home">
 <header class="top">
@@ -42,6 +43,13 @@
   </nav>
   <div class="right">
     <a id="userChip" class="chip user" href="#profil" hidden title="Ubah data diri"></a>
+    <div id="notif" class="notif" hidden>
+      <button id="notifBtn" class="btn btn-ghost btn-sm notif-btn" type="button" aria-label="Pemberitahuan" aria-expanded="false" aria-controls="notifPanel">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span id="notifBadge" class="notif-badge" hidden></span>
+      </button>
+      <div id="notifPanel" class="notif-panel" role="region" aria-label="Daftar pemberitahuan" hidden></div>
+    </div>
     <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button" hidden>Keluar</button>
     <a id="daftarBtn" class="btn btn-outline btn-sm" href="#daftar" hidden>Daftar</a>
     <a id="loginBtn" class="btn btn-primary btn-sm" href="#masuk" hidden>Masuk</a>
@@ -69,6 +77,7 @@
 <ul>
 <li><a href="/belajar/algoritma-python/"><strong>Algoritma dan Pemrograman</strong></a> (Python, 14 bab): Fondasi berpikir komputasional dengan Python. Tulis kode langsung di browser dan lihat hasilnya saat itu juga.</li>
 <li><a href="/belajar/pbo-java/"><strong>Pemrograman Berorientasi Objek</strong></a> (Java, 15 bab): Konsep kelas, objek, pewarisan, dan polimorfisme dengan Java.</li>
+<li><a href="/belajar/konsep-sistem-informasi/"><strong>Konsep Sistem Informasi</strong></a> (Teori, 16 bab): Bagaimana organisasi mengubah data menjadi keputusan: komponen, jenis, teknologi, keamanan, etika, dan strategi sistem informasi. Tanpa kode.</li>
 </ul>
 <p><a href="/belajar/">Lihat semua mata kuliah dan isi bab</a></p>
 </section>

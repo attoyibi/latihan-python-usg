@@ -3,7 +3,7 @@ import { startJava, javaSiap, javaGagal, javaMulaiPada, ulangiJava, onJavaReadyC
 import * as Kemajuan from "./kemajuan.js";
 import * as Anticopas from "./anticopas.js";
 import * as Rekam from "./rekam.js";
-import { laporanCard } from "./laporan.js";
+import { laporanCard, kolomUntuk } from "./laporan.js";
 import * as Konsep from "./konsep.js";
 import * as Sesi from "./sesi.js";
 import { klasifikasiGalat } from "./galat.js";
@@ -21,6 +21,9 @@ import * as Kunci from "./kunci.js";
 import * as LaporanAkhirUI from "./laporan-akhir-ui.js";
 import * as Promo from "./promo.js";
 import * as UjianUI from "./ujian/index.js";
+import * as Notif from "./notif.js";
+import * as Presentasi from "./presentasi/tampil.js";
+import { labelRps } from "./presentasi/slide.js";
 
 // Penyimpanan di browser, dipisah per pengguna (supaya komputer bersama tidak bercampur).
 // Progres ditulis ke sini lebih dulu, lalu disusulkan ke Supabase oleh sinkron.js.
@@ -280,6 +283,53 @@ function videoCard(m) {
   return card;
 }
 
+// Mata kuliah teori: pengganti kartu video, berisi materi presentasi bab (bisa ditayangkan dan diunduh) dan buku sumber.
+const tautanBuku = (c, kelas) => (c.sumber && c.sumber.url ? h("a", { class: kelas, href: c.sumber.url, target: "_blank", rel: "noopener" }, "Buka buku ajar (Google Docs)") : null);
+const presentasiHref = (cid, bab) => "#k/" + cid + "/presentasi/bab-" + bab;
+
+function presentasiCard(m) {
+  return h(
+    "section",
+    { class: "card pr-kartu-bab", "aria-label": "Materi bab" },
+    h("h3", {}, "Materi bergambar"),
+    h("p", {}, "Cerita, diagram, dan latihan singkat untuk bab ini. Pelajari dulu sebelum mengerjakan soal. Di halaman materi ada tombol unduh PDF dan unduh offline."),
+    h("div", { class: "actions" }, h("a", { class: "btn btn-primary", href: presentasiHref(COURSE.id, m.bab) }, "Buka materi Bab " + m.bab), tautanBuku(COURSE, "btn"))
+  );
+}
+
+function daftarPresentasi(c) {
+  return h(
+    "section",
+    { class: "card pr-daftar-bab", "aria-label": "Materi presentasi per bab" },
+    h("h3", {}, "Materi bergambar per bab"),
+    h("p", { class: "muted" }, "Untuk ditayangkan di kelas dan dipelajari sendiri. Bisa diunduh sebagai PDF atau berkas offline."),
+    h("div", { class: "actions" }, c.materi.map((m) => h("a", { class: "btn btn-sm", href: presentasiHref(c.id, m.bab), title: m.judul }, "Bab " + m.bab))),
+    jadwalRps(c)
+  );
+}
+
+// Daftar minggu menurut RPS beserta bab yang disampaikan (dari kolom "rps" di materi.json).
+function jadwalRps(c) {
+  if (!c.materi.some((m) => m.rps)) return null;
+  const tautan = (m) => h("a", { href: presentasiHref(c.id, m.bab) }, "Bab " + m.bab + ": " + m.judul);
+  const baris = [];
+  for (let mg = 1; mg <= 16; mg++) {
+    const pada = (sifat) => c.materi.filter((m) => m.rps && m.rps.sifat === sifat && m.rps.minggu.includes(mg));
+    let isi;
+    if (mg === 8) isi = [h("strong", {}, "Ujian Tengah Semester (UTS)")];
+    else if (mg === 16) isi = [h("strong", {}, "Ujian Akhir Semester (UAS)")];
+    else {
+      const utama = pada("utama");
+      const pendukung = pada("pendukung");
+      isi = utama.map((m) => h("div", {}, tautan(m)));
+      if (pendukung.length) isi.push(h("div", { class: "muted" }, "Pendukung: ", pendukung.flatMap((m, i) => [i ? ", " : "", tautan(m)])));
+      if (!isi.length) isi = [h("span", { class: "muted" }, "Belum ada materi khusus di situs.")];
+    }
+    baris.push(h("tr", {}, h("th", { scope: "row" }, "Minggu " + mg), h("td", {}, isi)));
+  }
+  return h("details", { class: "pr-jadwal-rps" }, h("summary", {}, "Jadwal per minggu menurut RPS"), h("table", { class: "pr-jadwal-tabel" }, h("tbody", {}, baris)));
+}
+
 function caseView(r, idx) {
   const t = r.test;
   const label = { pass: "Lulus", fail: "Belum cocok", error: "Error", timeout: "Terlalu lama" }[r.status];
@@ -357,7 +407,7 @@ function konsepCard(m, ch) {
   const hintBtn = h("button", { type: "button", class: "btn btn-sm" });
   const renderHints = () => {
     hintBox.replaceChildren();
-    ch.petunjuk.slice(0, hintShown).forEach((p, i) => hintBox.append(h("div", { class: "hint" }, h("strong", {}, ["Petunjuk soal", "Baca di buku", "Tonton video"][i] + ": "), p.isi)));
+    ch.petunjuk.slice(0, hintShown).forEach((p, i) => hintBox.append(h("div", { class: "hint" }, h("strong", {}, ["Petunjuk soal", "Baca di buku", COURSE.presentasi ? "Lihat materi" : "Tonton video"][i] + ": "), p.isi)));
     hintBtn.textContent = hintShown >= ch.petunjuk.length ? "Semua petunjuk sudah dibuka" : "Butuh petunjuk? (" + hintShown + " dari " + ch.petunjuk.length + ")";
     hintBtn.disabled = hintShown >= ch.petunjuk.length;
   };
@@ -751,9 +801,10 @@ async function renderBab(n) {
   // Pencatatan cara mengerjakan tidak lagi diumumkan lewat bilah di halaman bab; peserta sudah diberi tahu langsung oleh dosen, dan rinciannya tetap ada di Panduan.
   const defPraktik = PRAKTIK.has(m.bab) ? await PraktikData.muatPraktik(COURSE.id, m.bab) : null;
   const kartuPraktik = defPraktik ? PraktikUI.kartuPraktik(ctxPraktik(), defPraktik) : null;
-  const vc = videoCard(m);
+  const teori = COURSE.presentasi === true;
+  const vc = teori ? presentasiCard(m) : videoCard(m);
   const isi = m.jenis === "kode" ? challengeCard(m, ch) : m.jenis === "konsep" ? konsepCard(m, ch) : tugasCard(m);
-  const cols = h("div", { class: "cols" }, vc, isi);
+  const cols = teori ? isi : h("div", { class: "cols" }, vc, isi);
   const profilLap = Auth.getProfile() || { nama: "(tanpa akun)", nim: "-", kelas: "-" };
   const laporan = laporanCard({
     store,
@@ -762,6 +813,8 @@ async function renderBab(n) {
     bab: m.bab,
     judul: m.judul,
     pertanyaan: m.pertanyaanKonsep,
+    kolom: kolomUntuk(m),
+    lembarKerja: teori,
     profil: profilLap,
     instruktur: () => !!Auth.getProfile() && Auth.getProfile().peran === "instruktur",
     simpanKeServer: (baris) => Sinkron.laporan(COURSE.id, m.bab, baris),
@@ -770,13 +823,14 @@ async function renderBab(n) {
     lampiranPraktik: () => lampiranPraktik(defPraktik),
   });
   Sinkron.ambilLaporan(COURSE.id, m.bab).then((baris) => baris && laporan.terapkanServer(baris));
-  const bar = Tata.pasang(cols, vc, TATA, { punyaVideo: !!(m.video && m.video.length), punyaEditor: m.jenis === "kode", ambilEditor: () => editor });
+  const bar = teori ? vc : Tata.pasang(cols, vc, TATA, { punyaVideo: !!(m.video && m.video.length), punyaEditor: m.jenis === "kode", ambilEditor: () => editor });
   main.replaceChildren(...[
     h(
       "section",
       { class: "card bab-intro" },
       h("p", { class: "eyebrow" }, mark(m.bab), h("span", { id: "statusLine" }, "Bab " + m.bab + " - " + STATUS_TEXT[statusOf(m.bab)])),
       h("h2", {}, m.judul),
+      m.rps ? h("p", { class: "pr-jadwal" }, labelRps(m)) : null,
       h("p", {}, m.ringkasan),
       m.buku ? h("p", { class: "muted" }, "Baca selengkapnya di buku: " + m.buku.teks + (m.buku.halaman ? " (hlm. " + m.buku.halaman + ")" : "") + ".") : null
     ),
@@ -824,7 +878,7 @@ function progressBar(done, total, label) {
 function courseCard(c, publik) {
   const { total, done } = courseProgress(c);
   const ready = c.aktif && total > 0;
-  const bahasa = c.bahasa ? LANG_LABEL[c.bahasa] || c.bahasa : "Tanpa kode";
+  const bahasa = c.bahasa ? LANG_LABEL[c.bahasa] || c.bahasa : c.presentasi ? "Teori" : "Tanpa kode";
   const body = h(
     "div",
     { class: "course-body" },
@@ -973,8 +1027,9 @@ function renderCourse(c) {
       h("p", {}, c.deskripsi || ""),
       h("p", { class: "muted" }, ready ? done + " dari " + total + " bab selesai." : "Mata kuliah ini sedang disiapkan oleh pengajar. Kembali lagi nanti."),
       ready ? progressBar(done, total, "Bab selesai di " + c.nama) : null,
-      ready ? h("div", { class: "cta", style: "margin-top:12px" }, h("a", { class: "btn btn-primary", href: "#k/" + c.id + "/bab-" + nextBab() }, done ? "Lanjutkan" : "Mulai belajar")) : null
+      ready ? h("div", { class: "cta", style: "margin-top:12px;display:flex;gap:10px;flex-wrap:wrap" }, h("a", { class: "btn btn-primary", href: "#k/" + c.id + "/bab-" + nextBab() }, done ? "Lanjutkan" : "Mulai belajar"), tautanBuku(c, "btn")) : null
     ),
+    ready && c.presentasi === true ? daftarPresentasi(c) : null,
     ready ? h("div", { class: "section-title" }, h("h2", {}, "Daftar bab")) : null,
     ready ? h("p", { class: "free-note" }, "Pilih bab mana saja. Penanda menunjukkan mana yang belum, sedang, atau sudah selesai.") : null,
     ready ? babGrid() : null,
@@ -1533,6 +1588,7 @@ function updateUserBar() {
   $("#daftarBtn").hidden = !(Auth.enabled() && !Auth.getUserId() && Auth.pendaftaranTerbuka());
   $("#navHome").textContent = Auth.localMode() || on ? "Dashboard" : "Beranda";
   if (on) $("#userChip").textContent = Auth.getProfile().nama;
+  Notif.segarkan(on ? Auth.getUserId() : null);
 }
 
 function afterAuthChange(fallback) {
@@ -1608,6 +1664,7 @@ async function keluar() {
 async function route() {
   Tata.bersihkan();
   UjianUI.tinggalkan();
+  Presentasi.tinggalkan();
   const tok = ++routeTok;
   const stale = () => tok !== routeTok;
   const hash = location.hash;
@@ -1695,7 +1752,40 @@ async function route() {
     await renderBab(n);
     return;
   }
-  // Ujian (UTS/UAS): halaman fokus tanpa sidebar. Tahap ditentukan dari keadaan ujian, bukan dari alamat.
+  // Materi presentasi satu bab (halaman fokus tanpa sidebar), hanya untuk mata kuliah yang menyediakannya.
+  if ((m = /^#k\/([a-z0-9-]+)\/presentasi\/bab-(\d+)$/.exec(hash))) {
+    const c = await loadCourse(m[1]);
+    if (stale()) return;
+    const n = Number(m[2]);
+    if (!c || !c.aktif || c.presentasi !== true || !c.materi.some((x) => x.bab === n)) {
+      setPage("kuliah");
+      renderTidakAda();
+      return;
+    }
+    useCourse(c, true);
+    Sesi.catatKonteks(c.id, n);
+    setPage("ujian");
+    window.scrollTo(0, 0);
+    await Presentasi.renderPresentasi($("#main"), c, n);
+    return;
+  }
+  // Hasil pengerjaan ujian (setelah diterbitkan dosen), dan ujiannya sendiri (halaman fokus tanpa sidebar; tahap
+  // ditentukan dari keadaan ujian, bukan dari alamat).
+  const hasil = /^#k\/([a-z0-9-]+)\/ujian\/([a-z0-9-]+)\/hasil$/.exec(hash);
+  if (hasil) {
+    const c = await loadCourse(hasil[1]);
+    if (stale()) return;
+    if (!c || !c.aktif || c.ujian !== true) {
+      setPage("kuliah");
+      renderTidakAda();
+      return;
+    }
+    useCourse(c, true);
+    setPage("ujian");
+    window.scrollTo(0, 0);
+    await UjianUI.renderHasil($("#main"), c, hasil[2]);
+    return;
+  }
   if ((m = /^#k\/([a-z0-9-]+)\/ujian\/([a-z0-9-]+)$/.exec(hash))) {
     const c = await loadCourse(m[1]);
     if (stale()) return;

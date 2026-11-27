@@ -1,0 +1,28 @@
+{
+ "bab": 16,
+ "jenis": "konsep",
+ "judul": "Memilih metode dari keadaan kasus",
+ "soal": [
+  "Kelompokmu menerima tiga klien dengan keadaan berbeda. Pilih dan jalankan metode pengembangan sistem dengan alasan yang bisa diperiksa.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Materi bergambar Bab 16 (Minggu 12 menurut RPS)", "Valacich & George, Modern Systems Analysis and Design (tercantum di RPS)", "Buku ajar Bab XII dan XIII sebagai bekal"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Tanyakan: seberapa jelas kebutuhannya, seberapa sering berubah, dan apa akibatnya kalau salah."},
+  {"jenis": "buku", "isi": "Topik ini tidak dibahas khusus di buku ajar; baca rujukan di RPS, serta Bab XIII untuk cara berpindah."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 16, terutama slide peta memilih metode."}
+ ],
+ "butir": [
+  {"tipe": "urutkan", "tanya": "Urutkan tahap pengembangan sistem.", "langkah": ["Perencanaan", "Analisis", "Perancangan", "Implementasi", "Pengujian", "Pemeliharaan"], "penjelasan": "Metode berbeda mengulang atau memotong tahap ini dengan cara berbeda."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan metode dengan cirinya.", "pasangan": [["Waterfall", "Tahap berurutan, perubahan di belakang mahal"], ["Prototipe", "Contoh cepat dibuat untuk menemukan kebutuhan"], ["Agile", "Putaran pendek dengan hasil terpakai tiap putaran"]], "penjelasan": "Tidak ada metode yang paling unggul untuk semua keadaan."},
+  {"tipe": "pilgan", "tanya": "Pengguna belum bisa menjelaskan kebutuhannya dan ingin melihat contoh dulu. Pilihan paling masuk akal?", "opsi": ["Waterfall", "Prototipe", "Langsung membuat sistem penuh", "Menunda sampai pengguna menulis semua kebutuhan"], "benar": 1, "penjelasan": "Contoh membantu pengguna menemukan apa yang sebenarnya dibutuhkan."},
+  {"tipe": "banyak", "tanya": "Pertanyaan apa yang berguna saat memilih metode?", "opsi": ["Seberapa jelas kebutuhannya?", "Seberapa sering mungkin berubah?", "Bisakah pengguna memberi masukan rutin?", "Apa akibatnya kalau salah?", "Metode apa yang paling ramai dibicarakan?"], "benar": [0, 1, 2, 3], "penjelasan": "Popularitas bukan alasan."},
+  {"tipe": "banyak", "tanya": "Mana pernyataan yang keliru tentang agile? Pilih semua yang keliru.", "opsi": ["Agile berarti tidak perlu perencanaan", "Agile tidak membutuhkan keterlibatan pengguna", "Agile mengerjakan dalam putaran pendek", "Agile membolehkan prioritas ditinjau tiap putaran", "Agile menjamin proyek pasti berhasil"], "benar": [0, 1, 4], "penjelasan": "Perencanaan dan keterlibatan pengguna justru berulang, dan tidak ada metode yang menjamin hasil."},
+  {"tipe": "seret", "tanya": "Pilah hasil kerja menurut tahapnya.", "wadah": [{"id": "a", "nama": "Analisis"}, {"id": "p", "nama": "Perancangan"}, {"id": "u", "nama": "Pengujian"}], "butir": [{"teks": "Pernyataan masalah dari pengamatan", "wadah": "a"}, {"teks": "Daftar kebutuhan fungsional", "wadah": "a"}, {"teks": "Rancangan tabel data", "wadah": "p"}, {"teks": "Contoh tampilan layar", "wadah": "p"}, {"teks": "Daftar langkah tempat pengguna gagal", "wadah": "u"}, {"teks": "Hasil mencoba tiap kebutuhan", "wadah": "u"}], "penjelasan": "Tiap tahap meninggalkan bukti yang bisa diperiksa."},
+  {"tipe": "pilgan", "tanya": "Aturan penggajian jelas, tertulis, dan jarang berubah; dokumen lengkap diwajibkan. Metode yang paling wajar?", "opsi": ["Waterfall", "Prototipe tanpa batas", "Agile tanpa dokumen", "Tidak perlu metode"], "benar": 0, "penjelasan": "Kebutuhan stabil dan kewajiban dokumen cocok dengan tahap berurutan."},
+  {"tipe": "pilgan", "tanya": "Dalam satu sprint, kegiatan menunjukkan hasil kepada pengguna dilakukan...", "opsi": ["Sebelum daftar kerja dibuat", "Setelah bagian yang direncanakan dibangun", "Hanya di akhir proyek", "Tidak pernah"], "benar": 1, "penjelasan": "Masukan dari tiap putaran memperbaiki putaran berikutnya."},
+  {"tipe": "banyak", "tanya": "Apa yang membuat penyajian studi kasus dapat dipercaya?", "opsi": ["Alasan metode diambil dari keadaan kasus", "Dugaan ditandai sebagai dugaan", "Keterbatasan disebutkan", "Angka dikarang agar meyakinkan", "Semua kritik dihindari dengan tidak memberi contoh"], "benar": [0, 1, 2], "penjelasan": "Kejujuran tentang batas lebih bernilai daripada keyakinan yang dibuat-buat."},
+  {"tipe": "pilgan", "tanya": "Prototipe yang disukai pengguna sebaiknya...", "opsi": ["Langsung dipakai tanpa diperiksa", "Dipakai untuk memastikan kebutuhan, lalu dimatangkan dan diuji sebelum dipakai sungguhan", "Dibuang tanpa mencatat apa pun", "Dijadikan dokumen kontrak satu-satunya"], "benar": 1, "penjelasan": "Prototipe adalah alat belajar; keamanan dan mutu perlu dikerjakan sebelum dipakai."}
+ ]
+}

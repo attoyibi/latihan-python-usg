@@ -15,7 +15,7 @@ export function render(root, ctx) {
     <div class="exam-focus">
       <div class="page-head"><h1>${latihan ? 'Simulasi selesai' : 'Ujian selesai'}</h1><p>Terima kasih, ${me.nama}.</p></div>
       <section class="card">
-        <div class="callout ok" role="status"><strong>Semua jawabanmu sudah selesai dan tersimpan di server.</strong> Jawaban yang sudah dikumpulkan dikunci: bisa dilihat kembali lewat PDF di bawah, tetapi tidak bisa diubah. ${latihan ? 'Ini simulasi, jadi tidak ada nilai.' : 'Hasil penilaian disampaikan dosen; nilai tidak ditampilkan di sini.'}</div>
+        <div class="callout ok" role="status"><strong>Semua jawabanmu sudah selesai dan tersimpan di server.</strong> Jawaban yang sudah dikumpulkan dikunci: bisa dilihat kembali lewat PDF di bawah, tetapi tidak bisa diubah. ${latihan ? 'Ini simulasi, jadi tidak ada nilai.' : 'Setelah dosen menerbitkan hasilnya, kamu mendapat pemberitahuan (ikon lonceng) dan tombol Lihat hasil pengerjaan di halaman ujian ini.'}</div>
         <p id="status-simpan" class="small muted" role="status">Menyimpan…</p>
         <div class="row" style="margin-top:12px">
           <button class="btn btn-primary" id="pdf" type="button">Unduh jawabanku (PDF)</button>

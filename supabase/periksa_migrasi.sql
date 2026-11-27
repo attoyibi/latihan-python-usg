@@ -13,7 +13,9 @@
 -- 0011 = jawaban ujian dikunci setelah selesai dan hasil analisis (Tahap 2 terbuka).
 -- 0012 = contoh jawaban UTS/UAS hanya untuk dosen (tabel ujian_contoh).
 -- 0013 = dosen tidak dihalangi jadwal ujian (boleh memulai dan mengulang kapan saja).
--- Jalankan hanya migrasi yang masih false, berurutan (0001 sampai 0013).
+-- 0014 = penilaian ujian dan penerbitan hasil kepada peserta.
+-- 0015 = mata kuliah Konsep Sistem Informasi.
+-- Jalankan hanya migrasi yang masih false, berurutan (0001 sampai 0015).
 
 select
   to_regclass('public.profiles') is not null as "0001_skema",
@@ -62,4 +64,8 @@ select
   exists (
     select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.proname = 'ujian_mulai' and p.prosrc like '%is_instruktur%'
-  ) as "0013_ujian_dosen_bebas";
+  ) as "0013_ujian_dosen_bebas",
+  to_regclass('public.ujian_nilai') is not null
+    and to_regclass('public.ujian_terbit') is not null
+    and to_regprocedure('public.ujian_hasil_saya(text,text)') is not null as "0014_penilaian",
+  exists (select 1 from public.matakuliah where id = 'konsep-sistem-informasi') as "0015_konsep_si";

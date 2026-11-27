@@ -1,0 +1,28 @@
+{
+ "bab": 11,
+ "jenis": "konsep",
+ "judul": "Laporan benar yang tidak dipakai",
+ "soal": [
+  "Laporan 14 halaman Bu Har seluruhnya benar tetapi tidak menjawab apa pun, dan dashboard delapan grafik lima minggu tidak dibuka. Perbaiki dengan konsep Bab 11.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Buku Bab XI bagian B sampai D (empat tingkat pertanyaan, jalan data)", "Buku Bab XI bagian E (papan angka, ambang tindakan)", "Buku Bab XI bagian F (sistem pendukung keputusan, titik balik)"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Selalu tanyakan: keputusan apa yang berubah kalau angka ini berubah?"},
+  {"jenis": "buku", "isi": "Bab XI bagian B, E, dan F."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 11, terutama slide empat tingkat pertanyaan."}
+ ],
+ "butir": [
+  {"tipe": "cocokkan", "tanya": "Pasangkan tingkat pertanyaan dengan contohnya.", "pasangan": [["Deskriptif", "Berapa penjualan bulan lalu?"], ["Diagnostik", "Mengapa kas menipis padahal penjualan naik?"], ["Prediktif", "Kapan kas diperkirakan tidak cukup membayar pemasok?"], ["Preskriptif", "Cat didiskon atau ditahan tiga bulan lagi?"]], "penjelasan": "Tiap tingkat mensyaratkan tingkat di bawahnya."},
+  {"tipe": "pilgan", "tanya": "Atasan berkata \"tolong buatkan laporan penjualan\". Langkah pertama yang tepat?", "opsi": ["Membuka spreadsheet dan membuat grafik sebanyak mungkin", "Menanyakan keputusan apa yang diambil setelah membacanya", "Membeli perangkat lunak BI", "Mengirim seluruh data mentah"], "benar": 1, "penjelasan": "Tingkat pertanyaannya baru terbaca setelah keputusannya diketahui."},
+  {"tipe": "urutkan", "tanya": "Urutkan lima ruas jalan sebuah angka sampai ke layar.", "langkah": ["Kejadian dicatat", "Data disatukan dan diseragamkan", "Disimpan untuk ditanyai", "Dihitung menjadi ukuran", "Disajikan kepada orang"], "penjelasan": "Perselisihan angka paling sering lahir saat ukuran dihitung dengan rumus berbeda."},
+  {"tipe": "pilgan", "tanya": "Dua orang memakai sumber dan saringan sama tetapi angka penjualannya berbeda. Penyebab yang paling mungkin?", "opsi": ["Salah satu pasti berbohong", "Arti ukuran \"penjualan\" berbeda: retur atau ongkos kirim diperlakukan lain", "Layar mereka berbeda ukuran", "Data berubah sendiri"], "benar": 1, "penjelasan": "Sepakati arti ukuran secara tertulis."},
+  {"tipe": "banyak", "tanya": "Ciri papan angka yang dipakai memutuskan?", "opsi": ["Menyebut siapa memutuskan apa dan seberapa sering", "Sedikit ukuran dengan ambang tindakan", "Berisi daftar yang bisa ditindaklanjuti", "Diperbarui secepat mungkin walau keputusannya mingguan", "Menuliskan data yang belum lengkap beserta penyebutnya", "Sebanyak mungkin grafik agar terlihat lengkap"], "benar": [0, 1, 2, 4], "penjelasan": "Kecepatan pembaruan mengikuti kecepatan keputusan."},
+  {"tipe": "pilgan", "tanya": "Apa fungsi ambang tindakan?", "opsi": ["Membuat grafik lebih berwarna", "Batas yang disepakati lebih dulu; bila terlampaui seseorang mengerjakan hal yang sudah ditetapkan", "Menyembunyikan angka buruk", "Menghitung pajak"], "benar": 1, "penjelasan": "Tanpa ambang orang hanya berkata \"oh, segini\"."},
+  {"tipe": "pilgan", "tanya": "588 dari 1.842 baris pelanggan belum berwilayah. Apa yang dilakukan pada grafik per wilayah?", "opsi": ["Menyembunyikan kekurangan agar rapi", "Menulis: dihitung dari 1.254 dari 1.842 baris; 588 belum berwilayah", "Membagi rata 588 baris ke semua wilayah tanpa keterangan", "Menghapus semua grafik"], "benar": 1, "penjelasan": "Penyebut yang ditulis membuat angka bisa dipercaya."},
+  {"tipe": "banyak", "tanya": "Sistem pendukung keputusan selalu punya...", "opsi": ["Data sebagai bahan", "Model perhitungan sebab akibat", "Cara mengubah asumsi dan melihat hasilnya", "Kewenangan mengambil keputusan menggantikan manusia", "Gudang data berbayar sebagai syarat wajib"], "benar": [0, 1, 2], "penjelasan": "Ia mendukung, bukan menggantikan."},
+  {"tipe": "pilgan", "tanya": "Dalam perbandingan diskon cat, \"titik balik\" 19 kaleng per bulan berarti...", "opsi": ["Diskon harus tepat 19 persen", "Di atas angka itu diskon unggul, di bawahnya menahan lebih baik", "Cat habis dalam 19 hari", "Gudang hanya memuat 19 kaleng"], "benar": 1, "penjelasan": "Pertanyaan dikembalikan kepada orang yang tahu pasarnya."},
+  {"tipe": "pilgan", "tanya": "Tahap pengambilan keputusan yang paling sedikit terbantu alat tetapi sangat menentukan adalah...", "opsi": ["Penelaahan dengan papan angka", "Perancangan pilihan tindakan", "Pemeriksaan hasil dengan ukuran", "Penelusuran ke bawah"], "benar": 1, "penjelasan": "Menambah satu pilihan yang belum terpikirkan sering lebih bernilai daripada menghitung lebih teliti."}
+ ]
+}

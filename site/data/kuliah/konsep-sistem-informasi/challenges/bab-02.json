@@ -1,0 +1,28 @@
+{
+ "bab": 2,
+ "jenis": "konsep",
+ "judul": "Tiga meja, tiga angka penjualan",
+ "soal": [
+  "Di rapat CV Sumber Barokah muncul tiga angka penjualan semen Februari: 1.847, 1.802, dan 1.910 sak. Tidak ada yang salah hitung. Jawab soal berikut memakai konsep Bab 2.",
+  "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
+ ],
+ "rujukan": ["Buku Bab II bagian B dan C (tingkat keputusan, TPS, MIS, DSS, EIS)", "Buku Bab II bagian D (sekat antar bagian, ERP, CRM, SCM)", "Buku Bab II bagian E sampai G (empat tingkat perubahan, bisnis digital, aset pelengkap)"],
+ "lulus": 0.7,
+ "petunjuk": [
+  {"jenis": "teks", "isi": "Perhatikan rentang waktu dan apakah jawabannya bisa dituliskan menjadi aturan. Untuk angka yang berbeda, tanyakan apa yang sebenarnya dihitung."},
+  {"jenis": "buku", "isi": "Bab II bagian B membahas tiga tingkat keputusan, bagian D sekat antar bagian, bagian E empat tingkat perubahan."},
+  {"jenis": "video", "isi": "Buka materi bergambar Bab 2, terutama slide tiga meja dan empat tingkat perubahan."}
+ ],
+ "butir": [
+  {"tipe": "pilgan", "tanya": "Pak Slamet bertanya: apakah semen di rak cukup untuk muatan truk pukul 10 pagi ini? Keputusan ini termasuk...", "opsi": ["Operasional", "Taktis", "Strategis", "Bukan keputusan"], "benar": 0, "penjelasan": "Rentang waktunya jam, aturannya jelas, dan menjaga pekerjaan harian tetap berjalan."},
+  {"tipe": "banyak", "tanya": "Apa yang membedakan kebutuhan informasi antar tingkat jabatan? Pilih semua yang benar.", "opsi": ["Rentang waktu", "Kerincian", "Sumber data di dalam atau luar organisasi", "Ketunggalan atau kepastian jawaban", "Warna grafik yang disukai", "Jumlah huruf pada nama jabatannya"], "benar": [0, 1, 2, 3], "penjelasan": "Kebutuhannya berbeda jenis, bukan hanya berbeda jumlah."},
+  {"tipe": "cocokkan", "tanya": "Pasangkan jenis sistem dengan perannya.", "pasangan": [["TPS", "Mencatat kejadian harian secara rinci"], ["MIS", "Laporan berkala terjadwal untuk manajer menengah"], ["DSS", "Membandingkan beberapa kemungkinan atas pertanyaan baru"], ["EIS", "Ringkasan sangat padat untuk pimpinan puncak"]], "penjelasan": "Penggolongan ini tentang peran. Satu aplikasi bisa menjalankan lebih dari satu peran."},
+  {"tipe": "banyak", "tanya": "Aplikasi koperasi mencatat setiap setoran dan penarikan, lalu mencetak rekap simpanan bulanan. Peran apa yang dijalankannya?", "opsi": ["Pemrosesan transaksi (TPS)", "Informasi manajemen (MIS)", "Pendukung keputusan (DSS)", "Informasi eksekutif (EIS)"], "benar": [0, 1], "penjelasan": "Mencatat transaksi = TPS. Rekap berkala = MIS. Belum ada perbandingan kemungkinan atau ringkasan eksekutif."},
+  {"tipe": "pilgan", "tanya": "Mengapa tiga angka penjualan Februari bisa sama-sama benar?", "opsi": ["Salah satu bagian pasti salah menjumlahkan", "Tiap bagian memakai arti kata \"penjualan\" yang berbeda: barang keluar rak, nota dibuat, dan barang dipesan", "Aplikasinya belum diperbarui", "Komputer di gudang lebih lambat"], "benar": 1, "penjelasan": "Tidak ada kesepakatan definisi. Itulah sekat antar bagian."},
+  {"tipe": "pilgan", "tanya": "Perusahaan membeli ERP, tetapi tiga bagian tetap memakai tiga pengertian untuk kata yang sama. Hasil yang paling mungkin adalah...", "opsi": ["Angka otomatis cocok karena satu aplikasi", "Tiga angka berbeda tersimpan rapi dalam satu aplikasi", "Sekat hilang dengan sendirinya", "Data lama terhapus dan masalah selesai"], "benar": 1, "penjelasan": "ERP hanya wadah bersama. Definisi, data acuan, dan wewenang harus disepakati dulu."},
+  {"tipe": "urutkan", "tanya": "Urutkan empat tingkat perubahan organisasi, dari yang paling dangkal.", "langkah": ["Otomatisasi", "Rasionalisasi prosedur", "Rekayasa ulang proses", "Perubahan cara berbisnis"], "penjelasan": "Imbalan, risiko, waktu, dan penolakan orang naik bersamaan."},
+  {"tipe": "seret", "tanya": "Pilah keputusan berikut.", "wadah": [{"id": "t", "nama": "Terstruktur"}, {"id": "u", "nama": "Tidak terstruktur"}], "butir": [{"teks": "Memberi harga sesuai daftar harga", "wadah": "t"}, {"teks": "Memesan ulang saat stok menyentuh batas minimum", "wadah": "t"}, {"teks": "Membuka gudang keempat di Lamongan", "wadah": "u"}, {"teks": "Menanggapi pesaing baru yang masuk wilayah", "wadah": "u"}], "penjelasan": "Yang terstruktur bisa dituliskan sebagai aturan. Yang tidak, sistem hanya menyiapkan bahan pertimbangan."},
+  {"tipe": "banyak", "tanya": "Sistem persediaan sudah dibeli tetapi hasilnya tidak terasa. Penyebab yang dibahas di bab ini adalah...", "opsi": ["Aset pelengkap tidak dibangun (aturan, pelatihan, wewenang)", "Penolakan yang tidak diucapkan", "Ukuran keberhasilan tidak ditetapkan di awal", "Logo aplikasi kurang menarik", "Aplikasinya kurang banyak menu tambahan"], "benar": [0, 1, 2], "penjelasan": "Ketiganya bisa dikenali sebelum uang keluar."},
+  {"tipe": "pilgan", "tanya": "Toko berjualan lewat lokapasar, tetapi stok masih dicek dengan berjalan ke gudang sehingga pesanan sering dibatalkan. Saran yang paling tepat lebih dulu adalah...", "opsi": ["Membuka di lebih banyak lokapasar", "Membenahi pencatatan stok di dalam sebelum memperluas ke luar", "Menambah iklan", "Mematikan penjualan daring selamanya"], "benar": 1, "penjelasan": "Toko ini terlihat digital dari luar tetapi manual di dalam. Benahi bagian dalam dulu."}
+ ]
+}

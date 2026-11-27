@@ -835,14 +835,97 @@ console.log("\n== Tahap N4: migrasi 0013 (dosen tidak dihalangi jadwal ujian) ==
   await q("delete from public.ujian_jadwal where ujian_id = 'uas'");
 }
 
+console.log("\n== Tahap O: migrasi 0014 (penilaian dan penerbitan hasil) ==");
+{
+  const MK = "algoritma-python";
+  const A = "77777777-7777-7777-7777-777777777777"; // peserta A
+  const B = "66666666-6666-6666-6666-666666666666"; // peserta B (peserta lain)
+  const rpc = (uid, sql, ...p) => sebagai("authenticated", uid, () => q(sql, p));
+  if (!(await jalankan("0014_penilaian.sql berjalan di atas data lama", migrasi("0014_penilaian.sql")))) process.exit(1);
+  cek("0014 aman dijalankan ulang", await jalankan("0014 diulang", migrasi("0014_penilaian.sql")));
+  await q("insert into auth.users (id, email) values ($1,'b@x.id') on conflict do nothing", [B]);
+  await q("insert into public.profiles (id, nama, nim, kelas) values ($1,'Bima','2024110066','SI-2024-B') on conflict do nothing", [B]);
+  await q("delete from public.ujian_sesi where ujian_id = 'uts'");
+  const sesi = await q("insert into public.ujian_sesi (user_id, matakuliah_id, ujian_id, kelas, batas_tahap1) values ($1,$3,'uts','SI-2025-A',now()), ($2,$3,'uts','SI-2025-B',now())", [A, B, MK]);
+  cek("menyiapkan dua sesi UTS dari dua kelas", !sesi.error, sesi.error);
+  const SIMPAN = "insert into public.ujian_nilai (user_id, matakuliah_id, ujian_id, ai, tampil, status) values ($1,$2,'uts',$3::jsonb,$4::jsonb,$5) on conflict (user_id, matakuliah_id, ujian_id) do update set tampil = excluded.tampil, status = excluded.status";
+  const simpan = (uid, user, status, tampil) => rpc(uid, SIMPAN, user, MK, JSON.stringify({ catatan_internal: "catatan internal" }), JSON.stringify(tampil), status);
+  const hasil = async (uid) => (await rpc(uid, "select public.ujian_hasil_saya($1,'uts') as h", MK)).rows[0].h;
+  const daftar = async (uid) => (await rpc(uid, "select public.ujian_hasil_daftar() as d")).rows[0].d;
+
+  cek("peserta tidak bisa menulis nilainya sendiri", ditolak(await simpan(A, A, "disetujui", { nilai: 100 }), RLS));
+  const s1 = await simpan(IN, A, "draf", { judul: "UTS", nilai: 80 });
+  cek("instruktur menyimpan nilai draf", !s1.error, s1.error);
+  await simpan(IN, B, "disetujui", { judul: "UTS", nilai: 55 });
+  cek("peserta tidak bisa membaca tabel nilai (miliknya sekalipun)", (await rpc(A, "select * from public.ujian_nilai")).rows.length === 0 && (await rpc(B, "select * from public.ujian_nilai")).rows.length === 0);
+  cek("peserta tidak bisa mengubah nilai yang ada", (await rpc(B, "update public.ujian_nilai set status = 'disetujui'")).n === 0);
+  cek("pengunjung (anon) ditolak membaca tabel nilai", ditolak(await sebagai("anon", null, () => q("select * from public.ujian_nilai")), RLS));
+  cek("pengunjung (anon) ditolak memanggil ujian_hasil_saya", ditolak(await sebagai("anon", null, () => q("select public.ujian_hasil_saya('algoritma-python','uts')")), RLS));
+  cek("bawaan: hasil tersembunyi walau sudah disetujui", (await hasil(B)) === null && (await daftar(B)).length === 0);
+  cek("peserta tidak bisa menerbitkan sendiri", ditolak(await rpc(A, "insert into public.ujian_terbit (matakuliah_id, ujian_id, jenis, sasaran) values ($1,'uts','peserta',$2)", MK, A), RLS));
+  cek("peserta tidak bisa memanggil aturan terbit internal", ditolak(await rpc(A, "select public.ujian_boleh_lihat($1,$2,'uts')", A, MK), RLS));
+  await rpc(IN, "insert into public.ujian_terbit (matakuliah_id, ujian_id, jenis, sasaran) values ($1,'uts','kelas','SI-2025-A')", MK);
+  cek("kelas diterbitkan tetapi nilai masih draf: tetap tersembunyi", (await hasil(A)) === null);
+  await rpc(IN, "update public.ujian_nilai set status = 'disetujui' where user_id = $1", A);
+  const hA = await hasil(A);
+  cek("terbit untuk kelas dan disetujui: peserta melihat hasilnya", !!hA && hA.hasil.nilai === 80, JSON.stringify(hA));
+  cek("yang diterima peserta tidak memuat catatan internal", !!hA && !JSON.stringify(hA).includes("catatan internal"));
+  cek("peserta kelas lain tetap tidak melihat apa pun", (await hasil(B)) === null);
+  cek("peserta hanya mendapat miliknya sendiri di daftar", (await daftar(A)).length === 1 && (await daftar(B)).length === 0);
+  cek("membuka hasil menandai pemberitahuan sudah dibaca", (await daftar(A))[0].dibaca === true);
+  await simpan(IN, A, "disetujui", { judul: "UTS", nilai: 85 });
+  cek("nilai diperbarui dosen: pemberitahuan jadi belum dibaca", (await daftar(A))[0].dibaca === false && (await hasil(A)).hasil.nilai === 85);
+  await q("update public.profiles set kelas = 'SI-2025-A' where id = $1", [B]);
+  cek("mengganti kelas di profil tidak membuka hasil (dipakai kelas saat ujian)", (await hasil(B)) === null);
+  await rpc(IN, "insert into public.ujian_terbit (matakuliah_id, ujian_id, jenis, sasaran, terbit) values ($1,'uts','peserta',$2,true)", MK, B);
+  cek("terbit untuk satu peserta saja", (await hasil(B)).hasil.nilai === 55);
+  await rpc(IN, "insert into public.ujian_terbit (matakuliah_id, ujian_id, jenis, sasaran, terbit) values ($1,'uts','peserta',$2,false)", MK, A);
+  cek("peserta yang ditahan tidak melihat walau kelasnya terbit", (await hasil(A)) === null && (await daftar(A)).length === 0);
+  await rpc(IN, "delete from public.ujian_terbit where jenis = 'peserta'");
+  cek("tahanan dilepas: kembali ikut aturan kelas", (await hasil(A)) !== null && (await hasil(B)) === null);
+  await rpc(IN, "delete from public.ujian_terbit where jenis = 'kelas'");
+  cek("penerbitan ditarik: tersembunyi lagi", (await hasil(A)) === null);
+  await rpc(IN, "insert into public.ujian_terbit (matakuliah_id, ujian_id, jenis, sasaran) values ($1,'uts','kelas','SI-2025-A')", MK);
+  cek("peserta tidak bisa membaca aturan terbit", (await rpc(A, "select * from public.ujian_terbit")).rows.length === 0);
+  await rpc(IN, "delete from public.ujian_terbit");
+
+  // kunci dan analisis
+  cek("peserta tidak bisa memanggil ujian_kunci_dosen", ditolak(await rpc(A, "select public.ujian_kunci_dosen($1,'uts')", MK), RLS));
+  const kd = await rpc(IN, "select public.ujian_kunci_dosen($1,'uts') as k", MK);
+  cek("instruktur mengambil kunci untuk menilai", !kd.error, kd.error);
+  const an = await rpc(IN, "select public.ujian_analisis_simpan($1,'uts',$2,'{\"rows\":{\"x\":1}}'::jsonb)", MK, A);
+  cek("instruktur menyimpan analisis ke tabel khusus", !an.error && (await rpc(IN, "select isi from public.ujian_analisis where user_id = $1", A)).rows[0].isi.rows.x === 1, an.error);
+  cek("peserta tidak bisa membaca analisis tentang dirinya", (await rpc(A, "select * from public.ujian_analisis")).rows.length === 0);
+  cek("kolom lama di sesi tidak lagi ditulis", (await q("select analisis from public.ujian_sesi where user_id = $1 and ujian_id = 'uts'", [A])).rows[0].analisis.rows === undefined);
+  cek("peserta tidak bisa memanggil ujian_analisis_simpan sesudah 0014", ditolak(await rpc(A, "select public.ujian_analisis_simpan($1,'uts',$2,'{}'::jsonb)", MK, A), RLS));
+  cek("analisis untuk sesi yang tidak ada ditolak", ditolak(await rpc(IN, "select public.ujian_analisis_simpan($1,'uas',$2,'{}'::jsonb)", MK, A), "P0002"));
+  const ak = await rpc(IN, "insert into public.ujian_analisis_kelas (matakuliah_id, ujian_id, isi) values ($1,'uts','{}')", MK);
+  cek("analisis kelas hanya untuk instruktur", !ak.error && (await rpc(A, "select * from public.ujian_analisis_kelas")).rows.length === 0, ak.error);
+  await rpc(IN, "delete from public.ujian_sesi where user_id = $1 and ujian_id = 'uts'", A);
+  const sisa = async (tabel, u) => (await q(`select count(*)::int as n from public.${tabel} where user_id = $1`, [u])).rows[0].n;
+  cek("izinkan mengulang menghapus nilai dan analisis lama peserta itu saja", (await sisa("ujian_nilai", A)) === 0 && (await sisa("ujian_analisis", A)) === 0 && (await sisa("ujian_nilai", B)) === 1);
+  await q("delete from public.ujian_sesi where ujian_id = 'uts'");
+}
+
+console.log("\n== Tahap N5: migrasi 0015 (mata kuliah Konsep Sistem Informasi) ==");
+{
+  const jumlah = async () => (await q("select count(*)::int as n from public.matakuliah")).rows[0].n;
+  const sebelum = await jumlah();
+  if (!(await jalankan("0015_matakuliah_konsep_si.sql berjalan", migrasi("0015_matakuliah_konsep_si.sql")))) process.exit(1);
+  cek("0015 aman dijalankan ulang", await jalankan("0015 diulang", migrasi("0015_matakuliah_konsep_si.sql")));
+  cek("0015 menambah tepat satu mata kuliah", (await jumlah()) === sebelum + 1);
+  const b = (await q("select jenis, bahasa, aktif from public.matakuliah where id = 'konsep-sistem-informasi'")).rows[0];
+  cek("baris Konsep Sistem Informasi: jenis teks, tanpa bahasa, aktif", !!b && b.jenis === "teks" && b.bahasa === null && b.aktif === true, JSON.stringify(b));
+}
+
 console.log("\n== Tahap K: skrip pemeriksa migrasi ==");
 {
   const periksa = readFileSync(join(root, "supabase", "periksa_migrasi.sql"), "utf8");
   const r = await q(periksa);
   const baris = r.rows && r.rows[0];
   const kolom = baris ? Object.keys(baris) : [];
-  cek("periksa_migrasi.sql berjalan dan memuat tiga belas kolom", !r.error && kolom.length === 13, r.error || JSON.stringify(kolom));
-  cek("semua migrasi 0001 sampai 0013 terbaca terpasang", !!baris && kolom.every((k) => baris[k] === true), JSON.stringify(baris));
+  cek("periksa_migrasi.sql berjalan dan memuat lima belas kolom", !r.error && kolom.length === 15, r.error || JSON.stringify(kolom));
+  cek("semua migrasi 0001 sampai 0015 terbaca terpasang", !!baris && kolom.every((k) => baris[k] === true), JSON.stringify(baris));
 }
 
 console.log(gagal ? `\n${gagal} dari ${total} uji GAGAL.` : `\nSemua ${total} uji lulus.`);
