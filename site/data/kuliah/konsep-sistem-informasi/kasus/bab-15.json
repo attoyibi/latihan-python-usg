@@ -32,7 +32,27 @@
      "2",
      "4"
     ]
-   ]
+   ],
+   "gambar": {
+    "jenis": "batang",
+    "data": [
+     {
+      "j": "Tanpa label",
+      "n": 12,
+      "label": "12 dari 48"
+     },
+     {
+      "j": "Tertukar atau kurang",
+      "n": 5,
+      "label": "5"
+     },
+     {
+      "j": "Lewat janji",
+      "n": 9,
+      "label": "9"
+     }
+    ]
+   }
   },
   {
    "judul": "Keluhan pelanggan",
@@ -98,5 +118,132 @@
   "Peta proses menunjukkan titik rawan yang sesuai bukti.",
   "Kebutuhan bisa diuji.",
   "Alur baru lengkap dan menjawab penyebab, bukan hanya gejala."
- ]
+ ],
+ "komik": [
+  {
+   "latar": "toko",
+   "ket": "Cucian diterima saat ramai.",
+   "tokoh": [
+    {
+     "n": "Bu Wati",
+     "gaya": "panjang",
+     "muka": "senang",
+     "baju": "#b45309"
+    },
+    {
+     "n": "Rina",
+     "gaya": "hijab",
+     "muka": "cemas",
+     "baju": "#0b7f7c"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Jadi jam 4 sore, ya."
+    ],
+    [
+     1,
+     "Notanya saya tulis nanti, Bu."
+    ]
+   ]
+  },
+  {
+   "latar": "gudang",
+   "ket": "Di ruang cuci, label kertas lepas.",
+   "tokoh": [
+    {
+     "n": "Anto",
+     "gaya": "pendek",
+     "muka": "bingung",
+     "baju": "#1d4ed8"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Labelnya lepas. Ini punya siapa?"
+    ]
+   ]
+  },
+  {
+   "latar": "toko",
+   "ket": "Sore hari, cucian diambil.",
+   "tokoh": [
+    {
+     "n": "Rina",
+     "gaya": "hijab",
+     "muka": "cemas",
+     "baju": "#0b7f7c"
+    },
+    {
+     "n": "Bu Wati",
+     "gaya": "panjang",
+     "muka": "kaget",
+     "baju": "#b45309"
+    }
+   ],
+   "balon": [
+    [
+     1,
+     "Ini bukan kemeja anak saya!"
+    ]
+   ]
+  }
+ ],
+ "angka": [
+  {
+   "ikon": "kotak",
+   "nilai": "48",
+   "label": "cucian dalam 2 hari"
+  },
+  {
+   "ikon": "awas",
+   "nilai": "12",
+   "label": "tanpa label"
+  },
+  {
+   "ikon": "orang",
+   "nilai": "5",
+   "label": "tertukar atau kurang"
+  },
+  {
+   "ikon": "jam",
+   "nilai": "9",
+   "label": "lewat janji"
+  }
+ ],
+ "gambar": {
+  "judul": "Perjalanan satu cucian sekarang",
+  "diagram": {
+   "jenis": "alur",
+   "butir": [
+    {
+     "j": "Diterima",
+     "k": "nota ditulis tangan",
+     "ikon": "dokumen"
+    },
+    {
+     "j": "Keranjang",
+     "k": "dicampur, label dijepit",
+     "ikon": "kotak"
+    },
+    {
+     "j": "Cuci",
+     "k": "label bisa lepas",
+     "ikon": "putar"
+    },
+    {
+     "j": "Rak",
+     "k": "dicari dari ingatan",
+     "ikon": "cari"
+    },
+    {
+     "j": "Diambil",
+     "k": "pelanggan datang",
+     "ikon": "orang"
+    }
+   ]
+  }
+ }
 }

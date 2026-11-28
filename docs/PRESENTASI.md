@@ -55,7 +55,9 @@ ke unduhan offline supaya simulasi tetap bisa dimainkan. Contoh dan angka di dal
 ## Lembar kerja berkasus
 
 Bab dengan `"kasus": true` di `materi.json` menampilkan kasus (`kasus/bab-NN.json`: judul, cerita[], tugas, bukti[], dinilai[])
-di atas lembar kerja. Pertanyaannya ada di `lembar`; isian berbentuk tabel memakai `kolom[]` dan `baris`. Periksa dengan
+di atas lembar kerja. Kasus juga punya `komik[3]`, `angka[]`, dan `gambar{judul, diagram}` (digambar mesin materi presentasi).
+Pertanyaannya ada di `lembar`, berupa tabel: `kolom[]`, `ket[]` (keterangan kolom), `contohBaris[][]` (contoh dari kasus lain),
+`langkah[]` (yang perlu dilihat), `klu` (petunjuk), lalu `baris` atau `tetap[]` (label baris yang sudah ditentukan). Periksa dengan
 `node tools/uji_kasus.mjs`.
 
 ## Tampilan mingguan

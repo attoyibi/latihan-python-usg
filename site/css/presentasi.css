@@ -314,10 +314,47 @@ body:has(.pr) .promo{display:none}
 .ks-catatan{margin:0;padding-left:20px}.ks-catatan li{margin:3px 0}
 .ks-hitung{font-size:13px;margin:6px 0}
 .lap-judul{font-weight:700;margin:0 0 4px}
-.lap-cara{font-size:14px;margin:0 0 6px}.lap-cara summary{cursor:pointer;color:#0b7f7c;font-weight:700}
-.lap-tabel{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
-.lap-baris{display:grid;grid-template-columns:24px repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;border:1px solid var(--line);border-radius:10px;padding:8px}
-.lap-baris>b{align-self:center}
-.lap-baris label{display:flex;flex-direction:column;gap:3px;margin:0;min-width:0}.lap-baris label span{font-size:12px;font-weight:700}
-.lap-baris textarea{width:100%;box-sizing:border-box;resize:vertical}
-@media (max-width:640px){.lap-baris{grid-template-columns:minmax(0,1fr)}}
+
+/* Kasus bergambar. */
+.ks-komik{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.ks-komik figure{margin:0}.ks-komik svg{width:100%;height:auto;display:block;border-radius:8px}
+.ks-komik figcaption{font-size:13px;line-height:1.35;margin-top:4px}
+.ks-komik figcaption b{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#0b1b1c;color:#fff;font-size:12px}
+.ks-angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 12px}
+.ks-angka>div{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--brand-soft)}
+.ks-ikon svg{width:28px;height:28px;display:block}.ks-angka strong{font-size:24px;line-height:1.2}.ks-angka span{font-size:12.5px;color:var(--muted)}
+.ks-diagram{margin:10px 0;background:#fff;color:#0b1b1c;border:1px solid #d5e3e1;border-radius:12px;padding:10px 12px}
+.ks-diagram figcaption{font-weight:700;font-size:14px;margin-bottom:6px}
+.ks-geser{overflow-x:auto}.ks-geser svg{display:block;width:100%;min-width:560px;height:auto;font-family:inherit}
+.ks .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Isian tabel. */
+.tb-bungkus{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;margin:6px 0 8px;background:var(--card)}
+.tb{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14.5px}
+.tb th,.tb td{border:1px solid var(--line);padding:0;text-align:left;vertical-align:top;overflow-wrap:break-word}
+.tb thead th{background:var(--brand-soft);padding:8px 10px}
+.tb thead b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.tb thead span{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.tb tbody th{padding:10px;background:var(--soft);font-weight:700;font-size:13.5px}
+.tb-contoh td,.tb-contoh th{padding:8px 10px!important;color:var(--muted);background:var(--soft)}
+.tb-contoh small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.tb-contoh i{font-weight:400;font-size:13.5px}
+.tb-isi td{padding:0}
+.tb-isi textarea{display:block;width:100%;height:100%;min-height:44px;box-sizing:border-box;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;padding:10px;resize:none;overflow:hidden}
+.tb-isi textarea:focus{outline:3px solid var(--brand,#0b7f7c);outline-offset:-3px;background:var(--card)}
+.tb-isi textarea::placeholder{color:var(--muted);opacity:.55}
+.lap-baca .tb td{padding:8px 10px}
+.tb-aksi{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.tb-bantu{border-left:5px solid #0b7f7c;background:var(--brand-soft);border-radius:8px;padding:8px 14px;margin:0 0 8px;font-size:14px}
+.tb-bantu.dua{border-left-color:#4338ca}.tb-bantu ul{margin:4px 0 0 18px;padding:0}.tb-bantu p{margin:2px 0 6px}
+.tb-bantu[hidden]{display:none}
+.lap-kolom .lap-judul{font-size:17px}
+@media (max-width:640px){
+  .ks-komik{grid-template-columns:minmax(0,1fr)}
+  .tb,.tb tbody,.tb tr,.tb th,.tb td{display:block;width:auto}
+  .tb thead{display:none}
+  .tb tr{border-bottom:6px solid var(--line)}
+  .tb th,.tb td{border:0;border-bottom:1px solid var(--line)}
+  .tb td::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:8px 10px 0}
+  .tb-contoh td::before{padding:0}
+  .tb-isi textarea{padding-top:4px}
+}

@@ -4,6 +4,7 @@ import { h } from "./dom.js";
 import * as Auth from "./auth.js";
 import { ambilSemua } from "./rekap.js";
 import { kolomUntuk } from "./laporan.js";
+import { barisTerisi } from "./tabel.js";
 import { RUBRIK, susunDaftar, saringDaftar, validasiRubrik, csvPenilaian } from "./penilaian.js";
 
 let cache = null; // { cid, laporan, penilaian }
@@ -147,7 +148,16 @@ function bukaNilai(x, ulang, kolom) {
   dlg.append(
     h("h3", {}, x.peserta.nama + ", bab " + l.bab),
     h("p", { class: "muted" }, "NIM " + (x.peserta.nim || "-") + ", kelas " + (x.peserta.kelas || "-") + ". Kode verifikasi " + (l.kode_verifikasi || "-") + ". " + r.terisi + " dari " + r.total + " kolom memadai, " + r.karakter + " karakter, " + (r.rasioKetik === null ? "" : Math.round(r.rasioKetik * 100) + " persen diketik langsung, ") + r.tempel + " percobaan tempel diblokir, " + r.menit + " menit menulis."),
-    ...kolom.map((k) => h("div", { class: "lap-baca" }, h("strong", {}, k.label), h("p", { class: j[k.id] ? "" : "muted" }, j[k.id] || "(belum diisi)"))),
+    ...kolom.map((k) =>
+      h(
+        "div",
+        { class: "lap-baca" },
+        h("strong", {}, k.label),
+        k.kolom && j[k.id]
+          ? h("div", { class: "tb-bungkus" }, h("table", { class: "tb" }, h("thead", {}, h("tr", {}, k.kolom.map((n) => h("th", { scope: "col" }, h("b", {}, n))))), h("tbody", {}, barisTerisi(k, j[k.id]).map((r) => h("tr", {}, r.map((x, i) => h("td", { "data-label": k.kolom[i] }, x)))))))
+          : h("p", { class: j[k.id] ? "" : "muted" }, j[k.id] || "(belum diisi)")
+      )
+    ),
     h("h3", {}, "Penilaian"),
     ...sel.map((s) => s.baris),
     h("div", { class: "field" }, h("label", { for: "rub-komentar" }, "Komentar (opsional)"), komentar),

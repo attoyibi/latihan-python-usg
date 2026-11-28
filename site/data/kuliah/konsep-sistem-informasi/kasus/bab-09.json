@@ -83,5 +83,111 @@
   "Urutan tindakan hari ini masuk akal dan tidak menghilangkan jejak.",
   "Pencegahan berlapis dan sesuai anggaran.",
   "Tidak menyalahkan orang yang melapor."
- ]
+ ],
+ "komik": [
+  {
+   "latar": "kantor",
+   "ket": "Jumat sore: email “tagihan listrik”.",
+   "tokoh": [
+    {
+     "n": "Dina",
+     "gaya": "hijab",
+     "muka": "biasa",
+     "baju": "#0b7f7c"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Ada tagihan? Saya buka dulu."
+    ]
+   ]
+  },
+  {
+   "latar": "server",
+   "ket": "Senin 07.30: berkas terkunci.",
+   "tokoh": [
+    {
+     "n": "Dina",
+     "gaya": "hijab",
+     "muka": "kaget",
+     "baju": "#0b7f7c"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Kok minta tebusan?!"
+    ]
+   ]
+  },
+  {
+   "latar": "kantor",
+   "ket": "Antrean pendaftaran menumpuk.",
+   "tokoh": [
+    {
+     "n": "Dokter",
+     "gaya": "pendek",
+     "muka": "cemas",
+     "baju": "#1d4ed8"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "20 pasien menunggu. Apa yang terjadi?"
+    ]
+   ]
+  }
+ ],
+ "angka": [
+  {
+   "ikon": "orang",
+   "nilai": "20",
+   "label": "pasien mengantre"
+  },
+  {
+   "ikon": "data",
+   "nilai": "1.200",
+   "label": "identitas pasien"
+  },
+  {
+   "ikon": "kalender",
+   "nilai": "3 bln",
+   "label": "umur cadangan di laptop"
+  },
+  {
+   "ikon": "gembok",
+   "nilai": "4 bln",
+   "label": "akun mantan masih aktif"
+  }
+ ],
+ "gambar": {
+  "judul": "Urutan kejadian",
+  "diagram": {
+   "jenis": "alur",
+   "butir": [
+    {
+     "j": "Jumat sore",
+     "k": "lampiran email dibuka",
+     "ikon": "pesan"
+    },
+    {
+     "j": "Tidak dilapor",
+     "k": "takut dimarahi",
+     "ikon": "orang"
+    },
+    {
+     "j": "Senin 07.30",
+     "k": "berkas terkunci",
+     "ikon": "gembok"
+    },
+    {
+     "j": "Dampak",
+     "k": "pendaftaran terhenti",
+     "ikon": "awas"
+    }
+   ]
+  }
+ }
 }

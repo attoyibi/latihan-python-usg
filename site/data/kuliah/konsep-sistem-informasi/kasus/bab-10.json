@@ -77,5 +77,122 @@
   "Semua pihak terdampak disebut.",
   "Usulan punya penanggung jawab dan bisa dijalankan.",
   "Bagian yang butuh pemeriksaan ahli hukum diberi tanda."
- ]
+ ],
+ "komik": [
+  {
+   "latar": "kantor",
+   "ket": "Anggota mengisi formulir pinjaman.",
+   "tokoh": [
+    {
+     "n": "Pak Yusuf",
+     "gaya": "pendek",
+     "muka": "bingung",
+     "baju": "#1d4ed8"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Kenapa minta riwayat penyakit?"
+    ]
+   ]
+  },
+  {
+   "latar": "rumah",
+   "ket": "Daftar penunggak masuk grup wali.",
+   "tokoh": [
+    {
+     "n": "Wali A",
+     "gaya": "hijab",
+     "muka": "kaget",
+     "baju": "#be123c"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Kenapa nama saya diumumkan?!"
+    ]
+   ]
+  },
+  {
+   "latar": "rapat",
+   "ket": "Aplikasi itu milik siapa?",
+   "tokoh": [
+    {
+     "n": "Ketua",
+     "gaya": "pendek",
+     "muka": "kaget",
+     "baju": "#b45309"
+    },
+    {
+     "n": "Magang",
+     "gaya": "pendek",
+     "muka": "biasa",
+     "baju": "#7c3aed"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Itu milik koperasi!"
+    ],
+    [
+     1,
+     "Tidak ada perjanjiannya, Pak."
+    ]
+   ]
+  }
+ ],
+ "angka": [
+  {
+   "ikon": "dokumen",
+   "nilai": "8",
+   "label": "jenis data diminta"
+  },
+  {
+   "ikon": "awas",
+   "nilai": "1x",
+   "label": "telat langsung ditolak"
+  },
+  {
+   "ikon": "ponsel",
+   "nilai": "3",
+   "label": "anggota tanpa ponsel pintar"
+  }
+ ],
+ "gambar": {
+  "judul": "Di mana saja data anggota berada",
+  "diagram": {
+   "jenis": "hub",
+   "pusat": "Data anggota",
+   "butir": [
+    {
+     "j": "Formulir aplikasi",
+     "k": "8 jenis data",
+     "ikon": "ponsel"
+    },
+    {
+     "j": "Grup wali murid",
+     "k": "daftar penunggak",
+     "ikon": "pesan"
+    },
+    {
+     "j": "Toko seragam",
+     "k": "kirim promosi",
+     "ikon": "toko"
+    },
+    {
+     "j": "Penilaian otomatis",
+     "k": "tolak tanpa alasan",
+     "ikon": "robot"
+    },
+    {
+     "j": "Laptop bersama",
+     "k": "tanpa kata sandi",
+     "ikon": "komputer"
+    }
+   ]
+  }
+ }
 }

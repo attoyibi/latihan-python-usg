@@ -95,5 +95,117 @@
   "Tiap teknologi dinilai cocok atau tidak dengan alasan.",
   "Rancangan tetap bekerja saat sinyal atau listrik bermasalah.",
   "Ada uji coba kecil dengan ukuran berhasil."
- ]
+ ],
+ "komik": [
+  {
+   "latar": "jalan",
+   "ket": "Pukul 22.00: pengecekan terakhir.",
+   "tokoh": [
+    {
+     "n": "Penjaga",
+     "gaya": "pendek",
+     "muka": "senang",
+     "baju": "#15803d"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Air masih aman. Saya istirahat."
+    ]
+   ]
+  },
+  {
+   "latar": "rumah",
+   "ket": "Pukul 02.00: oksigen turun.",
+   "tokoh": [
+    {
+     "n": "Penjaga",
+     "gaya": "pendek",
+     "muka": "biasa",
+     "baju": "#15803d"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Zzz..."
+    ]
+   ]
+  },
+  {
+   "latar": "jalan",
+   "ket": "Pukul 05.00: sudah terlambat.",
+   "tokoh": [
+    {
+     "n": "Pak Rahmat",
+     "gaya": "pendek",
+     "muka": "kaget",
+     "baju": "#b45309"
+    },
+    {
+     "n": "Penjaga",
+     "gaya": "pendek",
+     "muka": "cemas",
+     "baju": "#15803d"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Udangnya sudah mengambang!"
+    ]
+   ]
+  }
+ ],
+ "angka": [
+  {
+   "ikon": "awas",
+   "nilai": "2x",
+   "label": "mati massal dalam 3 bulan"
+  },
+  {
+   "ikon": "uang",
+   "nilai": "Rp35 jt",
+   "label": "rugi tiap kejadian"
+  },
+  {
+   "ikon": "kotak",
+   "nilai": "Rp80 jt",
+   "label": "tawaran paket pintar"
+  },
+  {
+   "ikon": "target",
+   "nilai": "Rp4 jt",
+   "label": "sensor per petak"
+  }
+ ],
+ "gambar": {
+  "judul": "Oksigen air petak 1 dalam satu malam (mg/L)",
+  "diagram": {
+   "jenis": "batang",
+   "data": [
+    {
+     "j": "21.00",
+     "n": 5.8,
+     "label": "5,8 aman"
+    },
+    {
+     "j": "00.00",
+     "n": 4.6,
+     "label": "4,6 turun"
+    },
+    {
+     "j": "02.00",
+     "n": 3.4,
+     "label": "3,4 berbahaya"
+    },
+    {
+     "j": "04.00",
+     "n": 2.7,
+     "label": "2,7 udang naik"
+    }
+   ]
+  }
+ }
 }

@@ -4,6 +4,7 @@
 // Keadaan laporan disimpan di browser (per akun) dan disusulkan ke Supabase (tabel laporan) lewat sinkron.js.
 import { h } from "./dom.js";
 import * as Anticopas from "./anticopas.js";
+import { tabelKeTeks, teksKeTabel, panjangIsi, BARIS_MAKS } from "./tabel.js";
 import { buatPdf, namaBerkas } from "./pdf.js";
 
 // Lima kolom. `min` hanya petunjuk kelengkapan; tidak pernah memblokir apa pun.
@@ -34,25 +35,7 @@ export function kolomUntuk(materi) {
   ];
 }
 
-// Isian tabel disimpan sebagai teks biasa supaya tetap terbaca di PDF dan dashboard dosen.
-export const BARIS_MAKS = 8;
-export const tabelKeTeks = (baris) =>
-  baris
-    .map((r) => r.map((x) => String(x).replace(/[\r\n¦]+/g, " ").trim()))
-    .filter((r) => r.some(Boolean))
-    .map((r) => r.join(" ¦ "))
-    .join("\n");
-export const teksKeTabel = (teks, lebar, minimal) => {
-  const baris = String(teks || "")
-    .split("\n")
-    .filter((x) => x.trim())
-    .map((x) => {
-      const sel = x.split("¦").map((y) => y.trim());
-      return Array.from({ length: lebar }, (_, i) => sel[i] || "");
-    });
-  while (baris.length < minimal) baris.push(Array(lebar).fill(""));
-  return baris;
-};
+export { tabelKeTeks, teksKeTabel };
 
 export const kodeVerifikasiBaru = () => {
   const b = new Uint8Array(8);
@@ -66,7 +49,7 @@ export const laporanKosong = () => ({ jawaban: {}, ketikan: {}, tempel: 0, duras
 
 /** Berapa kolom yang sudah memadai (panjang minimum), tanpa memblokir apa pun. */
 export function kelengkapan(jawaban, kolom = KOLOM) {
-  const baik = kolom.filter((k) => String(jawaban[k.id] || "").trim().length >= k.min).length;
+  const baik = kolom.filter((k) => panjangIsi(k, jawaban[k.id]) >= k.min).length;
   return { baik, total: kolom.length, lengkap: baik === kolom.length };
 }
 
@@ -137,63 +120,109 @@ export function laporanCard(c) {
     clearTimeout(timerSimpan);
     simpan();
   };
-  const bantuan = (k) => [
-    k.langkah ? h("details", { class: "lap-cara" }, h("summary", {}, "Cara mengerjakan"), h("ol", {}, k.langkah.map((x) => h("li", {}, x)))) : null,
-    k.contoh ? h("details", { class: "lap-cara" }, h("summary", {}, "Lihat contoh dari kasus lain"), h("p", {}, k.contoh)) : null,
-  ];
 
   const pengatur = []; // fungsi untuk menampilkan ulang isi tiap kolom (saat dipulihkan dari server)
   const medan = kolom.map((k) => {
     const hitung = h("span", { class: "lap-hitung muted", id: "lap-hitung-" + k.id });
     const perbarui = () => {
-      const n = String(lap.jawaban[k.id] || "").trim().length;
+      const n = panjangIsi(k, lap.jawaban[k.id]);
       hitung.textContent = hitungTeks(n, k.min);
       hitung.classList.toggle("cukup", n >= k.min);
     };
     const petunjuk = k.petunjuk ? h("p", { class: "muted lap-bantu", id: "lap-bantu-" + k.id }, k.petunjuk) : null;
 
-    // Isian berbentuk tabel: tiap sel kotak sendiri, disimpan sebagai teks "sel ¦ sel" per baris.
+    // Isian berbentuk tabel: kepala kolom, satu baris contoh dari kasus lain, lalu baris yang diisi peserta.
     if (k.kolom) {
-      const badan = h("div", { class: "lap-tabel" });
-      const sel = () => [...badan.querySelectorAll(".lap-baris")].map((b) => [...b.querySelectorAll("textarea")].map((a) => a.value));
+      const tetap = k.tetap || null;
+      const badan = h("tbody", { class: "tb-isi" });
+      const baris = () => [...badan.rows].map((tr) => [...tr.cells].map((td) => (td.firstChild && td.firstChild.tagName === "TEXTAREA" ? td.firstChild.value : td.textContent)));
+      const tinggi = (a) => {
+        a.style.height = "auto";
+        if (a.scrollHeight) a.style.height = a.scrollHeight + 2 + "px";
+      };
       const tambahBaris = (isi) => {
-        const nomor = badan.children.length + 1;
+        const nomor = badan.rows.length + 1;
         badan.append(
           h(
-            "div",
-            { class: "lap-baris", role: "group", "aria-label": "Baris " + nomor },
-            h("b", { "aria-hidden": "true" }, String(nomor)),
+            "tr",
+            {},
             k.kolom.map((nama, j) => {
-              const a = h("textarea", { class: "input", rows: "2", autocomplete: "off", spellcheck: "true", "aria-label": nama + ", baris " + nomor });
+              if (tetap && j === 0) return h("th", { scope: "row" }, isi[0]);
+              const a = h("textarea", { rows: "1", autocomplete: "off", spellcheck: "true", "aria-label": nama + (tetap ? ", " + isi[0] : ", baris " + nomor), placeholder: "Tulis di sini" });
               a.value = isi[j] || "";
               pasangKetik(a, k.id);
               a.addEventListener("input", () => {
-                catatIsi(k.id, tabelKeTeks(sel()));
+                tinggi(a);
+                catatIsi(k.id, tabelKeTeks(baris(), !!tetap));
                 perbarui();
               });
+              a.addEventListener("focus", () => tinggi(a));
               a.addEventListener("blur", simpanSekarang);
-              return h("label", {}, h("span", {}, nama), a);
+              return h("td", { "data-label": nama }, a);
             })
           )
         );
       };
-      const tambah = h("button", { type: "button", class: "btn btn-sm" }, "Tambah baris");
+      const tambah = tetap ? null : h("button", { type: "button", class: "btn btn-sm" }, "+ Tambah baris");
       const isiTabel = () => {
         badan.replaceChildren();
-        teksKeTabel(lap.jawaban[k.id], k.kolom.length, k.baris || 2).forEach(tambahBaris);
-        tambah.disabled = badan.children.length >= BARIS_MAKS;
+        teksKeTabel(lap.jawaban[k.id], k.kolom.length, k.baris || 2, tetap).forEach(tambahBaris);
+        if (tambah) tambah.disabled = badan.rows.length >= BARIS_MAKS;
+        requestAnimationFrame(() => badan.querySelectorAll("textarea").forEach(tinggi));
       };
-      tambah.addEventListener("click", () => {
-        if (badan.children.length < BARIS_MAKS) tambahBaris([]);
-        tambah.disabled = badan.children.length >= BARIS_MAKS;
-      });
+      if (tambah)
+        tambah.addEventListener("click", () => {
+          if (badan.rows.length < BARIS_MAKS) tambahBaris([]);
+          tambah.disabled = badan.rows.length >= BARIS_MAKS;
+        });
+      const sel = (nilai, j, isiTambahan) => (tetap && j === 0 ? h("th", { scope: "row" }, isiTambahan || null, h("i", {}, nilai)) : h("td", { "data-label": k.kolom[j] }, isiTambahan || null, h("i", {}, nilai)));
+      const barisContoh = (r) => h("tr", {}, r.map((x, j) => sel(x, j, j === 0 ? h("small", {}, "Contoh dari kasus lain, bukan kasus ini") : null)));
+      const contoh = k.contohBaris || [];
+      const lihat = h("div", { class: "tb-bantu", hidden: "" }, h("strong", {}, "Yang perlu dilihat"), h("ul", {}, (k.langkah || []).map((x) => h("li", {}, x))));
+      const petunjukJawab = h(
+        "div",
+        { class: "tb-bantu dua", hidden: "" },
+        h("strong", {}, "Petunjuk untuk kasus ini"),
+        h("p", {}, k.klu || ""),
+        contoh.length > 1 ? h("strong", {}, "Contoh jawaban lain (bukan kasus ini)") : null,
+        contoh.slice(1).map((r) => h("p", {}, r.map((x, j) => k.kolom[j] + ": " + x).join(" · ")))
+      );
+      const buka = (teksBuka, teksTutup, panel) => {
+        const t = h("button", { type: "button", class: "btn btn-sm", "aria-expanded": "false" }, teksBuka);
+        t.addEventListener("click", () => {
+          panel.hidden = !panel.hidden;
+          t.setAttribute("aria-expanded", String(!panel.hidden));
+          t.textContent = panel.hidden ? teksBuka : teksTutup;
+        });
+        return t;
+      };
       isiTabel();
       perbarui();
       pengatur.push(() => {
         if (!badan.contains(document.activeElement)) isiTabel();
         perbarui();
       });
-      return h("div", { class: "field lap-kolom", role: "group", "aria-label": k.label }, h("p", { class: "lap-judul" }, k.label), petunjuk, bantuan(k), badan, tambah, hitung);
+      return h(
+        "div",
+        { class: "field lap-kolom", role: "group", "aria-label": k.label },
+        h("p", { class: "lap-judul" }, k.label),
+        petunjuk,
+        h(
+          "div",
+          { class: "tb-bungkus" },
+          h(
+            "table",
+            { class: "tb" },
+            h("thead", {}, h("tr", {}, k.kolom.map((nama, j) => h("th", { scope: "col" }, h("b", {}, nama), k.ket && k.ket[j] ? h("span", {}, k.ket[j]) : null)))),
+            contoh.length ? h("tbody", { class: "tb-contoh" }, barisContoh(contoh[0])) : null,
+            badan
+          )
+        ),
+        h("div", { class: "tb-aksi" }, tambah, buka("Tunjukkan yang perlu dilihat", "Sembunyikan yang perlu dilihat", lihat), buka("Tunjukkan petunjuk dan contoh", "Sembunyikan petunjuk", petunjukJawab)),
+        lihat,
+        petunjukJawab,
+        hitung
+      );
     }
 
     const area = h("textarea", { class: "input lap-area", id: "lap-" + k.id, rows: "4", "aria-describedby": "lap-bantu-" + k.id, autocomplete: "off", spellcheck: "true" });
@@ -209,7 +238,7 @@ export function laporanCard(c) {
       if (document.activeElement !== area) area.value = lap.jawaban[k.id] || "";
       perbarui();
     });
-    return h("div", { class: "field lap-kolom" }, h("label", { for: "lap-" + k.id }, k.label), petunjuk, bantuan(k), area, hitung);
+    return h("div", { class: "field lap-kolom" }, h("label", { for: "lap-" + k.id }, k.label), petunjuk, area, hitung);
   });
 
   const unduh = h("button", { type: "button", class: "btn btn-primary" }, "Ekspor PDF");
