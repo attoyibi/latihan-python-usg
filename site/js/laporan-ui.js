@@ -5,6 +5,7 @@ import * as Auth from "./auth.js";
 import { ambilSemua } from "./rekap.js";
 import { kolomUntuk } from "./laporan.js";
 import { barisTerisi } from "./tabel.js";
+import { tampilBaca } from "./tugas-praktik.js";
 import { RUBRIK, susunDaftar, saringDaftar, validasiRubrik, csvPenilaian } from "./penilaian.js";
 
 let cache = null; // { cid, laporan, penilaian }
@@ -153,7 +154,9 @@ function bukaNilai(x, ulang, kolom) {
         "div",
         { class: "lap-baca" },
         h("strong", {}, k.label),
-        k.kolom && j[k.id]
+        k.jenis && j[k.id]
+          ? tampilBaca(k, j[k.id])
+          : k.kolom && j[k.id]
           ? h("div", { class: "tb-bungkus" }, h("table", { class: "tb" }, h("thead", {}, h("tr", {}, k.kolom.map((n) => h("th", { scope: "col" }, h("b", {}, n))))), h("tbody", {}, barisTerisi(k, j[k.id]).map((r) => h("tr", {}, r.map((x, i) => h("td", { "data-label": k.kolom[i] }, x)))))))
           : h("p", { class: j[k.id] ? "" : "muted" }, j[k.id] || "(belum diisi)")
       )

@@ -1,6 +1,7 @@
 // Isian lembar kerja berbentuk tabel. Disimpan sebagai teks biasa (satu baris per baris tabel, sel dipisah " ¦ ")
 // supaya cocok dengan kolom "jawaban" yang sudah ada. Kolom dengan "tetap" punya label baris yang sudah diisi di kolom pertama.
 // Fungsi murni, dipakai halaman peserta, PDF, dan dashboard dosen.
+import { lulus } from "./tugas-praktik.js";
 
 export const BARIS_MAKS = 12;
 
@@ -38,6 +39,8 @@ export function teksKeTabel(teks, lebar, minimal, tetap) {
 
 /** Banyak huruf yang benar-benar diisi peserta (tanpa pemisah dan label tetap). */
 export function panjangIsi(kolom, teks) {
+  // Tugas praktik: "panjang" adalah banyaknya pemeriksaan susunan yang terpenuhi (0 bila belum diisi).
+  if (kolom && kolom.jenis) return teks ? lulus(kolom, teks) : 0;
   if (!kolom || !kolom.kolom) return String(teks || "").trim().length;
   return pecah(teks).reduce((a, r) => a + r.slice(kolom.tetap && kolom.tetap.includes(r[0]) ? 1 : 0).join("").length, 0);
 }

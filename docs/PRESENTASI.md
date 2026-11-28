@@ -57,8 +57,11 @@ ke unduhan offline supaya simulasi tetap bisa dimainkan. Contoh dan angka di dal
 Bab dengan `"kasus": true` di `materi.json` menampilkan kasus (`kasus/bab-NN.json`: judul, cerita[], tugas, bukti[], dinilai[])
 di atas lembar kerja. Kasus juga punya `komik[3]`, `angka[]`, dan `gambar{judul, diagram}` (digambar mesin materi presentasi).
 Pertanyaannya ada di `lembar`, berupa tabel: `kolom[]`, `ket[]` (keterangan kolom), `contohBaris[][]` (contoh dari kasus lain),
-`langkah[]` (yang perlu dilihat), `klu` (petunjuk), lalu `baris` atau `tetap[]` (label baris yang sudah ditentukan). Periksa dengan
-`node tools/uji_kasus.mjs`.
+`langkah[]` (yang perlu dilihat), `klu` (petunjuk), lalu `baris` atau `tetap[]` (label baris yang sudah ditentukan).
+Pertanyaan dengan `"jenis"` adalah tugas praktik (`site/js/tugas-praktik.js`): `solusi[3]`, `aturan[]`, `langkah[]`, `contoh`;
+`min` = jumlah aturan + 2. Bentuknya `alur` (flowchart: `blok{id: [teks, bentuk]}`, `urutan[]`), `rakit` (`tempat[]`,
+`blok{id: [teks, tempat atau kosong]}`, `urutan[]`), atau `atur` (`matriks`, `baris[]`, `pratinjau`). Aturan: awal, akhir,
+keputusan, duaCabang, cabangYa, sebelum, tanpa, ada, isi, pilih.
 
 ## Tampilan mingguan
 

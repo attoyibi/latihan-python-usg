@@ -4,6 +4,7 @@
 // Keadaan laporan disimpan di browser (per akun) dan disusulkan ke Supabase (tabel laporan) lewat sinkron.js.
 import { h } from "./dom.js";
 import * as Anticopas from "./anticopas.js";
+import { penyusun, periksa as periksaPraktik, baca as bacaPraktik } from "./tugas-praktik.js";
 import { tabelKeTeks, teksKeTabel, panjangIsi, BARIS_MAKS } from "./tabel.js";
 import { buatPdf, namaBerkas } from "./pdf.js";
 
@@ -130,6 +131,34 @@ export function laporanCard(c) {
       hitung.classList.toggle("cukup", n >= k.min);
     };
     const petunjuk = k.petunjuk ? h("p", { class: "muted lap-bantu", id: "lap-bantu-" + k.id }, k.petunjuk) : null;
+
+    // Tugas praktik: pilih solusi, buat secara teknis, periksa sendiri.
+    if (k.jenis) {
+      const status = () => {
+        const p = periksaPraktik(k, bacaPraktik(k, lap.jawaban[k.id]));
+        const n = lap.jawaban[k.id] ? p.filter((x) => x.ok).length : 0;
+        hitung.textContent = n + " dari " + p.length + " pemeriksaan susunan terpenuhi";
+        hitung.classList.toggle("cukup", n >= k.min);
+      };
+      const susun = penyusun(
+        k,
+        lap.jawaban[k.id],
+        (teks) => {
+          catatIsi(k.id, teks);
+          status();
+        },
+        (alasan) => {
+          pasangKetik(alasan, k.id);
+          alasan.addEventListener("blur", simpanSekarang);
+        }
+      );
+      status();
+      pengatur.push(() => {
+        susun.set(lap.jawaban[k.id]);
+        status();
+      });
+      return h("div", { class: "field lap-kolom", role: "group", "aria-label": k.label }, h("p", { class: "lap-judul" }, k.label), petunjuk, susun.el, hitung);
+    }
 
     // Isian berbentuk tabel: kepala kolom, satu baris contoh dari kasus lain, lalu baris yang diisi peserta.
     if (k.kolom) {

@@ -419,33 +419,304 @@
     ]
    },
    {
-    "id": "kasus_solusi",
-    "label": "4. Rencana pencegahan",
-    "petunjuk": "Urutkan dari hasil terbesar per biaya. Salah satunya cadangan 3-2-1.",
-    "min": 80,
-    "kolom": [
-     "Tindakan",
-     "Biaya atau usaha",
-     "Penanggung jawab"
+    "id": "praktik",
+    "jenis": "atur",
+    "label": "4. Praktik: atur hak akses dan perlindungan klinik",
+    "petunjuk": "Pilih paket pencegahan, isi matriks hak akses, lalu tetapkan pengaman akun dan cadangan.",
+    "min": 12,
+    "solusi": [
+     {
+      "id": "gratis",
+      "nama": "A. Benahi yang gratis dulu",
+      "ket": "Akun per orang, dua langkah, cadangan dipisah memakai media yang ada.",
+      "biaya": "Hampir tanpa biaya"
+     },
+     {
+      "id": "cadang",
+      "nama": "B. Tambah media dan tempat cadangan",
+      "ket": "Cakram cadangan terpisah dan salinan di gedung lain.",
+      "biaya": "Biaya sedang"
+     },
+     {
+      "id": "awan",
+      "nama": "C. Pindah ke layanan awan klinik",
+      "ket": "Data dikelola penyedia, akses lewat akun.",
+      "biaya": "Biaya bulanan, perlu internet andal"
+     }
     ],
-    "ket": [
-     "konkret",
-     "gratis, jam, rupiah",
-     "peran"
-    ],
-    "contohBaris": [
-     [
-      "Nyalakan verifikasi dua langkah",
-      "Gratis, 10 menit",
-      "Admin"
-     ]
+    "aturan": [
+     {
+      "jenis": "pilih",
+      "teks": "Semua kotak matriks sudah diputuskan",
+      "saran": "Tentukan hak tiap peran untuk tiap jenis data, termasuk yang tidak boleh.",
+      "di": [
+       "daftar.identitas",
+       "daftar.medis",
+       "daftar.tagihan",
+       "perawat.identitas",
+       "perawat.medis",
+       "perawat.tagihan",
+       "dokter.identitas",
+       "dokter.medis",
+       "dokter.tagihan"
+      ],
+      "boleh": [
+       "tidak",
+       "lihat",
+       "ubah"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Pendaftaran mengelola identitas pasien",
+      "saran": "Apa tugas utama petugas pendaftaran?",
+      "di": [
+       "daftar.identitas"
+      ],
+      "boleh": [
+       "ubah"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Pendaftaran tidak membuka rekam medis",
+      "saran": "Beri hak seperlunya sesuai tugas.",
+      "di": [
+       "daftar.medis"
+      ],
+      "boleh": [
+       "tidak"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Dokter bisa mengisi rekam medis",
+      "saran": "Siapa yang menulis hasil pemeriksaan?",
+      "di": [
+       "dokter.medis"
+      ],
+      "boleh": [
+       "ubah"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Perawat bisa membaca rekam medis",
+      "saran": "Perawat perlu informasi untuk merawat.",
+      "di": [
+       "perawat.medis"
+      ],
+      "boleh": [
+       "lihat",
+       "ubah"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Setiap orang memakai akunnya sendiri",
+      "saran": "Akun bersama menghilangkan jejak.",
+      "di": [
+       "akun"
+      ],
+      "boleh": [
+       "sendiri"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Verifikasi dua langkah dinyalakan",
+      "saran": "Satu kata sandi tidak cukup.",
+      "di": [
+       "dua"
+      ],
+      "boleh": [
+       "nyala"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Akun mantan karyawan dimatikan",
+      "saran": "Lihat daftar akun di bukti.",
+      "di": [
+       "mantan"
+      ],
+      "boleh": [
+       "mati"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Cadangan terpisah dari komputer utama",
+      "saran": "Apa yang terjadi pada flashdisk yang selalu menancap?",
+      "di": [
+       "cadang"
+      ],
+      "boleh": [
+       "terpisah"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Cadangan dicoba dipulihkan berkala",
+      "saran": "Cadangan baru dipercaya setelah dipulihkan.",
+      "di": [
+       "uji"
+      ],
+      "boleh": [
+       "bulanan"
+      ]
+     }
     ],
     "langkah": [
-     "Tabel celah di nomor 2.",
-     "Materi: pengendalian berlapis."
+     "Isi matriks per orang: apa yang benar-benar ia perlukan untuk bekerja?",
+     "Tutup celah akun yang terlihat di daftar akun dan obrolan staf.",
+     "Rancang cadangan: berapa salinan, di mana, dan kapan diuji.",
+     "Tekan Periksa, lalu perbaiki yang belum terpenuhi."
     ],
-    "klu": "Yang gratis ditulis paling atas.",
-    "baris": 4
+    "contoh": {
+     "judul": "toko dengan kasir",
+     "kepala": [
+      "Pengaturan",
+      "Pilihan",
+      "Alasan"
+     ],
+     "baris": [
+      [
+       "Kasir – harga beli",
+       "Tidak boleh",
+       "Tidak dibutuhkan untuk menjual"
+      ],
+      [
+       "Pemilik – harga beli",
+       "Lihat dan ubah",
+       "Pemilik yang menetapkan"
+      ],
+      [
+       "Cadangan",
+       "Terpisah, diuji tiap bulan",
+       "Tahan bila komputer rusak"
+      ]
+     ]
+    },
+    "matriks": {
+     "judul": "Matriks hak akses",
+     "sudut": "Peran",
+     "kolom": [
+      {
+       "id": "identitas",
+       "nama": "Identitas pasien"
+      },
+      {
+       "id": "medis",
+       "nama": "Rekam medis"
+      },
+      {
+       "id": "tagihan",
+       "nama": "Tagihan"
+      }
+     ],
+     "baris": [
+      {
+       "id": "daftar",
+       "nama": "Pendaftaran"
+      },
+      {
+       "id": "perawat",
+       "nama": "Perawat"
+      },
+      {
+       "id": "dokter",
+       "nama": "Dokter"
+      }
+     ],
+     "pilihan": [
+      {
+       "id": "tidak",
+       "nama": "Tidak boleh"
+      },
+      {
+       "id": "lihat",
+       "nama": "Lihat"
+      },
+      {
+       "id": "ubah",
+       "nama": "Lihat dan ubah"
+      }
+     ]
+    },
+    "judulBaris": "Pengaman akun dan cadangan",
+    "baris": [
+     {
+      "id": "akun",
+      "nama": "Akun komputer",
+      "pilihan": [
+       {
+        "id": "sendiri",
+        "nama": "Satu akun per orang"
+       },
+       {
+        "id": "bersama",
+        "nama": "Satu akun dipakai bersama"
+       }
+      ]
+     },
+     {
+      "id": "dua",
+      "nama": "Verifikasi dua langkah",
+      "pilihan": [
+       {
+        "id": "nyala",
+        "nama": "Dinyalakan"
+       },
+       {
+        "id": "mati",
+        "nama": "Tidak perlu"
+       }
+      ]
+     },
+     {
+      "id": "mantan",
+      "nama": "Akun karyawan yang berhenti",
+      "pilihan": [
+       {
+        "id": "mati",
+        "nama": "Dinonaktifkan"
+       },
+       {
+        "id": "simpan",
+        "nama": "Dibiarkan aktif"
+       }
+      ]
+     },
+     {
+      "id": "cadang",
+      "nama": "Tempat cadangan",
+      "pilihan": [
+       {
+        "id": "terpisah",
+        "nama": "Dua media, satu di tempat lain"
+       },
+       {
+        "id": "tancap",
+        "nama": "Flashdisk selalu menancap"
+       }
+      ]
+     },
+     {
+      "id": "uji",
+      "nama": "Uji memulihkan cadangan",
+      "pilihan": [
+       {
+        "id": "bulanan",
+        "nama": "Tiap bulan"
+       },
+       {
+        "id": "nanti",
+        "nama": "Saat dibutuhkan saja"
+       }
+      ]
+     }
+    ]
    },
    {
     "id": "kasus_periksa",
@@ -554,42 +825,419 @@
     "baris": 3
    },
    {
-    "id": "kasus_data",
-    "label": "3. Data mana yang tetap diminta?",
-    "petunjuk": "Tujuan formulir: memproses pinjaman anggota. Tentukan tiap data.",
-    "min": 80,
-    "kolom": [
-     "Data di formulir",
-     "Tetap atau hentikan",
-     "Alasan"
+    "id": "praktik",
+    "jenis": "atur",
+    "label": "3. Praktik: rancang ulang formulir pinjaman",
+    "petunjuk": "Pilih bentuk solusinya, tentukan tiap isian dan aturan, lalu lihat hasilnya pada contoh layar.",
+    "min": 11,
+    "solusi": [
+     {
+      "id": "kertas",
+      "nama": "A. Formulir kertas yang ringkas",
+      "ket": "Diisi di kantor koperasi, disimpan terkunci.",
+      "biaya": "Murah, anggota harus datang"
+     },
+     {
+      "id": "digital",
+      "nama": "B. Formulir digital yang ringkas",
+      "ket": "Diisi dari ponsel, dengan persetujuan yang jelas.",
+      "biaya": "Perlu diperbaiki oleh pembuatnya"
+     },
+     {
+      "id": "baru",
+      "nama": "C. Aplikasi baru dengan penilaian yang bisa dibantah",
+      "ket": "Alasan keputusan ditampilkan, ada jalan keberatan.",
+      "biaya": "Paling lama dan mahal"
+     }
     ],
-    "ket": [
-     "sudah ditentukan",
-     "pilih satu",
-     "kaitkan dengan tujuan"
-    ],
-    "contohBaris": [
-     [
-      "Alamat rumah (daftar seminar)",
-      "Hentikan",
-      "Tidak dipakai untuk mengikuti seminar"
-     ]
+    "aturan": [
+     {
+      "jenis": "pilih",
+      "teks": "Data inti pinjaman diminta",
+      "saran": "Pinjaman butuh identitas, cara menghubungi, dan jumlahnya.",
+      "di": [
+       "nama",
+       "hp",
+       "jumlah"
+      ],
+      "boleh": [
+       "wajib"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Alamat sudah diputuskan",
+      "saran": "Tentukan apakah alamat dibutuhkan.",
+      "di": [
+       "alamat"
+      ],
+      "boleh": [
+       "wajib",
+       "boleh",
+       "jangan"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Data yang tidak berhubungan tidak diminta",
+      "saran": "Tanyakan: pinjaman tetap bisa diproses tanpa ini?",
+      "di": [
+       "agama",
+       "sakit",
+       "kontak"
+      ],
+      "boleh": [
+       "jangan"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Foto KTP tidak diwajibkan",
+      "saran": "Anggota koperasi sekolah sudah dikenal.",
+      "di": [
+       "ktp"
+      ],
+      "boleh": [
+       "boleh",
+       "jangan"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Tujuan pemakaian data ditulis",
+      "saran": "Pemilik data berhak tahu untuk apa.",
+      "di": [
+       "tujuan"
+      ],
+      "boleh": [
+       "ada"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Promosi tidak dipaksakan",
+      "saran": "Persetujuan harus pilihan anggota sendiri.",
+      "di": [
+       "promosi"
+      ],
+      "boleh": [
+       "pilih",
+       "hapus"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Tunggakan tidak dibuka ke orang lain",
+      "saran": "Siapa saja yang perlu tahu?",
+      "di": [
+       "tunggak"
+      ],
+      "boleh": [
+       "pribadi"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Keputusan bisa dijelaskan dan dibantah",
+      "saran": "Ingat tiga penyangga keputusan otomatis.",
+      "di": [
+       "tolak"
+      ],
+      "boleh": [
+       "alasan"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Tidak ada anggota yang tertinggal",
+      "saran": "Pikirkan yang tidak punya ponsel pintar.",
+      "di": [
+       "tanpahp"
+      ],
+      "boleh": [
+       "petugas"
+      ]
+     }
     ],
     "langkah": [
-     "Layar formulir di aplikasi.",
-     "Materi: seperlunya dan data spesifik."
+     "Tulis dulu tujuan formulir dalam satu kalimat.",
+     "Untuk tiap data, tanyakan apakah pinjaman tetap bisa diproses tanpanya.",
+     "Tentukan aturan promosi, tagihan, penolakan, dan anggota tanpa ponsel.",
+     "Baca contoh layar seperti seorang anggota: adakah yang membuatnya terkejut?"
     ],
-    "klu": "Tanyakan untuk tiap data: pinjaman tetap bisa diproses tanpa ini?",
-    "tetap": [
-     "Nama",
-     "Nomor HP",
-     "Alamat",
-     "Jumlah pinjaman",
-     "Agama",
-     "Foto KTP",
-     "Riwayat penyakit",
-     "Akses seluruh kontak"
-    ]
+    "contoh": {
+     "judul": "daftar seminar",
+     "kepala": [
+      "Isian",
+      "Pilihan",
+      "Alasan"
+     ],
+     "baris": [
+      [
+       "Nama",
+       "Wajib",
+       "Untuk sertifikat"
+      ],
+      [
+       "Alamat rumah",
+       "Jangan diminta",
+       "Seminar daring"
+      ],
+      [
+       "Info acara lain",
+       "Kotak terpisah, kosong",
+       "Pilihan peserta"
+      ]
+     ]
+    },
+    "judulBaris": "Isian dan aturan",
+    "baris": [
+     {
+      "id": "nama",
+      "nama": "Nama",
+      "pilihan": [
+       {
+        "id": "wajib",
+        "nama": "Wajib"
+       },
+       {
+        "id": "boleh",
+        "nama": "Boleh kosong"
+       },
+       {
+        "id": "jangan",
+        "nama": "Jangan diminta"
+       }
+      ],
+      "isian": true
+     },
+     {
+      "id": "hp",
+      "nama": "Nomor HP",
+      "pilihan": [
+       {
+        "id": "wajib",
+        "nama": "Wajib"
+       },
+       {
+        "id": "boleh",
+        "nama": "Boleh kosong"
+       },
+       {
+        "id": "jangan",
+        "nama": "Jangan diminta"
+       }
+      ],
+      "isian": true
+     },
+     {
+      "id": "alamat",
+      "nama": "Alamat",
+      "pilihan": [
+       {
+        "id": "wajib",
+        "nama": "Wajib"
+       },
+       {
+        "id": "boleh",
+        "nama": "Boleh kosong"
+       },
+       {
+        "id": "jangan",
+        "nama": "Jangan diminta"
+       }
+      ],
+      "isian": true
+     },
+     {
+      "id": "jumlah",
+      "nama": "Jumlah pinjaman",
+      "pilihan": [
+       {
+        "id": "wajib",
+        "nama": "Wajib"
+       },
+       {
+        "id": "boleh",
+        "nama": "Boleh kosong"
+       },
+       {
+        "id": "jangan",
+        "nama": "Jangan diminta"
+       }
+      ],
+      "isian": true
+     },
+     {
+      "id": "agama",
+      "nama": "Agama",
+      "pilihan": [
+       {
+        "id": "wajib",
+        "nama": "Wajib"
+       },
+       {
+        "id": "boleh",
+        "nama": "Boleh kosong"
+       },
+       {
+        "id": "jangan",
+        "nama": "Jangan diminta"
+       }
+      ],
+      "isian": true
+     },
+     {
+      "id": "ktp",
+      "nama": "Foto KTP",
+      "pilihan": [
+       {
+        "id": "wajib",
+        "nama": "Wajib"
+       },
+       {
+        "id": "boleh",
+        "nama": "Boleh kosong"
+       },
+       {
+        "id": "jangan",
+        "nama": "Jangan diminta"
+       }
+      ],
+      "isian": true
+     },
+     {
+      "id": "sakit",
+      "nama": "Riwayat penyakit",
+      "pilihan": [
+       {
+        "id": "wajib",
+        "nama": "Wajib"
+       },
+       {
+        "id": "boleh",
+        "nama": "Boleh kosong"
+       },
+       {
+        "id": "jangan",
+        "nama": "Jangan diminta"
+       }
+      ],
+      "isian": true
+     },
+     {
+      "id": "kontak",
+      "nama": "Akses seluruh kontak",
+      "pilihan": [
+       {
+        "id": "wajib",
+        "nama": "Wajib"
+       },
+       {
+        "id": "boleh",
+        "nama": "Boleh kosong"
+       },
+       {
+        "id": "jangan",
+        "nama": "Jangan diminta"
+       }
+      ],
+      "isian": true
+     },
+     {
+      "id": "tujuan",
+      "nama": "Kalimat tujuan di atas formulir",
+      "pilihan": [
+       {
+        "id": "ada",
+        "nama": "Ditulis"
+       },
+       {
+        "id": "tidak",
+        "nama": "Tidak perlu"
+       }
+      ],
+      "tampil": {
+       "ada": "ℹ Data ini dipakai hanya untuk memproses pinjamanmu."
+      }
+     },
+     {
+      "id": "promosi",
+      "nama": "Promosi toko seragam",
+      "pilihan": [
+       {
+        "id": "pilih",
+        "nama": "Kotak terpisah, kosong"
+       },
+       {
+        "id": "otomatis",
+        "nama": "Sudah tercentang"
+       },
+       {
+        "id": "hapus",
+        "nama": "Tidak ada"
+       }
+      ],
+      "tampil": {
+       "pilih": "☐ Saya mau menerima promosi toko seragam.",
+       "otomatis": "☑ Saya mau menerima promosi toko seragam."
+      }
+     },
+     {
+      "id": "tunggak",
+      "nama": "Tunggakan disampaikan",
+      "pilihan": [
+       {
+        "id": "pribadi",
+        "nama": "Pribadi ke anggota"
+       },
+       {
+        "id": "grup",
+        "nama": "Diumumkan di grup"
+       }
+      ],
+      "tampil": {
+       "pribadi": "🔒 Tagihan dikirim pribadi kepadamu.",
+       "grup": "📣 Daftar penunggak diumumkan di grup."
+      }
+     },
+     {
+      "id": "tolak",
+      "nama": "Bila pengajuan ditolak",
+      "pilihan": [
+       {
+        "id": "alasan",
+        "nama": "Beri alasan, bisa keberatan"
+       },
+       {
+        "id": "diam",
+        "nama": "Otomatis tanpa alasan"
+       }
+      ],
+      "tampil": {
+       "alasan": "Bila ditolak, alasannya dijelaskan dan bisa kamu bantah.",
+       "diam": "Keputusan sistem tidak bisa diubah."
+      }
+     },
+     {
+      "id": "tanpahp",
+      "nama": "Anggota tanpa ponsel pintar",
+      "pilihan": [
+       {
+        "id": "petugas",
+        "nama": "Dibantu petugas"
+       },
+       {
+        "id": "tidak",
+        "nama": "Tidak dilayani"
+       }
+      ],
+      "tampil": {
+       "petugas": "Tidak punya ponsel? Ajukan lewat petugas koperasi."
+      }
+     }
+    ],
+    "pratinjau": "Contoh layar formulirmu"
    },
    {
     "id": "kasus_solusi",
@@ -847,37 +1495,285 @@
     ]
    },
    {
-    "id": "kasus_solusi",
-    "label": "3. Rancang dari sensor sampai tindakan",
-    "petunjuk": "Isi tiap mata rantai.",
-    "min": 80,
-    "kolom": [
-     "Mata rantai",
-     "Rancanganmu",
-     "Siapa atau apa"
+    "id": "praktik",
+    "jenis": "rakit",
+    "label": "3. Praktik: rakit sistem pemantau tambak",
+    "petunjuk": "Pilih solusinya, lalu rakit rantai dari sensor sampai tindakan sesuai keadaan lapangan.",
+    "min": 9,
+    "solusi": [
+     {
+      "id": "alarm",
+      "nama": "A. Sensor, SMS, dan sirene",
+      "ket": "Peringatan langsung ke penjaga, tanpa dasbor.",
+      "biaya": "Paling sederhana"
+     },
+     {
+      "id": "awan",
+      "nama": "B. Sensor dan SMS, ditambah catatan di awan",
+      "ket": "Peringatan lewat SMS; riwayat dikirim saat sinyal baik.",
+      "biaya": "Ada biaya layanan bulanan"
+     },
+     {
+      "id": "paket",
+      "nama": "C. Paket pintar dengan AI dan rantai blok",
+      "ket": "Dasbor, ramalan panen, dan catatan berantai.",
+      "biaya": "Rp80 juta, perlu internet cepat"
+     }
     ],
-    "ket": [
-     "sudah ditentukan",
-     "pilihanmu",
-     "pelaksana"
-    ],
-    "contohBaris": [
-     [
-      "Diukur (gudang beras)",
-      "Suhu tiap 15 menit",
-      "Sensor suhu"
-     ]
+    "aturan": [
+     {
+      "jenis": "isi",
+      "teks": "Semua mata rantai terisi",
+      "saran": "Satu mata rantai kosong memutus seluruh sistem.",
+      "di": [
+       "sensor",
+       "kirim",
+       "batas",
+       "ingat",
+       "tindak",
+       "cadang"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Yang diukur sesuai masalahnya",
+      "saran": "Apa yang turun sebelum udang mati?",
+      "di": [
+       "sensor"
+      ],
+      "boleh": [
+       "do"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Cara kirim cocok dengan sinyal lemah",
+      "saran": "Lihat keadaan lapangan dan jenis ponsel penjaga.",
+      "di": [
+       "kirim"
+      ],
+      "boleh": [
+       "sms"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Batas memberi waktu untuk bertindak",
+      "saran": "Bandingkan dengan grafik oksigen: kapan sudah berbahaya?",
+      "di": [
+       "batas"
+      ],
+      "boleh": [
+       "empat"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Peringatan sampai ke orang yang bertindak",
+      "saran": "Siapa yang harus bangun pukul dua pagi?",
+      "di": [
+       "ingat"
+      ],
+      "boleh": [
+       "telepon"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Ada tindakan nyata saat itu juga",
+      "saran": "Data tanpa tindakan tidak menyelamatkan.",
+      "di": [
+       "tindak"
+      ],
+      "boleh": [
+       "kincir"
+      ]
+     },
+     {
+      "jenis": "pilih",
+      "teks": "Tetap memberi tanda saat listrik padam",
+      "saran": "Listrik padam rata-rata dua kali sebulan.",
+      "di": [
+       "cadang"
+      ],
+      "boleh": [
+       "sirene"
+      ]
+     }
     ],
     "langkah": [
-     "Materi: IoT dari sensor ke tindakan."
+     "Mulai dari yang diukur: apa tanda bahaya paling awal?",
+     "Pilih cara kirim menurut sinyal dan ponsel penjaga.",
+     "Tentukan batas dari grafik oksigen, lalu siapa yang diberi tahu dan apa tindakannya.",
+     "Siapkan cadangan untuk listrik dan sinyal."
     ],
-    "klu": "Penjaga hanya punya ponsel sederhana, dan harus ada yang bertindak dini hari.",
-    "tetap": [
-     "Diukur",
-     "Dikirim lewat",
-     "Batas bahaya",
-     "Diberi tahu",
-     "Tindakan"
+    "contoh": {
+     "judul": "gudang beras",
+     "rantai": true,
+     "tempat": [
+      {
+       "id": "s",
+       "nama": "Diukur",
+       "maks": 1
+      },
+      {
+       "id": "k",
+       "nama": "Dikirim",
+       "maks": 1
+      },
+      {
+       "id": "t",
+       "nama": "Tindakan",
+       "maks": 1
+      }
+     ],
+     "blok": {
+      "a": [
+       "Sensor suhu beras",
+       "s"
+      ],
+      "b": [
+       "Modul SMS",
+       "k"
+      ],
+      "c": [
+       "Petugas membuka ventilasi",
+       "t"
+      ]
+     },
+     "isi": {
+      "s": [
+       "a"
+      ],
+      "k": [
+       "b"
+      ],
+      "t": [
+       "c"
+      ]
+     }
+    },
+    "rantai": true,
+    "tempat": [
+     {
+      "id": "sensor",
+      "nama": "1. Diukur",
+      "maks": 1
+     },
+     {
+      "id": "kirim",
+      "nama": "2. Dikirim lewat",
+      "maks": 1
+     },
+     {
+      "id": "batas",
+      "nama": "3. Batas bahaya",
+      "maks": 1
+     },
+     {
+      "id": "ingat",
+      "nama": "4. Peringatan",
+      "maks": 1
+     },
+     {
+      "id": "tindak",
+      "nama": "5. Tindakan",
+      "maks": 1
+     },
+     {
+      "id": "cadang",
+      "nama": "6. Cadangan",
+      "maks": 1
+     }
+    ],
+    "blok": {
+     "do": [
+      "Sensor oksigen air",
+      "sensor"
+     ],
+     "suhu": [
+      "Sensor suhu udara",
+      "sensor"
+     ],
+     "kamera": [
+      "Kamera foto sore hari",
+      "sensor"
+     ],
+     "sms": [
+      "Modul SMS jaringan seluler",
+      "kirim"
+     ],
+     "wifi": [
+      "Wi-Fi cepat",
+      "kirim"
+     ],
+     "buku": [
+      "Dicatat di buku esok pagi",
+      "kirim"
+     ],
+     "empat": [
+      "Di bawah 4 mg/L",
+      "batas"
+     ],
+     "dua": [
+      "Di bawah 2,5 mg/L",
+      "batas"
+     ],
+     "lihat": [
+      "Tanpa batas, dilihat saja",
+      "batas"
+     ],
+     "telepon": [
+      "SMS dan telepon ke penjaga",
+      "ingat"
+     ],
+     "dasbor": [
+      "Hanya tampil di dasbor",
+      "ingat"
+     ],
+     "grup": [
+      "Pesan di grup warga",
+      "ingat"
+     ],
+     "kincir": [
+      "Penjaga menyalakan kincir",
+      "tindak"
+     ],
+     "tunggu": [
+      "Ditunggu sampai pagi",
+      "tindak"
+     ],
+     "ramal": [
+      "AI meramal hasil panen",
+      "tindak"
+     ],
+     "sirene": [
+      "Baterai dan sirene di tambak",
+      "cadang"
+     ],
+     "tidak": [
+      "Tidak perlu cadangan",
+      "cadang"
+     ]
+    },
+    "urutan": [
+     "kamera",
+     "do",
+     "suhu",
+     "wifi",
+     "buku",
+     "sms",
+     "lihat",
+     "empat",
+     "dua",
+     "dasbor",
+     "telepon",
+     "grup",
+     "ramal",
+     "kincir",
+     "tunggu",
+     "tidak",
+     "sirene"
     ]
    },
    {
@@ -1096,38 +1992,226 @@
     "baris": 3
    },
    {
-    "id": "kasus_solusi",
-    "label": "4. Alur baru dan datanya",
-    "petunjuk": "Tulis urutan flowchart alur baru, termasuk satu keputusan Ya/Tidak, serta data yang keluar masuk.",
-    "min": 100,
-    "kolom": [
-     "Urutan alur baru",
-     "Pelaku",
-     "Data masuk atau keluar"
+    "id": "praktik",
+    "jenis": "alur",
+    "label": "4. Praktik: pilih solusi dan susun flowchart-nya",
+    "petunjuk": "Pilih satu solusi, lalu rakit alur baru laundry dengan mengeklik balok. Tidak ada satu solusi yang paling benar; yang dinilai alasan dan susunanmu.",
+    "min": 9,
+    "solusi": [
+     {
+      "id": "kertas",
+      "nama": "A. Nota bernomor dan label tahan air",
+      "ket": "Tanpa aplikasi. Nomor yang sama ditempel di nota dan cucian.",
+      "biaya": "Biaya kecil, bisa mulai minggu ini"
+     },
+     {
+      "id": "formulir",
+      "nama": "B. Formulir di ponsel kasir",
+      "ket": "Pesanan dicatat di formulir digital yang memberi nomor otomatis.",
+      "biaya": "Perlu ponsel, kuota, dan kebiasaan baru"
+     },
+     {
+      "id": "aplikasi",
+      "nama": "C. Aplikasi laundry dengan pesan otomatis",
+      "ket": "Pencatatan, status cucian, dan kabar ke pelanggan dalam satu aplikasi.",
+      "biaya": "Paling mahal, perlu waktu membuat dan merawat"
+     }
     ],
-    "ket": [
-     "Mulai … Selesai",
-     "siapa",
-     "untuk DFD"
-    ],
-    "contohBaris": [
-     [
-      "Mulai: catat keluhan di lembar bernomor",
-      "Kasir",
-      "Masuk: nama, nomor HP, keluhan"
+    "blok": {
+     "mulai": [
+      "Mulai",
+      "oval"
      ],
-     [
-      "Suku cadang ada? Ya: kerjakan. Tidak: kabari",
-      "Mekanik",
-      "Keluar: kabar ke pemilik"
+     "selesai": [
+      "Selesai",
+      "oval"
+     ],
+     "terima": [
+      "Terima cucian dan data pelanggan",
+      "io"
+     ],
+     "janji": [
+      "Catat jam janji selesai",
+      "io"
+     ],
+     "nota": [
+      "Pelanggan menyerahkan nota",
+      "io"
+     ],
+     "kabar": [
+      "Kirim kabar “cucian siap”",
+      "io"
+     ],
+     "timbang": [
+      "Timbang dan hitung biaya",
+      "proses"
+     ],
+     "nomor": [
+      "Beri nomor sama pada nota dan cucian",
+      "proses"
+     ],
+     "cuci": [
+      "Cuci, keringkan, setrika",
+      "proses"
+     ],
+     "rak": [
+      "Taruh di rak sesuai nomor",
+      "proses"
+     ],
+     "serah": [
+      "Serahkan cucian",
+      "proses"
+     ],
+     "cari": [
+      "Cari nomor itu di daftar dan rak",
+      "proses"
+     ],
+     "warna": [
+      "Kenali cucian dari warnanya",
+      "proses"
+     ],
+     "nanti": [
+      "Tulis nota nanti kalau sempat",
+      "proses"
+     ],
+     "campur": [
+      "Campur semua cucian dalam satu keranjang",
+      "proses"
+     ],
+     "cocok": [
+      "Nomor nota dan cucian cocok?",
+      "putus"
+     ],
+     "ramah": [
+      "Pelanggan tampak yakin?",
+      "putus"
      ]
+    },
+    "urutan": [
+     "cuci",
+     "mulai",
+     "nota",
+     "campur",
+     "nomor",
+     "selesai",
+     "serah",
+     "terima",
+     "ramah",
+     "rak",
+     "warna",
+     "janji",
+     "cari",
+     "timbang",
+     "kabar",
+     "cocok",
+     "nanti"
+    ],
+    "aturan": [
+     {
+      "jenis": "awal",
+      "blok": "mulai",
+      "teks": "Alur diawali balok Mulai",
+      "saran": "Letakkan “Mulai” paling atas di bagian Awal."
+     },
+     {
+      "jenis": "akhir",
+      "blok": "selesai",
+      "teks": "Alur diakhiri balok Selesai",
+      "saran": "Letakkan “Selesai” paling bawah, sesudah kedua cabang."
+     },
+     {
+      "jenis": "keputusan",
+      "teks": "Ada satu keputusan Ya/Tidak",
+      "saran": "Pasang satu balok belah ketupat."
+     },
+     {
+      "jenis": "duaCabang",
+      "teks": "Cabang Ya dan Tidak sama-sama berisi langkah",
+      "saran": "Tentukan apa yang dilakukan bila jawabannya Ya, dan bila Tidak."
+     },
+     {
+      "jenis": "sebelum",
+      "a": "nomor",
+      "b": "cuci",
+      "teks": "Cucian diberi nomor sebelum dicuci",
+      "saran": "Identitas harus menempel sebelum cucian bercampur."
+     },
+     {
+      "jenis": "cabangYa",
+      "putus": "cocok",
+      "blok": "serah",
+      "teks": "Cucian diserahkan hanya bila nomornya cocok",
+      "saran": "Pakai keputusan tentang nomor, dan letakkan penyerahan di cabang Ya saja."
+     },
+     {
+      "jenis": "tanpa",
+      "blok": [
+       "warna",
+       "nanti",
+       "campur"
+      ],
+      "teks": "Tidak ada langkah yang justru menimbulkan masalah",
+      "saran": "Bandingkan dengan bukti di kasus."
+     }
     ],
     "langkah": [
-     "Materi: simbol flowchart dan DFD konteks.",
-     "Cari cara paling sederhana; tidak semua butuh aplikasi."
+     "Mulai dari saat pelanggan datang. Apa balok pertama setiap flowchart?",
+     "Urutkan pekerjaan sampai cucian disimpan. Kapan identitas cucian harus dibuat?",
+     "Saat cucian diambil, apa yang harus diperiksa? Itu menjadi keputusan.",
+     "Isi cabang Ya dan cabang Tidak, lalu tutup dengan balok Selesai sesudah keduanya."
     ],
-    "klu": "Beri tiap cucian satu nomor yang ikut dari nota sampai rak. Di mana nomor itu diperiksa?",
-    "baris": 4
+    "contoh": {
+     "judul": "servis motor di bengkel",
+     "blok": {
+      "m": [
+       "Mulai",
+       "oval"
+      ],
+      "k": [
+       "Catat keluhan pelanggan",
+       "io"
+      ],
+      "p": [
+       "Periksa motor",
+       "proses"
+      ],
+      "c": [
+       "Suku cadang tersedia?",
+       "putus"
+      ],
+      "y": [
+       "Kerjakan perbaikan",
+       "proses"
+      ],
+      "t": [
+       "Kabari pelanggan dan pesan barang",
+       "io"
+      ],
+      "s": [
+       "Selesai",
+       "oval"
+      ]
+     },
+     "susunan": {
+      "s": "",
+      "a": "",
+      "atas": [
+       "m",
+       "k",
+       "p"
+      ],
+      "putus": "c",
+      "ya": [
+       "y"
+      ],
+      "tidak": [
+       "t"
+      ],
+      "bawah": [
+       "s"
+      ]
+     }
+    }
    },
    {
     "id": "kasus_periksa",
@@ -1274,36 +2358,220 @@
     ]
    },
    {
-    "id": "kasus_rencana",
-    "label": "4. Rencana tiga bulan",
-    "petunjuk": "Setiap tahap punya hasil yang bisa dilihat pengguna.",
-    "min": 80,
-    "kolom": [
-     "Tahap",
-     "Yang dikerjakan",
-     "Hasilnya",
-     "Cara diuji"
+    "id": "praktik",
+    "jenis": "rakit",
+    "label": "4. Praktik: pilih solusi dan susun rencana tiga bulan",
+    "petunjuk": "Pilih bentuk bantuannya, lalu pasang kegiatan pada bulan yang tepat. Urutannya ikut dinilai.",
+    "min": 9,
+    "solusi": [
+     {
+      "id": "buku",
+      "nama": "A. Buku catatan rapi dan pengingat pesan",
+      "ket": "Lembar penimbangan baru, jadwal dikirim lewat pesan.",
+      "biaya": "Paling ringan, cepat dicoba"
+     },
+     {
+      "id": "formulir",
+      "nama": "B. Formulir ponsel yang bisa dipakai tanpa sinyal",
+      "ket": "Dicatat sekali di meja timbang, dikirim saat ada sinyal.",
+      "biaya": "Perlu ponsel dan latihan kader"
+     },
+     {
+      "id": "aplikasi",
+      "nama": "C. Aplikasi lengkap dengan laporan otomatis",
+      "ket": "Data balita, pengingat, dan laporan puskesmas dalam satu aplikasi.",
+      "biaya": "Paling berat untuk tim kecil tiga bulan"
+     }
     ],
-    "ket": [
-     "kapan",
-     "kegiatan",
-     "bukti jadi",
-     "oleh siapa"
-    ],
-    "contohBaris": [
-     [
-      "Minggu 1-2",
-      "Contoh kartu pinjam",
-      "Gambar layar",
-      "Dicoba 2 pengurus"
-     ]
+    "aturan": [
+     {
+      "jenis": "isi",
+      "teks": "Setiap bulan punya kegiatan",
+      "saran": "Bagi pekerjaan ke Bulan 1, 2, dan 3.",
+      "di": [
+       "b1",
+       "b2",
+       "b3"
+      ]
+     },
+     {
+      "jenis": "sebelum",
+      "teks": "Contoh dicoba dibuat sebelum membangun",
+      "saran": "Kader perlu melihat contoh lebih dulu.",
+      "a": "contoh",
+      "b": "bangun"
+     },
+     {
+      "jenis": "sebelum",
+      "teks": "Kader mencoba sebelum versi pertama dibangun",
+      "saran": "Masukan paling murah datang sebelum membangun.",
+      "a": "coba",
+      "b": "bangun"
+     },
+     {
+      "jenis": "sebelum",
+      "teks": "Diuji sebelum mulai dipakai",
+      "saran": "Jangan dipakai sebelum diuji.",
+      "a": "uji",
+      "b": "pakai"
+     },
+     {
+      "jenis": "ada",
+      "teks": "Ada latihan untuk kader",
+      "saran": "Dua kader belum terbiasa dengan ponsel.",
+      "blok": [
+       "latih"
+      ]
+     },
+     {
+      "jenis": "ada",
+      "teks": "Akses data anak diatur",
+      "saran": "Ingat pesan puskesmas.",
+      "blok": [
+       "akses"
+      ]
+     },
+     {
+      "jenis": "tanpa",
+      "teks": "Tidak ada kegiatan yang berisiko",
+      "saran": "Bandingkan dengan keadaan kasus.",
+      "blok": [
+       "semua",
+       "tanpa",
+       "grup"
+      ]
+     }
     ],
     "langkah": [
-     "Kader hanya berkumpul dua kali sebulan.",
-     "Sinyal lemah di balai warga."
+     "Bulan 1 untuk memahami masalah dan membuat contoh.",
+     "Bulan 2 untuk membangun yang sudah dicoba kader.",
+     "Bulan 3 untuk menguji, melatih, lalu mulai memakai.",
+     "Sisipkan perlindungan data anak sejak awal."
     ],
-    "klu": "Mulai dari yang paling ragu: apa yang harus dicoba kader lebih dulu?",
-    "baris": 3
+    "contoh": {
+     "judul": "perpustakaan masjid",
+     "tempat": [
+      {
+       "id": "x",
+       "nama": "Bulan 1",
+       "maks": 4
+      },
+      {
+       "id": "y",
+       "nama": "Bulan 2",
+       "maks": 4
+      }
+     ],
+     "blok": {
+      "a": [
+       "Lihat cara peminjaman",
+       ""
+      ],
+      "c": [
+       "Contoh kartu pinjam",
+       ""
+      ],
+      "u": [
+       "Pengurus mencoba kartu",
+       ""
+      ]
+     },
+     "isi": {
+      "x": [
+       "a",
+       "c"
+      ],
+      "y": [
+       "u"
+      ]
+     }
+    },
+    "tempat": [
+     {
+      "id": "b1",
+      "nama": "Bulan 1",
+      "maks": 5
+     },
+     {
+      "id": "b2",
+      "nama": "Bulan 2",
+      "maks": 5
+     },
+     {
+      "id": "b3",
+      "nama": "Bulan 3",
+      "maks": 5
+     }
+    ],
+    "blok": {
+     "amati": [
+      "Amati satu hari posyandu",
+      ""
+     ],
+     "sepakat": [
+      "Sepakati kebutuhan dengan kader",
+      ""
+     ],
+     "contoh": [
+      "Buat contoh lembar atau layar",
+      ""
+     ],
+     "coba": [
+      "Kader mencoba contoh",
+      ""
+     ],
+     "perbaiki": [
+      "Perbaiki dari masukan",
+      ""
+     ],
+     "akses": [
+      "Atur siapa boleh melihat data anak",
+      ""
+     ],
+     "bangun": [
+      "Bangun versi pertama",
+      ""
+     ],
+     "uji": [
+      "Uji di hari posyandu",
+      ""
+     ],
+     "latih": [
+      "Latih kader",
+      ""
+     ],
+     "pakai": [
+      "Mulai dipakai dan kumpulkan masukan",
+      ""
+     ],
+     "semua": [
+      "Langsung bangun semua fitur",
+      ""
+     ],
+     "tanpa": [
+      "Pakai tanpa diuji",
+      ""
+     ],
+     "grup": [
+      "Kumpulkan data anak di grup pesan",
+      ""
+     ]
+    },
+    "urutan": [
+     "bangun",
+     "amati",
+     "grup",
+     "contoh",
+     "latih",
+     "uji",
+     "sepakat",
+     "semua",
+     "pakai",
+     "coba",
+     "akses",
+     "tanpa",
+     "perbaiki"
+    ]
    },
    {
     "id": "kasus_peran",

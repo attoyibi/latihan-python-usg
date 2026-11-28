@@ -4,6 +4,7 @@
 // jsPDF bawaan memakai huruf standar (Latin-1), cukup untuk bahasa Indonesia. Karakter di luar itu (panah, tanda centang,
 // emoji, huruf bukan Latin) diganti agar tidak menjadi sandi kacau; lihat `bersihkanTeks`.
 import { panjangIsi, barisTerisi } from "./tabel.js";
+import { ringkas } from "./tugas-praktik.js";
 
 const JSPDF_URL = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
 
@@ -39,7 +40,8 @@ export function susunLaporan(d) {
     blok.push({ t: "bagian", teks: k.label });
     const isi = String(d.jawaban[k.id] || "").trim();
     // Isian tabel ditulis per baris dengan nama kolomnya.
-    if (k.kolom && isi) barisTerisi(k, isi).forEach((r, i) => blok.push({ t: "paragraf", teks: i + 1 + ". " + r.map((x, j) => k.kolom[j] + ": " + (x || "-")).join("; ") }));
+    if (k.jenis && isi) ringkas(k, isi).forEach((x) => blok.push({ t: "paragraf", teks: x }));
+    else if (k.kolom && isi) barisTerisi(k, isi).forEach((r, i) => blok.push({ t: "paragraf", teks: i + 1 + ". " + r.map((x, j) => k.kolom[j] + ": " + (x || "-")).join("; ") }));
     else blok.push({ t: "paragraf", teks: isi || "(belum diisi)", kosong: !isi });
   }
   if (d.lampiran) {
