@@ -38,12 +38,43 @@ Untuk peserta: **Mode baca** (otomatis di ponsel), **Unduh PDF** (jendela cetak 
 | `salah` | pasangan[[keliru, perbaikan]] |
 | `diskusi` | tanya[], menit |
 | `sumber` | bagian; untuk topik di luar buku: `luarBuku: true`, `rujukan[]` |
+| `lab` | lab (nama simulasi di `lab.js`: pesanan, flowchart, metode, privasi, keamanan, awan, iot), judul, tugas |
 
 Jenis diagram (`gambar.jenis`): `alur`, `tangga`, `siklus`, `lapisan`, `piramida`, `hub`, `banding`, `matriks`, `rantai`,
 `batang`, `relasi`. Butir: `{ "j": judul, "k": keterangan, "ikon": nama }`.
 Latar komik: gudang, kantor, toko, rapat, jalan, rumah, kelas, server. Muka: senang, biasa, cemas, bingung, kaget.
 
 Soal pada slide `kuis` sebaiknya berbeda dari soal di halaman bab, karena slide menampilkan jawabannya.
+
+## Simulasi (jenis `lab`)
+
+Kode ada di `site/js/presentasi/lab.js`: tiap simulasi punya `awal()`, `aksi(keadaan, a, v)`, `tampil(keadaan)`, dan `cetak[]`
+(ringkasan untuk PDF). Tombol memakai `data-a` dan `data-v`. Berkas itu tidak boleh memakai `import`, karena isinya disisipkan
+ke unduhan offline supaya simulasi tetap bisa dimainkan. Contoh dan angka di dalamnya rekaan.
+
+## Lembar kerja berkasus
+
+Bab dengan `"kasus": true` di `materi.json` menampilkan kasus (`kasus/bab-NN.json`: judul, cerita[], tugas, bukti[], dinilai[])
+di atas lembar kerja. Kasus juga punya `komik[3]`, `angka[]`, dan `gambar{judul, diagram}` (digambar mesin materi presentasi).
+Pertanyaannya ada di `lembar`, berupa tabel: `kolom[]`, `ket[]` (keterangan kolom), `contohBaris[][]` (contoh dari kasus lain),
+`langkah[]` (yang perlu dilihat), `klu` (petunjuk), lalu `baris` atau `tetap[]` (label baris yang sudah ditentukan).
+Pertanyaan dengan `"jenis"` adalah tugas praktik (`site/js/tugas-praktik.js`): `solusi[3]`, `aturan[]`, `langkah[]`, `contoh`;
+`min` = jumlah aturan + 2. Bentuknya `alur` (flowchart: `blok{id: [teks, bentuk]}`, `urutan[]`), `rakit` (`tempat[]`,
+`blok{id: [teks, tempat atau kosong]}`, `urutan[]`), atau `atur` (`matriks`, `baris[]`, `pratinjau`). Aturan: awal, akhir,
+keputusan, duaCabang, cabangYa, sebelum, tanpa, ada, isi, pilih.
+
+## Tampilan mingguan
+
+Mata kuliah bertanda `"mingguan": true` di `matakuliah.json` menampilkan halaman awal menurut minggu, dari
+`data/kuliah/<mk>/jadwal.json` (`mulai` = Senin minggu 1; isi `mulai` pada satu minggu bila digeser karena libur) dan kolom
+`rps` tiap bab. Periksa dengan `node tools/uji_jadwal.mjs`.
+
+## Kunci jawaban lembar kerja
+
+Berkas `kunci/<mk>/lembar-NN.json` (diabaikan git) berisi `jawaban{idPertanyaan: {catatan, isi}}`. Periksa dengan
+`node tools/uji_kunci_lembar.mjs`, buat SQL dengan `python tools/buat_sql_kunci.py`, lalu jalankan `kunci/kunci_lembar.sql`
+di Supabase SQL Editor (tabel `kunci_jawaban`, hanya bisa dibaca instruktur). Di situs, dosen menekan
+"Lihat kunci jawaban (dosen)" pada lembar kerja.
 
 ## Memeriksa
 

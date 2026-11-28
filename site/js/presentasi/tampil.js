@@ -2,6 +2,7 @@
 // slide, muncul bertahap), mode baca untuk peserta, dan unduhan PDF (lewat cetak browser) atau HTML yang bisa dibuka offline.
 import { htmlSlide, judulSlide, labelRps } from './slide.js';
 import { esc } from './svg.js';
+import { htmlLab, pasangLab } from './lab.js';
 
 let lepas = () => {};
 export function tinggalkan() { lepas(); lepas = () => {}; }
@@ -100,6 +101,7 @@ export async function renderPresentasi(main, kuliah, bab) {
   }
 
   // ---------- isi slide yang bisa dimainkan ----------
+  const lepasLab = pasangLab(root);
   let pilihanKartu = null;
   const hitungMundur = new Set();
   root.addEventListener('click', (e) => {
@@ -228,8 +230,15 @@ export async function renderPresentasi(main, kuliah, bab) {
       qa('.pr-jelas', salinan).forEach((el) => { el.hidden = false; });
       qa('[data-balik]', salinan).forEach((el) => el.setAttribute('aria-expanded', 'true'));
       qa('.pr-aksi', salinan).forEach((el) => el.remove());
+      // Simulasi tetap bisa dimainkan di berkas offline: kembalikan ke keadaan awal lalu sertakan skripnya.
+      qa('.lab[data-lab]', salinan).forEach((el) => { el.outerHTML = htmlLab(el.dataset.lab); });
+      let skrip = '';
+      if (salinan.querySelector('.lab')) {
+        const sumber = await (await fetch('js/presentasi/lab.js', { cache: 'no-cache' })).text();
+        skrip = `<script>(() => {\n${sumber.replace(/^export /gm, '')}\npasangLab(document.body);\n})();</` + 'script>';
+      }
       const judul = `Bab ${bab}: ${m ? m.judul : data.judul} · ${kuliah.nama}`;
-      const dok = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(judul)}</title><style>:root{--line:#dbe6e5}body{margin:0;background:#eef3f2;font-family:system-ui,"Segoe UI",Roboto,sans-serif}\n${css}</style></head><body class="pr-cetak"><div class="layout"><div class="pr pr-baca pr-offline"><div class="pr-panggung">${salinan.outerHTML}</div></div></div></body></html>`;
+      const dok = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(judul)}</title><style>:root{--line:#dbe6e5}body{margin:0;background:#eef3f2;font-family:system-ui,"Segoe UI",Roboto,sans-serif}\n${css}</style></head><body class="pr-cetak"><div class="layout"><div class="pr pr-baca pr-offline"><div class="pr-panggung">${salinan.outerHTML}</div></div></div>${skrip}</body></html>`;
       const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([dok], { type: 'text/html;charset=utf-8' })), download: `materi-bab-${String(bab).padStart(2, '0')}-${kuliah.id}.html` });
       document.body.append(a);
       a.click();
@@ -244,6 +253,7 @@ export async function renderPresentasi(main, kuliah, bab) {
   document.addEventListener('keydown', tombol);
   document.addEventListener('fullscreenchange', saatUkur);
   lepas = () => {
+    lepasLab();
     window.removeEventListener('resize', saatUkur);
     document.removeEventListener('keydown', tombol);
     document.removeEventListener('fullscreenchange', saatUkur);

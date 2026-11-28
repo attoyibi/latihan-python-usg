@@ -3,6 +3,8 @@
 //
 // jsPDF bawaan memakai huruf standar (Latin-1), cukup untuk bahasa Indonesia. Karakter di luar itu (panah, tanda centang,
 // emoji, huruf bukan Latin) diganti agar tidak menjadi sandi kacau; lihat `bersihkanTeks`.
+import { panjangIsi, barisTerisi } from "./tabel.js";
+import { ringkas } from "./tugas-praktik.js";
 
 const JSPDF_URL = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
 
@@ -27,7 +29,7 @@ const TGL = (d) => d.toLocaleDateString("id-ID", { day: "numeric", month: "long"
  */
 export function susunLaporan(d) {
   const blok = [];
-  const kurang = d.kolom.filter((k) => String(d.jawaban[k.id] || "").trim().length < k.min);
+  const kurang = d.kolom.filter((k) => panjangIsi(k, d.jawaban[k.id]) < k.min);
   blok.push({ t: "judul", teks: d.judulDokumen || "LAPORAN PRAKTIKUM" });
   blok.push({ t: "kv", baris: [["Mata kuliah", d.matakuliah], ["Materi", "Bab " + d.nomor + ": " + d.judul], ["Nama", d.nama], ["NIM", d.nim], ["Kelas", d.kelas], ["Diekspor", TGL(d.diekspor || new Date())]] });
   blok.push({
@@ -37,7 +39,10 @@ export function susunLaporan(d) {
   for (const k of d.kolom) {
     blok.push({ t: "bagian", teks: k.label });
     const isi = String(d.jawaban[k.id] || "").trim();
-    blok.push({ t: "paragraf", teks: isi || "(belum diisi)", kosong: !isi });
+    // Isian tabel ditulis per baris dengan nama kolomnya.
+    if (k.jenis && isi) ringkas(k, isi).forEach((x) => blok.push({ t: "paragraf", teks: x }));
+    else if (k.kolom && isi) barisTerisi(k, isi).forEach((r, i) => blok.push({ t: "paragraf", teks: i + 1 + ". " + r.map((x, j) => k.kolom[j] + ": " + (x || "-")).join("; ") }));
+    else blok.push({ t: "paragraf", teks: isi || "(belum diisi)", kosong: !isi });
   }
   if (d.lampiran) {
     blok.push({ t: "bagian", teks: "Lampiran: " + d.lampiran.judul });

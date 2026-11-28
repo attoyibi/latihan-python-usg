@@ -1,0 +1,198 @@
+{
+ "bab": 10,
+ "judul": "Koperasi Sekolah: pinjaman yang membuka aib",
+ "cerita": [
+  "Koperasi sebuah sekolah memakai aplikasi pinjaman buatan seorang mahasiswa magang. Dua minggu terakhir beberapa wali murid dan guru protes.",
+  "Ketua koperasi merasa tidak bersalah: \"Datanya kan mereka sendiri yang isi.\" Kamu diminta menelaahnya."
+ ],
+ "tugas": "temukan masalah etika, privasi, HAKI, dan dampak sosialnya, lalu usulkan perbaikan yang bisa dijalankan.",
+ "bukti": [
+  {
+   "judul": "Formulir di aplikasi",
+   "jenis": "layar",
+   "kepala": "Daftar Pinjaman Koperasi",
+   "isi": [
+    "Wajib: nama, nomor HP, alamat, jumlah pinjaman",
+    "Wajib: agama, foto KTP, riwayat penyakit",
+    "Wajib: izin membaca seluruh kontak ponsel",
+    "(tidak ada penjelasan untuk apa)"
+   ]
+  },
+  {
+   "judul": "Grup wali murid",
+   "jenis": "pesan",
+   "pesan": [
+    [
+     "Admin Koperasi",
+     "Berikut daftar yang menunggak bulan ini beserta jumlahnya, mohon segera dilunasi."
+    ],
+    [
+     "Wali A",
+     "Kenapa nama saya diumumkan? Saya malu sekali."
+    ],
+    [
+     "Wali B",
+     "Saya juga dapat promosi dari toko seragam, padahal nomor saya hanya untuk koperasi."
+    ]
+   ]
+  },
+  {
+   "judul": "Aturan penilaian aplikasi",
+   "jenis": "catatan",
+   "isi": [
+    "Pinjaman otomatis ditolak bila pernah terlambat satu kali.",
+    "Tidak ada penjelasan alasan dan tidak ada cara mengajukan keberatan.",
+    "Guru honorer yang gajinya sering terlambat paling banyak ditolak."
+   ]
+  },
+  {
+   "judul": "Percakapan soal aplikasi",
+   "jenis": "pesan",
+   "pesan": [
+    [
+     "Mahasiswa magang",
+     "Aplikasi dan logonya akan saya pakai juga untuk koperasi sekolah lain."
+    ],
+    [
+     "Ketua",
+     "Lho, itu kan punya koperasi."
+    ],
+    [
+     "Mahasiswa magang",
+     "Kita tidak pernah membuat perjanjian apa pun, Pak."
+    ]
+   ]
+  },
+  {
+   "judul": "Yang terdampak",
+   "jenis": "catatan",
+   "isi": [
+    "Tiga anggota tidak punya ponsel pintar dan kini tidak bisa mengajukan.",
+    "Daftar anggota disimpan di laptop bersama tanpa kata sandi."
+   ]
+  }
+ ],
+ "dinilai": [
+  "Masalah dikaitkan dengan konsep atau hak yang tepat.",
+  "Semua pihak terdampak disebut.",
+  "Usulan punya penanggung jawab dan bisa dijalankan.",
+  "Bagian yang butuh pemeriksaan ahli hukum diberi tanda."
+ ],
+ "komik": [
+  {
+   "latar": "kantor",
+   "ket": "Anggota mengisi formulir pinjaman.",
+   "tokoh": [
+    {
+     "n": "Pak Yusuf",
+     "gaya": "pendek",
+     "muka": "bingung",
+     "baju": "#1d4ed8"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Kenapa minta riwayat penyakit?"
+    ]
+   ]
+  },
+  {
+   "latar": "rumah",
+   "ket": "Daftar penunggak masuk grup wali.",
+   "tokoh": [
+    {
+     "n": "Wali A",
+     "gaya": "hijab",
+     "muka": "kaget",
+     "baju": "#be123c"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Kenapa nama saya diumumkan?!"
+    ]
+   ]
+  },
+  {
+   "latar": "rapat",
+   "ket": "Aplikasi itu milik siapa?",
+   "tokoh": [
+    {
+     "n": "Ketua",
+     "gaya": "pendek",
+     "muka": "kaget",
+     "baju": "#b45309"
+    },
+    {
+     "n": "Magang",
+     "gaya": "pendek",
+     "muka": "biasa",
+     "baju": "#7c3aed"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Itu milik koperasi!"
+    ],
+    [
+     1,
+     "Tidak ada perjanjiannya, Pak."
+    ]
+   ]
+  }
+ ],
+ "angka": [
+  {
+   "ikon": "dokumen",
+   "nilai": "8",
+   "label": "jenis data diminta"
+  },
+  {
+   "ikon": "awas",
+   "nilai": "1x",
+   "label": "telat langsung ditolak"
+  },
+  {
+   "ikon": "ponsel",
+   "nilai": "3",
+   "label": "anggota tanpa ponsel pintar"
+  }
+ ],
+ "gambar": {
+  "judul": "Di mana saja data anggota berada",
+  "diagram": {
+   "jenis": "hub",
+   "pusat": "Data anggota",
+   "butir": [
+    {
+     "j": "Formulir aplikasi",
+     "k": "8 jenis data",
+     "ikon": "ponsel"
+    },
+    {
+     "j": "Grup wali murid",
+     "k": "daftar penunggak",
+     "ikon": "pesan"
+    },
+    {
+     "j": "Toko seragam",
+     "k": "kirim promosi",
+     "ikon": "toko"
+    },
+    {
+     "j": "Penilaian otomatis",
+     "k": "tolak tanpa alasan",
+     "ikon": "robot"
+    },
+    {
+     "j": "Laptop bersama",
+     "k": "tanpa kata sandi",
+     "ikon": "komputer"
+    }
+   ]
+  }
+ }
+}

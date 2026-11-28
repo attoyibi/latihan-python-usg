@@ -157,25 +157,97 @@ export function hitung(exam, ai = {}, dosen = {}) {
   return { butir, tahap2, lengkap, teori: bulat(teori), praktik: bulat(praktik), s1: bulat(s1), rumus, nilai, ditetapkan: tetap !== null, alasanNilai };
 }
 
-// Salinan untuk peserta. Hanya disusun bila nilai lengkap; null bila belum.
+// ---------- yang dibagikan ke peserta ----------
+// Dosen memilih per peserta (disimpan di kolom "dosen"): nilai mana yang dibagikan (bawaan Tahap 1 murni), catatan untuk
+// peserta, dan bagian apa yang ikut. Nilai AI, koreksi, serta rumus nilai akhir tidak diubah oleh pilihan ini.
+export const PILIHAN_BAGI = { s1: 'Tahap 1 murni', akhir: 'Nilai akhir' };
+
+export function opsiBagi(dosen) {
+  const pakai = dosen?.pakai === 'akhir' ? 'akhir' : 's1';
+  const b = dosen?.bagikan || {};
+  return { pakai, perSoal: b.perSoal !== false, tahap2: typeof b.tahap2 === 'boolean' ? b.tahap2 : pakai === 'akhir', tanda: b.tanda === true };
+}
+
+export const nilaiBagi = (h, dosen) => (opsiBagi(dosen).pakai === 'akhir' ? h.nilai : h.s1);
+
+// Tanda pelaksanaan: teks ringkas untuk dosen dan kalimat netral bila dosen memilih membagikannya.
+export function daftarTanda(sesi, s, h) {
+  const t = [];
+  const tambah = (dosen, peserta) => t.push({ dosen, peserta });
+  if (sesi.terlambat) tambah('terlambat', 'Pengumpulan tercatat terlambat.');
+  if (s.keluar > 3) tambah(`keluar tab ${s.keluar}×`, `Tercatat keluar dari tab ujian ${s.keluar} kali.`);
+  if (s.tempelS1) tambah(`tempel diblokir ${s.tempelS1}×`, `Percobaan tempel (paste) diblokir ${s.tempelS1} kali.`);
+  if (s.ai?.level === 'major') tambah('kode sebagian besar dari AI (pengakuan)', 'Kamu menyatakan sebagian besar kode dibantu AI.');
+  if (!s.s2.some((x) => !x.kosong)) tambah('Tahap 2 kosong', 'Jawaban Tahap 2 kosong.');
+  else if (h.s1 !== null && h.tahap2.skor !== null && h.tahap2.skor < h.s1 - 25) tambah('Tahap 2 jauh di bawah Tahap 1', 'Hasil Tahap 2 jauh di bawah hasil Tahap 1.');
+  return t;
+}
+
+const rincianS1 = (h) => (h.teori !== null && h.praktik !== null ? `gabungan nilai teori (${h.teori}) dan praktik (${h.praktik})` : 'nilai per soal');
+
+// Catatan bawaan: menyemangati, menjelaskan asal nilai, menunjuk kekuatan dan satu langkah belajar. Dosen boleh mengubahnya.
+export function pesanOtomatis(h, pakai) {
+  const nilai = pakai === 'akhir' ? h.nilai : h.s1;
+  if (nilai === null) return '';
+  const pembuka = nilai >= 85 ? 'Kerja yang sangat baik!' : nilai >= 70 ? 'Hasil yang bagus, usahamu terlihat.' : nilai >= 55 ? 'Kamu sudah punya dasar yang bisa terus dibangun.' : 'Terima kasih sudah menyelesaikan ujian ini. Nilai ini titik awal, bukan batas kemampuanmu.';
+  let asal;
+  if (pakai !== 'akhir') asal = `Nilaimu ${nilai}, hasil Tahap 1: ${rincianS1(h)}.`;
+  else if (h.ditetapkan) asal = `Nilaimu ${nilai}, ditetapkan oleh dosen.`;
+  else if (h.s1 !== null && nilai < h.s1) asal = `Nilaimu ${nilai}. Hasil Tahap 1 adalah ${h.s1}, lalu disesuaikan dengan penjelasanmu di Tahap 2 (${Math.round(h.tahap2.skor)}).`;
+  else asal = `Nilaimu ${nilai}, sama dengan hasil Tahap 1.`;
+
+  const urut = h.butir.filter((b) => b.skor !== null).slice().sort((a, b) => b.skor - a.skor);
+  const lemah = urut[urut.length - 1];
+  // Soal yang disebut sebagai ruang berkembang tidak sekaligus dipuji.
+  const kuat = urut.filter((b) => b.skor >= 70 && !(b === lemah && lemah.skor < 80)).slice(0, 2);
+  const teksKuat = kuat.length
+    ? `Yang sudah kuat: ${kuat.map((b) => `“${b.judul}” (${Math.round(b.skor)})`).join(' dan ')}.`
+    : urut.length && urut[0].skor > lemah.skor ? `Bagian terbaikmu saat ini “${urut[0].judul}” (${Math.round(urut[0].skor)}); mulailah memperkuat dari sana.` : '';
+
+  let teksTumbuh = '';
+  if (lemah && lemah.skor < 80) {
+    const saran = lemah.jenis === 'praktik'
+      ? 'Pecah soalnya menjadi langkah kecil, jalankan kodemu tiap selesai satu langkah, lalu coba masukan di batas aturan.'
+      : 'Coba jelaskan konsepnya dengan kata-katamu sendiri, lalu beri satu contoh dari kehidupan sehari-hari.';
+    teksTumbuh = `Ruang berkembang terbesar ada di “${lemah.judul}” (${Math.round(lemah.skor)}). ${saran}`;
+  } else if (lemah) teksTumbuh = 'Semua bagian sudah kuat. Tantang dirimu dengan variasi soal yang lebih sulit.';
+
+  let teksPaham = '';
+  if (h.tahap2.skor !== null && h.s1 !== null) {
+    if (h.tahap2.skor < h.s1 - 10 || h.tahap2.skor < 60) teksPaham = 'Latihan yang akan sangat membantu: setelah menjawab, ceritakan kembali alasan jawaban atau kodemu tanpa melihat catatan.';
+    else teksPaham = 'Kamu juga bisa menjelaskan jawabanmu sendiri, tanda pemahaman yang baik. Pertahankan.';
+  }
+  const penutup = nilai >= 70 ? 'Teruskan, kamu berada di jalur yang baik.' : 'Latihan kecil yang rutin akan terasa hasilnya. Jangan ragu bertanya.';
+  return [`${pembuka} ${asal}`, teksKuat, teksTumbuh, teksPaham, penutup].filter(Boolean).join('\n\n');
+}
+
+// Salinan untuk peserta. Hanya disusun bila nilai yang akan dibagikan ada; null bila belum.
 export function susunTampil({ exam, sesi, ai, dosen, disusun }) {
   const h = hitung(exam, ai, dosen);
-  if (h.nilai === null) return null;
+  const o = opsiBagi(dosen);
+  const dibagi = nilaiBagi(h, dosen);
+  if (dibagi === null || h.nilai === null) return null;
   const s = salinanSesi(sesi, exam);
   const jawaban = (b) => (b.jenis === 'teori' ? sesi.snapshot?.theory?.[b.id] : sesi.snapshot?.code?.[b.id]) || '';
+  const pesan = typeof dosen?.pesan === 'string' && dosen.pesan.trim() ? dosen.pesan : pesanOtomatis(h, o.pakai);
   return {
-    versi: 1,
+    versi: 2,
     judul: exam.title,
     disusun: disusun || null,
-    nilai: h.nilai,
-    ditetapkan: h.ditetapkan,
+    pakai: o.pakai,
+    nilai: dibagi,
+    ditetapkan: o.pakai === 'akhir' && h.ditetapkan,
+    teori: h.teori,
+    praktik: h.praktik,
     s1: h.s1,
-    s2: h.tahap2.skor === null ? null : Math.round(h.tahap2.skor),
-    alasan: h.alasanNilai,
-    ringkasan: String(pilih(dosen?.ringkasan, ai?.ringkasan || '')),
+    s2: !o.tahap2 || h.tahap2.skor === null ? null : Math.round(h.tahap2.skor),
+    alasan: o.pakai === 'akhir' ? h.alasanNilai : [`Nilai Tahap 1: ${h.s1} dari 100, dari ${rincianS1(h)}.`],
+    pesan,
+    ringkasan: '',
     catatan_dosen: String(dosen?.catatan || ''),
-    butir: h.butir.map((b) => ({ id: b.id, jenis: b.jenis, judul: b.judul, soal: potong(b.soal, 4000), jawaban: potong(jawaban(b), 8000), skor: Math.round(b.skor), alasan: String(b.alasan || ''), tes: b.tes })),
-    tahap2: {
+    tanda: o.tanda ? daftarTanda(sesi, s, h).map((x) => x.peserta) : [],
+    butir: o.perSoal ? h.butir.map((b) => ({ id: b.id, jenis: b.jenis, judul: b.judul, soal: potong(b.soal, 4000), jawaban: potong(jawaban(b), 8000), skor: Math.round(b.skor), alasan: String(b.alasan || ''), tes: b.tes })) : [],
+    tahap2: !o.tahap2 ? { alasan: '', butir: [] } : {
       alasan: String(h.tahap2.alasan || ''),
       butir: s.s2.map((x) => {
         const a = ai?.tahap2?.butir?.[x.id] || {};
@@ -199,6 +271,7 @@ export function ringkasKelas(baris, exam) {
     disetujui: baris.filter((b) => b.status === 'disetujui').length,
     terlihat: baris.filter((b) => b.terlihat).length,
     rata: bulat(rata(nilai)),
+    rataBagi: bulat(rata(baris.map((b) => b.dibagi).filter((v) => v !== null && v !== undefined))),
     median: bulat(tengah(nilai)),
     min: nilai.length ? nilai[0] : null,
     maks: nilai.length ? nilai[nilai.length - 1] : null,

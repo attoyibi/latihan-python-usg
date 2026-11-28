@@ -1,0 +1,249 @@
+{
+ "bab": 15,
+ "judul": "Laundry Bersih Kilat: cucian siapa ini?",
+ "cerita": [
+  "Kamu diminta membantu Bu Sari, pemilik laundry dengan dua pegawai. Sebulan terakhir pelanggan mengeluh: cucian tertukar, ada yang kurang, dan selesai tidak sesuai janji.",
+  "Bu Sari berkata, \"Buatkan saja aplikasi.\" Sebelum menyetujui apa pun, kamu harus tahu di mana masalahnya."
+ ],
+ "tugas": "temukan masalahnya dari bukti, petakan proses yang berjalan, lalu usulkan rancangan perbaikan.",
+ "bukti": [
+  {
+   "judul": "Catatan pengamatan 2 hari",
+   "jenis": "tabel",
+   "kepala": [
+    "Hari",
+    "Cucian masuk",
+    "Tanpa label",
+    "Tertukar atau kurang",
+    "Lewat janji"
+   ],
+   "baris": [
+    [
+     "Senin",
+     "26",
+     "7",
+     "3",
+     "5"
+    ],
+    [
+     "Selasa",
+     "22",
+     "5",
+     "2",
+     "4"
+    ]
+   ],
+   "gambar": {
+    "jenis": "batang",
+    "data": [
+     {
+      "j": "Tanpa label",
+      "n": 12,
+      "label": "12 dari 48"
+     },
+     {
+      "j": "Tertukar atau kurang",
+      "n": 5,
+      "label": "5"
+     },
+     {
+      "j": "Lewat janji",
+      "n": 9,
+      "label": "9"
+     }
+    ]
+   }
+  },
+  {
+   "judul": "Keluhan pelanggan",
+   "jenis": "pesan",
+   "pesan": [
+    [
+     "Bu Wati",
+     "Mbak, kemeja anak saya tidak ada. Yang ada malah kaus orang lain."
+    ],
+    [
+     "Pak Danu",
+     "Janjinya jam 4 sore, saya datang jam 5 belum disetrika."
+    ],
+    [
+     "Mbak Lia",
+     "Berat cucian saya di nota beda dengan yang dibilang kemarin."
+    ]
+   ]
+  },
+  {
+   "judul": "Wawancara pegawai",
+   "jenis": "pesan",
+   "pesan": [
+    [
+     "Kasir (Rina)",
+     "Kalau ramai, nota saya tulis belakangan. Nama saja, kadang tanpa nomor HP."
+    ],
+    [
+     "Bagian cuci (Anto)",
+     "Label kertas sering lepas saat dicuci. Saya kira-kira dari warnanya."
+    ],
+    [
+     "Bagian cuci (Anto)",
+     "Saya tidak tahu mana yang dijanjikan selesai hari ini."
+    ]
+   ]
+  },
+  {
+   "judul": "Contoh nota sekarang",
+   "jenis": "layar",
+   "kepala": "NOTA — Laundry Bersih Kilat",
+   "isi": [
+    "Nama: Wati",
+    "Berat: 3 kg (ditulis tangan)",
+    "Selesai: besok",
+    "Nomor nota: (kosong)",
+    "Rincian pakaian: (tidak ada)"
+   ]
+  },
+  {
+   "judul": "Cara kerja sekarang",
+   "jenis": "catatan",
+   "isi": [
+    "Pelanggan datang, kasir menimbang dan menulis nota.",
+    "Cucian ditaruh di keranjang bersama; label kertas dijepit.",
+    "Pegawai mencuci, mengeringkan, menyetrika, lalu menumpuk di rak.",
+    "Pelanggan datang, kasir mencari cucian di rak berdasarkan ingatan dan nama."
+   ]
+  }
+ ],
+ "dinilai": [
+  "Pernyataan masalah memakai angka dari bukti.",
+  "Peta proses menunjukkan titik rawan yang sesuai bukti.",
+  "Kebutuhan bisa diuji.",
+  "Alur baru lengkap dan menjawab penyebab, bukan hanya gejala."
+ ],
+ "komik": [
+  {
+   "latar": "toko",
+   "ket": "Cucian diterima saat ramai.",
+   "tokoh": [
+    {
+     "n": "Bu Wati",
+     "gaya": "panjang",
+     "muka": "senang",
+     "baju": "#b45309"
+    },
+    {
+     "n": "Rina",
+     "gaya": "hijab",
+     "muka": "cemas",
+     "baju": "#0b7f7c"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Jadi jam 4 sore, ya."
+    ],
+    [
+     1,
+     "Notanya saya tulis nanti, Bu."
+    ]
+   ]
+  },
+  {
+   "latar": "gudang",
+   "ket": "Di ruang cuci, label kertas lepas.",
+   "tokoh": [
+    {
+     "n": "Anto",
+     "gaya": "pendek",
+     "muka": "bingung",
+     "baju": "#1d4ed8"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Labelnya lepas. Ini punya siapa?"
+    ]
+   ]
+  },
+  {
+   "latar": "toko",
+   "ket": "Sore hari, cucian diambil.",
+   "tokoh": [
+    {
+     "n": "Rina",
+     "gaya": "hijab",
+     "muka": "cemas",
+     "baju": "#0b7f7c"
+    },
+    {
+     "n": "Bu Wati",
+     "gaya": "panjang",
+     "muka": "kaget",
+     "baju": "#b45309"
+    }
+   ],
+   "balon": [
+    [
+     1,
+     "Ini bukan kemeja anak saya!"
+    ]
+   ]
+  }
+ ],
+ "angka": [
+  {
+   "ikon": "kotak",
+   "nilai": "48",
+   "label": "cucian dalam 2 hari"
+  },
+  {
+   "ikon": "awas",
+   "nilai": "12",
+   "label": "tanpa label"
+  },
+  {
+   "ikon": "orang",
+   "nilai": "5",
+   "label": "tertukar atau kurang"
+  },
+  {
+   "ikon": "jam",
+   "nilai": "9",
+   "label": "lewat janji"
+  }
+ ],
+ "gambar": {
+  "judul": "Perjalanan satu cucian sekarang",
+  "diagram": {
+   "jenis": "alur",
+   "butir": [
+    {
+     "j": "Diterima",
+     "k": "nota ditulis tangan",
+     "ikon": "dokumen"
+    },
+    {
+     "j": "Keranjang",
+     "k": "dicampur, label dijepit",
+     "ikon": "kotak"
+    },
+    {
+     "j": "Cuci",
+     "k": "label bisa lepas",
+     "ikon": "putar"
+    },
+    {
+     "j": "Rak",
+     "k": "dicari dari ingatan",
+     "ikon": "cari"
+    },
+    {
+     "j": "Diambil",
+     "k": "pelanggan datang",
+     "ikon": "orang"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "bab": 16,
+ "judul": "Posyandu Melati: data penimbangan yang tercecer",
+ "cerita": [
+  "Posyandu Melati menimbang sekitar 60 balita tiap bulan. Kader mencatat di buku, lalu menyalin ulang untuk laporan ke puskesmas. Orang tua sering lupa jadwal.",
+  "Kelompokmu (3-4 orang) diberi waktu tiga bulan untuk membantu. Para kader belum sepakat tentang bentuk bantuan yang diinginkan."
+ ],
+ "tugas": "gali masalah pengguna, pilih metode pengembangan yang sesuai keadaannya, lalu rencanakan tahapnya.",
+ "bukti": [
+  {
+   "judul": "Rapat kader",
+   "jenis": "pesan",
+   "pesan": [
+    [
+     "Bu Yati",
+     "Saya mau yang bisa langsung dipakai di meja timbang."
+    ],
+    [
+     "Bu Nur",
+     "Yang penting laporan puskesmas jadi otomatis."
+    ],
+    [
+     "Bu Tini",
+     "Saya belum bisa membayangkan. Kalau ada contohnya, baru bisa komentar."
+    ]
+   ]
+  },
+  {
+   "judul": "Pengamatan satu hari posyandu",
+   "jenis": "tabel",
+   "kepala": [
+    "Yang dihitung",
+    "Hasil"
+   ],
+   "baris": [
+    [
+     "Balita hadir",
+     "47 dari 60"
+    ],
+    [
+     "Data disalin ulang",
+     "47 baris, 70 menit"
+    ],
+    [
+     "Salah salin ditemukan",
+     "5 baris"
+    ],
+    [
+     "Orang tua lupa jadwal (ditanya)",
+     "9 dari 13 yang tidak hadir"
+    ]
+   ],
+   "gambar": {
+    "jenis": "batang",
+    "data": [
+     {
+      "j": "Hadir",
+      "n": 47,
+      "label": "47 dari 60"
+     },
+     {
+      "j": "Tidak hadir",
+      "n": 13,
+      "label": "13"
+     },
+     {
+      "j": "Lupa jadwal",
+      "n": 9,
+      "label": "9 dari 13"
+     },
+     {
+      "j": "Salah salin",
+      "n": 5,
+      "label": "5 baris"
+     }
+    ]
+   }
+  },
+  {
+   "judul": "Keadaan pengguna",
+   "jenis": "catatan",
+   "isi": [
+    "Lima kader; dua belum terbiasa memakai ponsel pintar.",
+    "Sinyal di balai warga lemah.",
+    "Kader hanya berkumpul dua kali sebulan."
+   ]
+  },
+  {
+   "judul": "Riwayat perubahan",
+   "jenis": "catatan",
+   "isi": [
+    "Bulan lalu puskesmas menambah satu kolom laporan.",
+    "Format laporan disebut akan ditinjau lagi tahun ini."
+   ]
+  },
+  {
+   "judul": "Pesan dari puskesmas",
+   "jenis": "layar",
+   "kepala": "Bidan Rahma",
+   "isi": [
+    "Data balita adalah data anak. Mohon dijaga, jangan disimpan di grup pesan.",
+    "Laporan diterima paling lambat tanggal 25."
+   ]
+  }
+ ],
+ "dinilai": [
+  "Masalah pengguna didukung bukti.",
+  "Pilihan metode berasal dari keadaan kasus.",
+  "Rencana punya hasil yang bisa diperiksa di tiap tahap.",
+  "Jujur memisahkan yang sudah diketahui dan yang masih dugaan."
+ ],
+ "komik": [
+  {
+   "latar": "rapat",
+   "ket": "Rapat kader: keinginan berbeda.",
+   "tokoh": [
+    {
+     "n": "Bu Yati",
+     "gaya": "hijab",
+     "muka": "biasa",
+     "baju": "#1d4ed8"
+    },
+    {
+     "n": "Bu Tini",
+     "gaya": "hijab",
+     "muka": "bingung",
+     "baju": "#b45309"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Saya mau yang langsung dipakai!"
+    ],
+    [
+     1,
+     "Saya belum bisa membayangkan."
+    ]
+   ]
+  },
+  {
+   "latar": "rumah",
+   "ket": "Sesudah posyandu, data disalin ulang.",
+   "tokoh": [
+    {
+     "n": "Bu Nur",
+     "gaya": "hijab",
+     "muka": "cemas",
+     "baju": "#7c3aed"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Sudah 70 menit menyalin buku..."
+    ]
+   ]
+  },
+  {
+   "latar": "jalan",
+   "ket": "Sebagian balita tidak hadir.",
+   "tokoh": [
+    {
+     "n": "Ibu balita",
+     "gaya": "panjang",
+     "muka": "kaget",
+     "baju": "#be123c"
+    }
+   ],
+   "balon": [
+    [
+     0,
+     "Lho, hari ini jadwalnya?"
+    ]
+   ]
+  }
+ ],
+ "angka": [
+  {
+   "ikon": "orang",
+   "nilai": "60",
+   "label": "balita terdaftar"
+  },
+  {
+   "ikon": "jam",
+   "nilai": "70",
+   "label": "menit menyalin ulang"
+  },
+  {
+   "ikon": "awas",
+   "nilai": "5",
+   "label": "baris salah salin"
+  },
+  {
+   "ikon": "kalender",
+   "nilai": "9 dari 13",
+   "label": "absen karena lupa"
+  }
+ ],
+ "gambar": {
+  "judul": "Perjalanan satu data penimbangan",
+  "diagram": {
+   "jenis": "alur",
+   "butir": [
+    {
+     "j": "Ditimbang",
+     "k": "di meja posyandu",
+     "ikon": "timbang"
+    },
+    {
+     "j": "Dicatat",
+     "k": "di buku",
+     "ikon": "buku"
+    },
+    {
+     "j": "Disalin",
+     "k": "47 baris, 70 menit",
+     "ikon": "putar"
+    },
+    {
+     "j": "Dilaporkan",
+     "k": "paling lambat tanggal 25",
+     "ikon": "kalender"
+    }
+   ]
+  }
+ }
+}

@@ -4,6 +4,9 @@
 // Keadaan laporan disimpan di browser (per akun) dan disusulkan ke Supabase (tabel laporan) lewat sinkron.js.
 import { h } from "./dom.js";
 import * as Anticopas from "./anticopas.js";
+import { panelKunci } from "./kunci-lembar.js";
+import { penyusun, periksa as periksaPraktik, baca as bacaPraktik } from "./tugas-praktik.js";
+import { tabelKeTeks, teksKeTabel, panjangIsi, BARIS_MAKS } from "./tabel.js";
 import { buatPdf, namaBerkas } from "./pdf.js";
 
 // Lima kolom. `min` hanya petunjuk kelengkapan; tidak pernah memblokir apa pun.
@@ -22,6 +25,8 @@ export const KOLOM = [
 export function kolomUntuk(materi) {
   const lembar = materi && materi.lembar;
   if (!Array.isArray(lembar) || !lembar.length) return KOLOM;
+  // Bab berkasus: lembar kerjanya hanya pertanyaan analisis kasus itu.
+  if (materi.kasus) return lembar;
   const umum = Object.fromEntries(KOLOM.map((k) => [k.id, k]));
   return [
     Object.assign({}, umum.tujuan, { petunjuk: "Setelah membaca bab ini, apa yang ingin kamu pahami lebih dalam di kelas? Tulis dengan kalimatmu sendiri." }),
@@ -31,6 +36,8 @@ export function kolomUntuk(materi) {
     umum.kesimpulan,
   ];
 }
+
+export { tabelKeTeks, teksKeTabel };
 
 export const kodeVerifikasiBaru = () => {
   const b = new Uint8Array(8);
@@ -44,7 +51,7 @@ export const laporanKosong = () => ({ jawaban: {}, ketikan: {}, tempel: 0, duras
 
 /** Berapa kolom yang sudah memadai (panjang minimum), tanpa memblokir apa pun. */
 export function kelengkapan(jawaban, kolom = KOLOM) {
-  const baik = kolom.filter((k) => String(jawaban[k.id] || "").trim().length >= k.min).length;
+  const baik = kolom.filter((k) => panjangIsi(k, jawaban[k.id]) >= k.min).length;
   return { baik, total: kolom.length, lengkap: baik === kolom.length };
 }
 
@@ -97,35 +104,209 @@ export function laporanCard(c) {
     timerSimpan = setTimeout(simpan, 1500);
   };
 
+  const hitungTeks = (n, min) => n + " karakter" + (n >= min ? " (cukup)" : " (disarankan minimal " + min + ")");
+  // Hitung huruf yang benar-benar diketik (bukan dimasukkan sekaligus) dan waktu menulis aktif.
+  const pasangKetik = (area, id) =>
+    area.addEventListener("beforeinput", (e) => {
+      if (e.inputType === "insertText" && e.data) lap.ketikan[id] = (lap.ketikan[id] || 0) + e.data.length;
+      else if (e.inputType === "insertLineBreak" || e.inputType === "insertParagraph") lap.ketikan[id] = (lap.ketikan[id] || 0) + 1;
+    });
+  const catatIsi = (id, nilai) => {
+    const sekarang = Date.now();
+    if (terakhirKetik) lap.durasi += Math.min(20, (sekarang - terakhirKetik) / 1000);
+    terakhirKetik = sekarang;
+    lap.jawaban[id] = nilai;
+    jadwalSimpan();
+  };
+  const simpanSekarang = () => {
+    clearTimeout(timerSimpan);
+    simpan();
+  };
+
+  const pengatur = []; // fungsi untuk menampilkan ulang isi tiap kolom (saat dipulihkan dari server)
   const medan = kolom.map((k) => {
-    const area = h("textarea", { class: "input lap-area", id: "lap-" + k.id, rows: "4", "aria-describedby": "lap-bantu-" + k.id, autocomplete: "off", spellcheck: "true" });
-    area.value = lap.jawaban[k.id] || "";
     const hitung = h("span", { class: "lap-hitung muted", id: "lap-hitung-" + k.id });
     const perbarui = () => {
-      const n = area.value.trim().length;
-      hitung.textContent = n + " karakter" + (n >= k.min ? " (cukup)" : " (disarankan minimal " + k.min + ")");
+      const n = panjangIsi(k, lap.jawaban[k.id]);
+      hitung.textContent = hitungTeks(n, k.min);
       hitung.classList.toggle("cukup", n >= k.min);
     };
-    // Hitung huruf yang benar-benar diketik (bukan dimasukkan sekaligus) dan waktu menulis aktif.
-    area.addEventListener("beforeinput", (e) => {
-      if (e.inputType === "insertText" && e.data) lap.ketikan[k.id] = (lap.ketikan[k.id] || 0) + e.data.length;
-      else if (e.inputType === "insertLineBreak" || e.inputType === "insertParagraph") lap.ketikan[k.id] = (lap.ketikan[k.id] || 0) + 1;
-    });
-    area.addEventListener("input", () => {
-      const sekarang = Date.now();
-      if (terakhirKetik) lap.durasi += Math.min(20, (sekarang - terakhirKetik) / 1000);
-      terakhirKetik = sekarang;
-      lap.jawaban[k.id] = area.value;
+    const petunjuk = k.petunjuk ? h("p", { class: "muted lap-bantu", id: "lap-bantu-" + k.id }, k.petunjuk) : null;
+
+    // Tugas praktik: pilih solusi, buat secara teknis, periksa sendiri.
+    if (k.jenis) {
+      const status = () => {
+        const p = periksaPraktik(k, bacaPraktik(k, lap.jawaban[k.id]));
+        const n = lap.jawaban[k.id] ? p.filter((x) => x.ok).length : 0;
+        hitung.textContent = n + " dari " + p.length + " pemeriksaan susunan terpenuhi";
+        hitung.classList.toggle("cukup", n >= k.min);
+      };
+      const susun = penyusun(
+        k,
+        lap.jawaban[k.id],
+        (teks) => {
+          catatIsi(k.id, teks);
+          status();
+        },
+        (alasan) => {
+          pasangKetik(alasan, k.id);
+          alasan.addEventListener("blur", simpanSekarang);
+        }
+      );
+      status();
+      pengatur.push(() => {
+        susun.set(lap.jawaban[k.id]);
+        status();
+      });
+      return h("div", { class: "field lap-kolom", role: "group", "aria-label": k.label }, h("p", { class: "lap-judul" }, k.label), petunjuk, susun.el, hitung);
+    }
+
+    // Isian berbentuk tabel: kepala kolom, satu baris contoh dari kasus lain, lalu baris yang diisi peserta.
+    if (k.kolom) {
+      const tetap = k.tetap || null;
+      const badan = h("tbody", { class: "tb-isi" });
+      const baris = () => [...badan.rows].map((tr) => [...tr.cells].map((td) => (td.firstChild && td.firstChild.tagName === "TEXTAREA" ? td.firstChild.value : td.textContent)));
+      const tinggi = (a) => {
+        a.style.height = "auto";
+        if (a.scrollHeight) a.style.height = a.scrollHeight + 2 + "px";
+      };
+      const tambahBaris = (isi) => {
+        const nomor = badan.rows.length + 1;
+        badan.append(
+          h(
+            "tr",
+            {},
+            k.kolom.map((nama, j) => {
+              if (tetap && j === 0) return h("th", { scope: "row" }, isi[0]);
+              const a = h("textarea", { rows: "1", autocomplete: "off", spellcheck: "true", "aria-label": nama + (tetap ? ", " + isi[0] : ", baris " + nomor), placeholder: "Tulis di sini" });
+              a.value = isi[j] || "";
+              pasangKetik(a, k.id);
+              a.addEventListener("input", () => {
+                tinggi(a);
+                catatIsi(k.id, tabelKeTeks(baris(), !!tetap));
+                perbarui();
+              });
+              a.addEventListener("focus", () => tinggi(a));
+              a.addEventListener("blur", simpanSekarang);
+              return h("td", { "data-label": nama }, a);
+            })
+          )
+        );
+      };
+      const tambah = tetap ? null : h("button", { type: "button", class: "btn btn-sm" }, "+ Tambah baris");
+      const isiTabel = () => {
+        badan.replaceChildren();
+        teksKeTabel(lap.jawaban[k.id], k.kolom.length, k.baris || 2, tetap).forEach(tambahBaris);
+        if (tambah) tambah.disabled = badan.rows.length >= BARIS_MAKS;
+        requestAnimationFrame(() => badan.querySelectorAll("textarea").forEach(tinggi));
+      };
+      if (tambah)
+        tambah.addEventListener("click", () => {
+          if (badan.rows.length < BARIS_MAKS) tambahBaris([]);
+          tambah.disabled = badan.rows.length >= BARIS_MAKS;
+        });
+      const sel = (nilai, j, isiTambahan) => (tetap && j === 0 ? h("th", { scope: "row" }, isiTambahan || null, h("i", {}, nilai)) : h("td", { "data-label": k.kolom[j] }, isiTambahan || null, h("i", {}, nilai)));
+      const barisContoh = (r) => h("tr", {}, r.map((x, j) => sel(x, j, j === 0 ? h("small", {}, "Contoh dari kasus lain, bukan kasus ini") : null)));
+      const contoh = k.contohBaris || [];
+      const lihat = h("div", { class: "tb-bantu", hidden: "" }, h("strong", {}, "Yang perlu dilihat"), h("ul", {}, (k.langkah || []).map((x) => h("li", {}, x))));
+      const petunjukJawab = h(
+        "div",
+        { class: "tb-bantu dua", hidden: "" },
+        h("strong", {}, "Petunjuk untuk kasus ini"),
+        h("p", {}, k.klu || ""),
+        contoh.length > 1 ? h("strong", {}, "Contoh jawaban lain (bukan kasus ini)") : null,
+        contoh.slice(1).map((r) => h("p", {}, r.map((x, j) => k.kolom[j] + ": " + x).join(" · ")))
+      );
+      const buka = (teksBuka, teksTutup, panel) => {
+        const t = h("button", { type: "button", class: "btn btn-sm", "aria-expanded": "false" }, teksBuka);
+        t.addEventListener("click", () => {
+          panel.hidden = !panel.hidden;
+          t.setAttribute("aria-expanded", String(!panel.hidden));
+          t.textContent = panel.hidden ? teksBuka : teksTutup;
+        });
+        return t;
+      };
+      isiTabel();
       perbarui();
-      jadwalSimpan();
+      pengatur.push(() => {
+        if (!badan.contains(document.activeElement)) isiTabel();
+        perbarui();
+      });
+      return h(
+        "div",
+        { class: "field lap-kolom", role: "group", "aria-label": k.label },
+        h("p", { class: "lap-judul" }, k.label),
+        petunjuk,
+        h(
+          "div",
+          { class: "tb-bungkus" },
+          h(
+            "table",
+            { class: "tb" },
+            h("thead", {}, h("tr", {}, k.kolom.map((nama, j) => h("th", { scope: "col" }, h("b", {}, nama), k.ket && k.ket[j] ? h("span", {}, k.ket[j]) : null)))),
+            contoh.length ? h("tbody", { class: "tb-contoh" }, barisContoh(contoh[0])) : null,
+            badan
+          )
+        ),
+        h("div", { class: "tb-aksi" }, tambah, buka("Tunjukkan yang perlu dilihat", "Sembunyikan yang perlu dilihat", lihat), buka("Tunjukkan petunjuk dan contoh", "Sembunyikan petunjuk", petunjukJawab)),
+        lihat,
+        petunjukJawab,
+        hitung
+      );
+    }
+
+    const area = h("textarea", { class: "input lap-area", id: "lap-" + k.id, rows: "4", "aria-describedby": "lap-bantu-" + k.id, autocomplete: "off", spellcheck: "true" });
+    area.value = lap.jawaban[k.id] || "";
+    pasangKetik(area, k.id);
+    area.addEventListener("input", () => {
+      catatIsi(k.id, area.value);
+      perbarui();
     });
-    area.addEventListener("blur", () => {
-      clearTimeout(timerSimpan);
-      simpan();
-    });
+    area.addEventListener("blur", simpanSekarang);
     perbarui();
-    return h("div", { class: "field lap-kolom" }, h("label", { for: "lap-" + k.id }, k.label), k.petunjuk ? h("p", { class: "muted lap-bantu", id: "lap-bantu-" + k.id }, k.petunjuk) : null, area, hitung);
+    pengatur.push(() => {
+      if (document.activeElement !== area) area.value = lap.jawaban[k.id] || "";
+      perbarui();
+    });
+    return h("div", { class: "field lap-kolom" }, h("label", { for: "lap-" + k.id }, k.label), petunjuk, area, hitung);
   });
+
+  // Khusus instruktur: tampilkan atau sembunyikan contoh jawaban di bawah tiap pertanyaan. Isian tidak diubah.
+  let barisKunci = null;
+  if (c.ambilKunci) {
+    const info = h("span", { class: "muted", role: "status", "aria-live": "polite" });
+    const tombol = h("button", { type: "button", class: "btn btn-sm", "aria-pressed": "false" }, "Lihat kunci jawaban (dosen)");
+    let panel = [];
+    tombol.addEventListener("click", async () => {
+      if (panel.length) {
+        panel.forEach((x) => x.remove());
+        panel = [];
+        tombol.textContent = "Lihat kunci jawaban (dosen)";
+        tombol.setAttribute("aria-pressed", "false");
+        info.textContent = "";
+        return;
+      }
+      tombol.disabled = true;
+      info.textContent = "Mengambil kunci…";
+      const r = await c.ambilKunci();
+      tombol.disabled = false;
+      if (r.galat) {
+        info.textContent = r.galat;
+        return;
+      }
+      kolom.forEach((k, i) => {
+        const p = panelKunci(k, r.jawaban[k.id]);
+        if (p) {
+          medan[i].append(p);
+          panel.push(p);
+        }
+      });
+      tombol.textContent = "Sembunyikan kunci jawaban";
+      tombol.setAttribute("aria-pressed", "true");
+      info.textContent = panel.length ? "Kunci tampil di bawah " + panel.length + " pertanyaan. Sembunyikan sebelum membagikan layar." : "Belum ada kunci untuk pertanyaan di bab ini.";
+    });
+    barisKunci = h("div", { class: "kunci-baris" }, tombol, info);
+  }
 
   const unduh = h("button", { type: "button", class: "btn btn-primary" }, "Ekspor PDF");
   unduh.addEventListener("click", async () => {
@@ -156,8 +337,10 @@ export function laporanCard(c) {
   const kartu = h(
     "section",
     { class: "card bab-laporan", "aria-label": lembarKerja ? "Lembar kerja" : "Laporan praktikum" },
-    h("h3", {}, lembarKerja ? "Lembar kerja sebelum kelas" : "Laporan praktikum"),
-    h("p", { class: "muted" }, lembarKerja ? "Isi sebelum kelas dengan contoh dari sekitarmu. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis dan bisa diekspor ke PDF kapan saja." : "Laporan selalu terbuka dan bisa diekspor kapan saja, walaupun tantangannya belum lulus atau kodenya masih gagal. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis."),
+    h("h3", {}, lembarKerja ? "Lembar kerja" : "Laporan praktikum"),
+    h("p", { class: "muted" }, lembarKerja ? "Diskusikan dan kerjakan saat kelas atau sesudahnya, memakai materi hari ini. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis dan bisa diekspor ke PDF kapan saja." : "Laporan selalu terbuka dan bisa diekspor kapan saja, walaupun tantangannya belum lulus atau kodenya masih gagal. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis."),
+    barisKunci,
+    c.pengantar || null,
     ...medan,
     h("div", { class: "actions" }, unduh, status),
     pesan
@@ -175,16 +358,7 @@ export function laporanCard(c) {
   kartu.terapkanServer = (baris) => {
     lap = Object.assign(laporanKosong(), gabungkan(lap, baris));
     c.store.set(c.kunci, lap);
-    kolom.forEach((k) => {
-      const a = kartu.querySelector("#lap-" + k.id);
-      if (a && document.activeElement !== a) {
-        a.value = lap.jawaban[k.id] || "";
-        a.dispatchEvent(new Event("change"));
-        const n = a.value.trim().length;
-        const hi = kartu.querySelector("#lap-hitung-" + k.id);
-        if (hi) hi.textContent = n + " karakter" + (n >= k.min ? " (cukup)" : " (disarankan minimal " + k.min + ")");
-      }
-    });
+    pengatur.forEach((f) => f());
   };
   return kartu;
 }

@@ -3,7 +3,10 @@ import { startJava, javaSiap, javaGagal, javaMulaiPada, ulangiJava, onJavaReadyC
 import * as Kemajuan from "./kemajuan.js";
 import * as Anticopas from "./anticopas.js";
 import * as Rekam from "./rekam.js";
-import { laporanCard, kolomUntuk } from "./laporan.js";
+import { laporanCard, kolomUntuk, kelengkapan, gabungkan } from "./laporan.js";
+import * as Jadwal from "./jadwal.js";
+import { kasusEl } from "./kasus.js";
+import { uraiKunci } from "./kunci-lembar.js";
 import * as Konsep from "./konsep.js";
 import * as Sesi from "./sesi.js";
 import { klasifikasiGalat } from "./galat.js";
@@ -181,7 +184,16 @@ async function loadCourse(id) {
   } catch (e) {
     materi = [];
   }
-  COURSE_CACHE[id] = Object.assign({}, meta, { materi });
+  // Jadwal mingguan (hanya mata kuliah bertanda "mingguan"). Bila gagal dimuat, tampil daftar bab biasa.
+  let jadwal = null;
+  if (meta.mingguan) {
+    try {
+      jadwal = await loadJson("data/kuliah/" + id + "/jadwal.json");
+    } catch (e) {
+      jadwal = null;
+    }
+  }
+  COURSE_CACHE[id] = Object.assign({}, meta, { materi, jadwal });
   return COURSE_CACHE[id];
 }
 
@@ -232,16 +244,28 @@ function renderSidebar() {
     h("a", { class: "course-switch", href: "#kuliah" }, "Ganti mata kuliah")
   );
   if (!COURSE) return;
-  for (const m of MATERI) {
-    const a = h(
-      "a",
-      { href: babHref(m.bab), class: m.bab === current ? "on" : "", "aria-current": m.bab === current ? "page" : false },
-      mark(m.bab),
-      h("span", { class: "no" }, String(m.bab)),
-      h("span", {}, m.judul)
+  const butir = (m) =>
+    h(
+      "li",
+      {},
+      h(
+        "a",
+        { href: babHref(m.bab), class: m.bab === current ? "on" : "", "aria-current": m.bab === current ? "page" : false },
+        mark(m.bab),
+        h("span", { class: "no" }, String(m.bab)),
+        h("span", {}, m.judul)
+      )
     );
-    ol.append(h("li", {}, a));
-  }
+  if (COURSE.jadwal) {
+    // Daftar samping dikelompokkan menurut minggu; minggu yang sedang berjalan diberi tanda.
+    const daftar = Jadwal.susunMinggu(COURSE.jadwal, MATERI);
+    const kini = Jadwal.mingguBerjalan(daftar, new Date());
+    const nomor = kini.status === "berjalan" ? daftar[kini.indeks].minggu : null;
+    for (const k of Jadwal.kelompokBab(daftar, MATERI)) {
+      ol.append(h("li", { class: "mg-sisi" + (k.minggu === nomor ? " ini" : "") }, k.minggu === null ? "Bacaan tambahan" : "Minggu " + k.minggu + (k.minggu === nomor ? " · minggu ini" : "")));
+      k.bab.forEach((m) => ol.append(butir(m)));
+    }
+  } else for (const m of MATERI) ol.append(butir(m));
   const n = MATERI.filter((m) => isDone(m.bab)).length;
   $("#progressText").textContent = "Bab selesai " + n + " dari " + MATERI.length;
 }
@@ -380,7 +404,9 @@ function rujukanBox(list) {
 // ---------- Tantangan konsep (tanpa kode) ----------
 
 function konsepCard(m, ch) {
-  if (!ch) return h("section", { class: "card soal" }, h("h3", {}, "Tantangan konsep"), h("p", { class: "muted" }, "Tantangan untuk bab ini belum disiapkan."));
+  // Mata kuliah teori: tantangan ini dikerjakan peserta sebelum kelas.
+  const judulKartu = COURSE.presentasi ? "Sebelum kelas" : "Tantangan konsep";
+  if (!ch) return h("section", { class: "card soal" }, h("h3", {}, judulKartu), h("p", { class: "muted" }, "Tantangan untuk bab ini belum disiapkan."));
   const butir = ch.butir;
   const mulai = Date.now();
   const draf = store.get(key("konsepDraf", m.bab), []);
@@ -458,8 +484,8 @@ function konsepCard(m, ch) {
 
   const kartu = h(
     "section",
-    { class: "card soal", "aria-label": "Tantangan konsep" },
-    h("h3", {}, "Tantangan konsep: " + ch.judul),
+    { class: "card soal", "aria-label": judulKartu },
+    h("h3", {}, judulKartu + ": " + ch.judul),
     ch.soal.map((p) => h("p", {}, p)),
     rujukanBox(ch.rujukan),
     ...items.map((x) => x.el),
@@ -806,6 +832,14 @@ async function renderBab(n) {
   const isi = m.jenis === "kode" ? challengeCard(m, ch) : m.jenis === "konsep" ? konsepCard(m, ch) : tugasCard(m);
   const cols = teori ? isi : h("div", { class: "cols" }, vc, isi);
   const profilLap = Auth.getProfile() || { nama: "(tanpa akun)", nim: "-", kelas: "-" };
+  let kasus = null;
+  if (m.kasus) {
+    try {
+      kasus = await loadJson("data/kuliah/" + COURSE.id + "/kasus/bab-" + String(m.bab).padStart(2, "0") + ".json");
+    } catch (e) {
+      kasus = null;
+    }
+  }
   const laporan = laporanCard({
     store,
     kunci: key("laporan", m.bab),
@@ -815,6 +849,8 @@ async function renderBab(n) {
     pertanyaan: m.pertanyaanKonsep,
     kolom: kolomUntuk(m),
     lembarKerja: teori,
+    ambilKunci: kasus && Kunci.adalahInstruktur() ? async () => { const r = await Kunci.ambilKunci(COURSE.id, m.bab); return r.galat ? { galat: r.galat.replace("kunci/kunci_jawaban.sql (dibuat python tools/buat_sql_kunci.py)", "kunci/kunci_lembar.sql") } : uraiKunci(r.isi); } : null,
+    pengantar: kasus ? kasusEl(kasus, teori ? "#k/" + COURSE.id + "/presentasi/bab-" + m.bab : "") : null,
     profil: profilLap,
     instruktur: () => !!Auth.getProfile() && Auth.getProfile().peran === "instruktur",
     simpanKeServer: (baris) => Sinkron.laporan(COURSE.id, m.bab, baris),
@@ -842,6 +878,8 @@ async function renderBab(n) {
   ].filter(Boolean));
   main.scrollTop = 0;
   window.scrollTo(0, 0);
+  if (gulirKeLembar === m.bab) laporan.scrollIntoView();
+  gulirKeLembar = null;
 }
 
 function babGrid() {
@@ -1014,9 +1052,49 @@ function renderKuliah(publik) {
 // Kartu Laporan akhir disembunyikan sementara (fokus ke Ujian). Kode dan data tetap ada; ubah ke true untuk menampilkan lagi.
 const LAPORAN_AKHIR_TAMPIL = false;
 
+// Bab yang tombol "Buka lembar kerja"-nya baru ditekan: halaman bab langsung digulir ke lembar kerja.
+let gulirKeLembar = null;
+
+// Mata kuliah berjadwal: halaman awal menunjukkan minggu yang sedang berjalan dan apa yang dibuka.
+function bagianMingguan(c) {
+  const wadah = h("div", { class: "mg" });
+  const daftar = Jadwal.susunMinggu(c.jadwal, c.materi);
+  const gambar = () =>
+    wadah.replaceChildren(
+      ...Jadwal.berandaMingguan({
+        daftar,
+        sekarang: new Date(),
+        status: (n) => ({ kode: statusOf(n), teks: STATUS_TEXT[statusOf(n)] }),
+        lembar: (m) => {
+          const k = kelengkapan((store.get(key("laporan", m.bab), null) || {}).jawaban || {}, kolomUntuk(m));
+          return { terisi: k.baik, total: k.total };
+        },
+        tautanBab: babHref,
+        tautanMateri: (n) => presentasiHref(c.id, n),
+        bukaLembar: (n) => (gulirKeLembar = n),
+        lain: Jadwal.kelompokBab(daftar, c.materi).filter((k) => k.minggu === null).flatMap((k) => k.bab),
+      })
+    );
+  gambar();
+  // Isian lembar kerja yang dikerjakan di perangkat lain disusulkan untuk bab minggu ini.
+  const kini = Jadwal.mingguBerjalan(daftar, new Date());
+  Promise.all(
+    daftar[kini.indeks].utama.map((m) =>
+      Sinkron.ambilLaporan(c.id, m.bab).then((baris) => {
+        if (!baris || COURSE !== c) return false;
+        const lama = store.get(key("laporan", m.bab), null);
+        store.set(key("laporan", m.bab), gabungkan(lama, baris));
+        return true;
+      })
+    )
+  ).then((hasil) => hasil.some(Boolean) && COURSE === c && wadah.isConnected && gambar()).catch(() => {});
+  return wadah;
+}
+
 function renderCourse(c) {
   const { total, done } = courseProgress(c);
   const ready = c.aktif && total > 0;
+  const mingguan = ready && !!c.jadwal;
   Sesi.catatKonteks(c.id, null);
   $("#main").replaceChildren(...[
     h(
@@ -1027,12 +1105,13 @@ function renderCourse(c) {
       h("p", {}, c.deskripsi || ""),
       h("p", { class: "muted" }, ready ? done + " dari " + total + " bab selesai." : "Mata kuliah ini sedang disiapkan oleh pengajar. Kembali lagi nanti."),
       ready ? progressBar(done, total, "Bab selesai di " + c.nama) : null,
-      ready ? h("div", { class: "cta", style: "margin-top:12px;display:flex;gap:10px;flex-wrap:wrap" }, h("a", { class: "btn btn-primary", href: "#k/" + c.id + "/bab-" + nextBab() }, done ? "Lanjutkan" : "Mulai belajar"), tautanBuku(c, "btn")) : null
+      mingguan ? h("div", { class: "cta", style: "margin-top:12px;display:flex;gap:10px;flex-wrap:wrap" }, tautanBuku(c, "btn")) : ready ? h("div", { class: "cta", style: "margin-top:12px;display:flex;gap:10px;flex-wrap:wrap" }, h("a", { class: "btn btn-primary", href: "#k/" + c.id + "/bab-" + nextBab() }, done ? "Lanjutkan" : "Mulai belajar"), tautanBuku(c, "btn")) : null
     ),
-    ready && c.presentasi === true ? daftarPresentasi(c) : null,
-    ready ? h("div", { class: "section-title" }, h("h2", {}, "Daftar bab")) : null,
-    ready ? h("p", { class: "free-note" }, "Pilih bab mana saja. Penanda menunjukkan mana yang belum, sedang, atau sudah selesai.") : null,
-    ready ? babGrid() : null,
+    mingguan ? bagianMingguan(c) : null,
+    ready && !mingguan && c.presentasi === true ? daftarPresentasi(c) : null,
+    ready && !mingguan ? h("div", { class: "section-title" }, h("h2", {}, "Daftar bab")) : null,
+    ready && !mingguan ? h("p", { class: "free-note" }, "Pilih bab mana saja. Penanda menunjukkan mana yang belum, sedang, atau sudah selesai.") : null,
+    ready && !mingguan ? babGrid() : null,
     ready && c.ujian === true && (Auth.getUserId() || Auth.localMode()) ? UjianUI.kartuUjian(c, Auth.getUserId()) : null,
     LAPORAN_AKHIR_TAMPIL && ready && Auth.getUserId() ? LaporanAkhirUI.kartuLaporanAkhir({ store, kuliah: c, instruktur: () => !!Auth.getProfile() && Auth.getProfile().peran === "instruktur" }) : null
   ].filter(Boolean));

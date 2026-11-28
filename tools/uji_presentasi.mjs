@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { htmlSlide, JENIS_SLIDE, labelRps } from "../site/js/presentasi/slide.js";
+import { LAB } from "../site/js/presentasi/lab.js";
 import { JENIS_DIAGRAM, NAMA_IKON, NAMA_BENTUK, LATAR, ukuranSimpul } from "../site/js/presentasi/svg.js";
 
 const situs = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
@@ -64,8 +65,31 @@ function cekDiagram(w, g) {
   }
 }
 
+// Menekan tombol-tombol simulasi (urutan tetap) untuk memastikan tidak ada galat, tampilan rusak, atau jalan buntu.
+function ujiLab(w, nama) {
+  const L = LAB[nama];
+  let acak = 7;
+  for (let putaran = 0; putaran < 60; putaran++) {
+    const s = L.awal();
+    for (let langkah = 0; langkah < 60; langkah++) {
+      const html = L.tampil(s);
+      if (/undefined|NaN|\[object/.test(html)) return salah(w, `simulasi ${nama} menampilkan undefined, NaN, atau [object]`);
+      const tombol = [...html.matchAll(/<button[^>]*data-a="([^"]*)" data-v="([^"]*)"[^>]*>/g)].filter((m) => !m[0].includes(" disabled"));
+      if (!tombol.length) return salah(w, `simulasi ${nama} buntu: tidak ada tombol yang bisa ditekan`);
+      acak = (acak * 48271) % 2147483647;
+      const [, a, v] = tombol[acak % tombol.length];
+      try { L.aksi(s, a, v); } catch (e) { return salah(w, `simulasi ${nama} galat pada ${a}=${v}: ${e.message}`); }
+    }
+  }
+}
+
 function cekSlide(w, s) {
   if (!JENIS_SLIDE[s.jenis]) return salah(w, `jenis slide tidak dikenal: ${s.jenis}`);
+  if (s.jenis === "lab") {
+    if (!LAB[s.lab]) return salah(w, `simulasi tidak dikenal: ${s.lab}`);
+    if (!teks(s.judul) || !teks(s.tugas)) salah(w, "simulasi butuh judul dan tugas");
+    return ujiLab(w, s.lab);
+  }
   const perlu = (k, ok = teks(s[k])) => ok || salah(w, `kolom '${k}' tidak sah`);
   if (["konsep", "gambar", "tabel"].includes(s.jenis)) perlu("judul");
   if (s.jenis === "sampul") { perlu("judul"); (s.ikon || []).forEach((n) => NAMA_IKON.includes(n) || salah(w, `ikon tidak ada: ${n}`)); }
