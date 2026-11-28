@@ -38,12 +38,19 @@ Untuk peserta: **Mode baca** (otomatis di ponsel), **Unduh PDF** (jendela cetak 
 | `salah` | pasangan[[keliru, perbaikan]] |
 | `diskusi` | tanya[], menit |
 | `sumber` | bagian; untuk topik di luar buku: `luarBuku: true`, `rujukan[]` |
+| `lab` | lab (nama simulasi di `lab.js`: pesanan, flowchart, metode, privasi, keamanan, awan, iot), judul, tugas |
 
 Jenis diagram (`gambar.jenis`): `alur`, `tangga`, `siklus`, `lapisan`, `piramida`, `hub`, `banding`, `matriks`, `rantai`,
 `batang`, `relasi`. Butir: `{ "j": judul, "k": keterangan, "ikon": nama }`.
 Latar komik: gudang, kantor, toko, rapat, jalan, rumah, kelas, server. Muka: senang, biasa, cemas, bingung, kaget.
 
 Soal pada slide `kuis` sebaiknya berbeda dari soal di halaman bab, karena slide menampilkan jawabannya.
+
+## Simulasi (jenis `lab`)
+
+Kode ada di `site/js/presentasi/lab.js`: tiap simulasi punya `awal()`, `aksi(keadaan, a, v)`, `tampil(keadaan)`, dan `cetak[]`
+(ringkasan untuk PDF). Tombol memakai `data-a` dan `data-v`. Berkas itu tidak boleh memakai `import`, karena isinya disisipkan
+ke unduhan offline supaya simulasi tetap bisa dimainkan. Contoh dan angka di dalamnya rekaan.
 
 ## Memeriksa
 
