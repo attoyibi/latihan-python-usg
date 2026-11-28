@@ -58,6 +58,12 @@ Bab dengan `"kasus": true` di `materi.json` menampilkan kasus (`kasus/bab-NN.jso
 di atas lembar kerja. Pertanyaannya ada di `lembar`; isian berbentuk tabel memakai `kolom[]` dan `baris`. Periksa dengan
 `node tools/uji_kasus.mjs`.
 
+## Tampilan mingguan
+
+Mata kuliah bertanda `"mingguan": true` di `matakuliah.json` menampilkan halaman awal menurut minggu, dari
+`data/kuliah/<mk>/jadwal.json` (`mulai` = Senin minggu 1; isi `mulai` pada satu minggu bila digeser karena libur) dan kolom
+`rps` tiap bab. Periksa dengan `node tools/uji_jadwal.mjs`.
+
 ## Memeriksa
 
 ```powershell

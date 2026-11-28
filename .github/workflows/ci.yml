@@ -40,6 +40,8 @@ jobs:
         run: node tools/uji_presentasi.mjs
       - name: Uji kasus lembar kerja
         run: node tools/uji_kasus.mjs
+      - name: Uji jadwal mingguan
+        run: node tools/uji_jadwal.mjs
       - name: Uji penilaian laporan dengan rubrik
         run: node tools/uji_penilaian.mjs
       - name: Uji kehadiran dan keaktifan (jadwal, siap sebelum kelas, aktivitas, skor)

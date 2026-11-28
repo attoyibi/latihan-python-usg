@@ -1,0 +1,22 @@
+{
+ "mulai": "2026-09-21",
+ "catatan": "mulai = Senin minggu 1, mengikuti jadwal kuliah semester ganjil 2026/2027 di situs ini. Bila ada libur, isi \"mulai\" pada minggu yang digeser.",
+ "minggu": [
+  {"minggu": 1, "topik": "Konsep sistem informasi"},
+  {"minggu": 2, "topik": "Komponen sistem informasi"},
+  {"minggu": 3, "topik": "Sistem informasi dalam organisasi"},
+  {"minggu": 4, "topik": "Studi kasus kebutuhan organisasi"},
+  {"minggu": 5, "topik": "Jenis-jenis sistem informasi"},
+  {"minggu": 6, "topik": "Sistem informasi berbasis teknologi"},
+  {"minggu": 7, "topik": "Sistem informasi dan proses bisnis"},
+  {"minggu": 8, "topik": "Ujian Tengah Semester", "jenis": "uts"},
+  {"minggu": 9, "topik": "Pengembangan sistem informasi"},
+  {"minggu": 10, "topik": "Studi kasus pengembangan sistem"},
+  {"minggu": 11, "topik": "Analisis dan perancangan sistem"},
+  {"minggu": 12, "topik": "Studi kasus metode pengembangan"},
+  {"minggu": 13, "topik": "Etika dan sosial sistem informasi"},
+  {"minggu": 14, "topik": "Keamanan sistem informasi"},
+  {"minggu": 15, "topik": "Tren teknologi sistem informasi"},
+  {"minggu": 16, "topik": "Ujian Akhir Semester", "jenis": "uas"}
+ ]
+}

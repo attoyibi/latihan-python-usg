@@ -29,6 +29,7 @@
     "jenis": "teks",
     "aktif": true,
     "presentasi": true,
+    "mingguan": true,
     "sumber": {
       "judul": "Buku Ajar Konsep Sistem Informasi",
       "url": "https://docs.google.com/document/d/1n62z8vIIbBfAeD4t7uHeWPTsb18DEtrb/edit?usp=sharing"
