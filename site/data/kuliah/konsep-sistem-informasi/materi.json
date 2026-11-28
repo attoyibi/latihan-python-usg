@@ -321,22 +321,72 @@
   "pertanyaanKonsep": "Ambil satu kejadian keamanan di sekitarmu. Sifat mana yang gagal, dan pengendalian termurah apa yang bisa mencegahnya?",
   "lembar": [
    {
-    "id": "risiko",
-    "label": "Tiga risiko",
-    "petunjuk": "Untuk satu organisasi: tiga risiko, sifat yang terancam, tindakan, biaya, penanggung jawab (peran). Samarkan nama.",
-    "min": 150
+    "id": "kasus_masalah",
+    "label": "1. Apa yang terjadi, dan sifat mana yang terganggu?",
+    "petunjuk": "Susun kronologi singkat dari bukti, lalu sebut kerahasiaan, keutuhan, dan ketersediaan: mana yang terganggu atau berisiko.",
+    "min": 150,
+    "langkah": [
+     "Urutkan dari Jumat sampai Senin.",
+     "Pisahkan yang sudah pasti dan yang masih dugaan."
+    ],
+    "contoh": "Kasus lain (laptop hilang): ketersediaan terganggu; kerahasiaan berisiko karena laptop tidak dienkripsi (dugaan sampai diperiksa)."
    },
    {
-    "id": "insiden",
-    "label": "Rencana tanggap satu halaman",
-    "petunjuk": "Tulis enam langkah untuk organisasi itu, lalu catat kata yang membuat temanmu ragu saat membacanya.",
-    "min": 100
+    "id": "kasus_celah",
+    "label": "2. Analisis celah (Celah ¦ Sifat CIA ¦ Pengendalian yang menutupnya)",
+    "petunjuk": "Minimal empat celah yang terlihat di bukti.",
+    "min": 150,
+    "langkah": [
+     "Lihat lampiran, kata sandi, akun, hak akses, dan cadangan.",
+     "Pilih pengendalian dari materi hari ini."
+    ],
+    "contoh": "Kasus lain: Wi-Fi tanpa sandi ¦ kerahasiaan ¦ sandi kuat dan jaringan tamu terpisah.",
+    "kolom": [
+     "Celah",
+     "Sifat CIA",
+     "Pengendalian"
+    ],
+    "baris": 4
    },
    {
-    "id": "akses",
-    "label": "Empat pertanyaan akses",
-    "petunjuk": "Terapkan pada satu permintaan akses (nyata atau rekaan) dan usulkan bentuk yang lebih sempit.",
-    "min": 100
+    "id": "kasus_insiden",
+    "label": "3. Apa yang dilakukan hari ini?",
+    "petunjuk": "Tulis urutan enam langkah tanggap insiden untuk kasus ini, siapa melakukannya, dan bagaimana antrean pasien tetap dilayani.",
+    "min": 200,
+    "langkah": [
+     "Pakai urutan di materi: putus, lapor, catat, batasi, pulihkan, tinjau.",
+     "Pikirkan cara manual sementara.",
+     "Bahas kewajiban memberi tahu bila data pribadi terdampak."
+    ],
+    "contoh": "Kasus lain (akun surel dibajak): cabut sesi, ganti sandi, catat waktu, beri tahu kontak, pulihkan, tinjau."
+   },
+   {
+    "id": "kasus_solusi",
+    "label": "4. Rencana pencegahan (Tindakan ¦ Biaya atau usaha ¦ Penanggung jawab)",
+    "petunjuk": "Anggaran terbatas: urutkan dari hasil terbesar per biaya, minimal empat tindakan.",
+    "min": 120,
+    "langkah": [
+     "Yang gratis diletakkan paling atas.",
+     "Satu tindakan harus tentang cadangan 3-2-1."
+    ],
+    "contoh": "Kasus lain: Nyalakan verifikasi dua langkah ¦ gratis, 10 menit ¦ admin.",
+    "kolom": [
+     "Tindakan",
+     "Biaya atau usaha",
+     "Penanggung jawab"
+    ],
+    "baris": 4
+   },
+   {
+    "id": "kasus_periksa",
+    "label": "5. Bagaimana memastikan pencegahanmu bekerja?",
+    "petunjuk": "Sebut dua cara memeriksa beserta jadwalnya.",
+    "min": 80,
+    "langkah": [
+     "Cadangan harus dicoba dipulihkan.",
+     "Daftar akun harus ditinjau."
+    ],
+    "contoh": "Kasus lain: tiap awal bulan memulihkan satu folder contoh dan mencocokkan isinya."
    }
   ],
   "rps": {
@@ -344,7 +394,8 @@
     14
    ],
    "sifat": "utama"
-  }
+  },
+  "kasus": true
  },
  {
   "bab": 10,
@@ -359,34 +410,71 @@
   "pertanyaanKonsep": "Sebutkan satu keputusan otomatis yang pernah kamu alami. Apakah ada keterjelasan, jalan banding, dan penanggung jawab?",
   "lembar": [
    {
-    "id": "terdampak",
-    "label": "Pihak terdampak dan empat sudut",
-    "petunjuk": "Pilih satu kasus. Sebut semua yang terdampak, lalu telaah dari akibat, kewajiban, keadilan, dan keteladanan.",
-    "min": 150
+    "id": "kasus_masalah",
+    "label": "1. Masalah apa saja, dan siapa yang dirugikan?",
+    "petunjuk": "Sebut minimal tiga masalah dari bukti dan pihak yang terdampak, termasuk yang tidak ikut bicara.",
+    "min": 150,
+    "langkah": [
+     "Buka semua bukti.",
+     "Untuk tiap masalah tanyakan: apakah pemilik data akan terkejut?"
+    ],
+    "contoh": "Kasus lain (klinik): \"Hasil pemeriksaan dikirim ke grup keluarga besar tanpa izin; pasien dirugikan.\""
    },
    {
-    "id": "rantai",
-    "label": "Rantai tanggung jawab",
-    "petunjuk": "Telusuri pemberi tugas, perancang, penyedia, pelaksana, dan yang terdampak pada kasus itu.",
-    "min": 100
+    "id": "kasus_analisis",
+    "label": "2. Analisis (Kejadian ¦ Konsep atau hak yang terkait ¦ Dampaknya)",
+    "petunjuk": "Pakai konsep hari ini: perpindahan keperluan, data pribadi umum dan spesifik, hak pemilik data, keputusan otomatis, HAKI, dampak sosial.",
+    "min": 150,
+    "langkah": [
+     "Satu kejadian per baris.",
+     "Sebut konsepnya dengan nama yang dipakai di materi."
+    ],
+    "contoh": "Kasus lain: Hasil periksa dibagikan ¦ data spesifik, tanpa dasar sah ¦ pasien malu dan tidak percaya.",
+    "kolom": [
+     "Kejadian",
+     "Konsep atau hak",
+     "Dampak"
+    ],
+    "baris": 3
    },
    {
-    "id": "keputusan",
-    "label": "Usulan dan keputusan yang diminta",
-    "petunjuk": "Dua usulan berbiaya kecil, satu hal yang dipertahankan, satu keputusan yang diminta beserta batas waktunya.",
-    "min": 100
+    "id": "kasus_data",
+    "label": "3. Data mana yang tetap diminta, mana yang dihentikan?",
+    "petunjuk": "Tentukan tujuan formulir, lalu pilah semua data di formulir beserta alasannya.",
+    "min": 100,
+    "langkah": [
+     "Tulis tujuan dalam satu kalimat.",
+     "Data yang tidak diperlukan untuk tujuan itu dihentikan."
+    ],
+    "contoh": "Kasus lain (daftar seminar): tetap nama dan surel; hentikan agama dan alamat rumah karena tidak dipakai."
    },
    {
-    "id": "haki",
-    "label": "Kekayaan intelektual",
-    "petunjuk": "Pilih satu karya atau usaha di sekitarmu. Sebut yang bisa dilindungi, jenis HAKI-nya, dan siapa seharusnya pemiliknya.",
-    "min": 100
+    "id": "kasus_solusi",
+    "label": "4. Solusi (Tindakan ¦ Penanggung jawab ¦ Kapan selesai)",
+    "petunjuk": "Minimal tiga tindakan, termasuk satu untuk keputusan otomatis dan satu untuk daftar penunggak.",
+    "min": 120,
+    "langkah": [
+     "Mulai dari yang bisa dilakukan minggu ini tanpa membeli apa pun.",
+     "Tulis peran, bukan hanya \"pengurus\"."
+    ],
+    "contoh": "Kasus lain: Hapus unggahan di grup dan minta maaf ¦ admin klinik ¦ hari ini.",
+    "kolom": [
+     "Tindakan",
+     "Penanggung jawab",
+     "Kapan selesai"
+    ],
+    "baris": 3
    },
    {
-    "id": "privasi",
-    "label": "Analisis masalah privasi",
-    "petunjuk": "Pilih satu formulir atau aplikasi. Data apa yang diminta dan untuk apa, mana yang berlebihan, hak apa yang bisa dipakai pemiliknya, dan satu dampak sosialnya. Samarkan nama.",
-    "min": 150
+    "id": "kasus_haki",
+    "label": "5. Siapa pemilik aplikasi, dan bagaimana yang tanpa ponsel?",
+    "petunjuk": "Bahas kepemilikan menurut materi HAKI, isi kesepakatan yang disarankan, dan jalan lain bagi anggota tanpa ponsel pintar.",
+    "min": 120,
+    "langkah": [
+     "Lihat slide HAKI tentang karya pesanan tanpa perjanjian.",
+     "Tandai hal yang perlu dipastikan kepada ahli."
+    ],
+    "contoh": "Kasus lain: poster pesanan tanpa perjanjian: sepakati tertulis siapa memegang hak dan boleh dipakai untuk apa."
    }
   ],
   "rps": {
@@ -394,7 +482,8 @@
     13
    ],
    "sifat": "utama"
-  }
+  },
+  "kasus": true
  },
  {
   "bab": 11,
@@ -519,34 +608,74 @@
   "pertanyaanKonsep": "Bagaimana kamu menilai sebuah tawaran teknologi baru tanpa ikut-ikutan?",
   "lembar": [
    {
-    "id": "saring",
-    "label": "Lima pertanyaan penyaring",
-    "petunjuk": "Terapkan pada satu tawaran nyata, lalu simpulkan: tanggapi sekarang, amati dengan syarat, atau tidak perlu.",
-    "min": 150
+    "id": "kasus_masalah",
+    "label": "1. Di mana masalahnya?",
+    "petunjuk": "Rumuskan masalah dari data oksigen dan cerita penjaga. Kapan bahaya mulai, dan kapan diketahui?",
+    "min": 120,
+    "langkah": [
+     "Bandingkan jam bahaya dengan jam pengecekan.",
+     "Jangan menyebut teknologi dulu."
+    ],
+    "contoh": "Kasus lain (gudang beras): \"Suhu naik pukul 12.00, baru diketahui saat gudang dibuka pukul 07.00 besoknya.\""
    },
    {
-    "id": "ai",
-    "label": "Cara memakai AI",
-    "petunjuk": "Ceritakan satu pemakaian AI: apa yang kamu serahkan, bagaimana memeriksanya, dan data apa yang tidak boleh masuk.",
-    "min": 100
+    "id": "kasus_teknologi",
+    "label": "2. Nilai teknologinya (Teknologi ¦ Perlu atau tidak ¦ Alasan)",
+    "petunjuk": "Nilai minimal empat: IoT, aplikasi atau pesan di ponsel, komputasi awan, AI atau big data, rantai blok.",
+    "min": 150,
+    "langkah": [
+     "Pakai lima pertanyaan penyaring.",
+     "Boleh menjawab \"belum perlu\"."
+    ],
+    "contoh": "Kasus lain: Rantai blok ¦ tidak ¦ hanya satu pemilik data, tidak ada pihak yang saling tak percaya.",
+    "kolom": [
+     "Teknologi",
+     "Perlu atau tidak",
+     "Alasan"
+    ],
+    "baris": 4
    },
    {
-    "id": "portofolio",
-    "label": "Baris portofolio",
-    "petunjuk": "Tulis minimal lima baris hasil kerjamu sepanjang mata kuliah, berisi angka beserta penyebutnya.",
-    "min": 150
+    "id": "kasus_solusi",
+    "label": "3. Rancangan solusi dari sensor sampai tindakan",
+    "petunjuk": "Tulis alurnya: apa diukur, dikirim lewat apa, batasnya berapa, siapa diberi tahu, apa yang dilakukan. Sebut bila memakai layanan awan dan bentuknya.",
+    "min": 200,
+    "langkah": [
+     "Perhatikan sinyal lemah dan ponsel sederhana.",
+     "Satu orang bertanggung jawab bertindak pukul 02.00."
+    ],
+    "contoh": "Kasus lain: sensor suhu → modul SMS → di atas 32 derajat → pesan ke penjaga → buka ventilasi."
    },
    {
-    "id": "mobile",
-    "label": "Aplikasi di ponsel",
-    "petunjuk": "Ambil satu pekerjaan yang dilakukan sambil berpindah. Pilih native, web, atau lintas platform beserta alasannya, dan sebut satu risiko serta pengendaliannya.",
-    "min": 100
+    "id": "kasus_risiko",
+    "label": "4. Apa yang terjadi bila sinyal atau listrik mati?",
+    "petunjuk": "Sebut dua risiko solusimu dan cadangan untuk masing-masing.",
+    "min": 100,
+    "langkah": [
+     "Pikirkan alarm di tempat, baterai, dan jadwal cek manual."
+    ],
+    "contoh": "Kasus lain: sinyal hilang → alarm bunyi di gudang tetap menyala."
+   },
+   {
+    "id": "kasus_uji",
+    "label": "5. Uji coba kecil dan tahap transformasi",
+    "petunjuk": "Rencana uji di satu petak: lama, biaya, ukuran berhasil. Solusimu berada di tahap digitisasi, digitalisasi, atau transformasi? Jelaskan.",
+    "min": 100,
+    "langkah": [
+     "Bandingkan biaya uji dengan kerugian satu kejadian."
+    ],
+    "contoh": "Kasus lain: uji 1 gudang selama sebulan; berhasil bila setiap kenaikan suhu diketahui kurang dari 15 menit."
    },
    {
     "id": "video",
-    "label": "Video analisis masalah",
-    "petunjuk": "Tempel tautan videomu, lalu tulis masalahnya, teknologi yang dibahas (AI, big data, IoT, mobile, atau awan), cara kerjanya, manfaat, risiko, dan kesimpulan.",
-    "min": 120
+    "label": "6. Video analisis masalah (tugas RPS)",
+    "petunjuk": "Tempel tautan videomu yang menjelaskan analisis kasus ini, lalu tulis satu kalimat kesimpulannya.",
+    "min": 30,
+    "langkah": [
+     "Durasi dan format mengikuti arahan dosen.",
+     "Pastikan tautan bisa dibuka dosen."
+    ],
+    "contoh": "Tautan video, diikuti satu kalimat: \"Masalah utamanya bahaya baru diketahui tiga jam kemudian.\""
    }
   ],
   "rps": {
@@ -554,7 +683,8 @@
     15
    ],
    "sifat": "utama"
-  }
+  },
+  "kasus": true
  },
  {
   "bab": 15,
@@ -566,28 +696,75 @@
   "pertanyaanKonsep": "Mengapa proses perlu diamati dan digambar dulu sebelum membuat aplikasi? Beri contoh dari lingkunganmu.",
   "lembar": [
    {
-    "id": "proses",
-    "label": "Proses yang sedang berjalan",
-    "petunjuk": "Pilih satu proses nyata. Tulis pemicunya, langkah berurutan beserta pelaku dan data yang dipakai, hasil akhirnya, dan dua kendala yang teramati. Samarkan nama.",
-    "min": 150
+    "id": "kasus_masalah",
+    "label": "1. Di mana masalahnya?",
+    "petunjuk": "Tulis pernyataan masalah yang terukur: apa yang terjadi, seberapa sering, di langkah mana. Sebut buktinya.",
+    "min": 120,
+    "langkah": [
+     "Buka semua bukti dulu.",
+     "Hitung dari catatan pengamatan, jangan memakai kata \"sering\".",
+     "Pisahkan gejala (keluhan) dari penyebab (langkah yang bermasalah)."
+    ],
+    "contoh": "Kasus lain (bengkel): \"Dari 18 motor masuk selama 2 hari, 4 tidak dicatat keluhannya saat diterima, sehingga mekanik harus menelepon ulang pemiliknya.\""
    },
    {
-    "id": "masalah",
-    "label": "Pengamatan dan pernyataan masalah",
-    "petunjuk": "Amati satu proses. Tulis apa yang dihitung, kapan diamati, temuannya, lalu satu kalimat pernyataan masalah.",
-    "min": 150
+    "id": "kasus_proses",
+    "label": "2. Petakan proses yang sedang berjalan (Langkah ¦ Pelaku ¦ Data atau alat ¦ Titik rawan)",
+    "petunjuk": "Isi minimal empat langkah, apa adanya.",
+    "min": 120,
+    "langkah": [
+     "Mulai dari pelanggan datang sampai cucian diambil.",
+     "Tulis pelaku dan data yang dipakai di tiap langkah.",
+     "Isi titik rawan hanya bila ada buktinya."
+    ],
+    "contoh": "Kasus lain (bengkel): Terima motor ¦ Kasir ¦ buku antrean ¦ keluhan tidak ditulis.",
+    "kolom": [
+     "Langkah",
+     "Pelaku",
+     "Data atau alat",
+     "Titik rawan"
+    ],
+    "baris": 4
    },
    {
-    "id": "kebutuhan",
-    "label": "Daftar kebutuhan",
-    "petunjuk": "Tiga kebutuhan fungsional dan dua non-fungsional, masing-masing bisa diuji.",
-    "min": 120
+    "id": "kasus_kebutuhan",
+    "label": "3. Kebutuhan sistem (Kebutuhan ¦ Fungsional atau non-fungsional ¦ Cara menguji)",
+    "petunjuk": "Minimal tiga kebutuhan yang menjawab titik rawan tadi.",
+    "min": 100,
+    "langkah": [
+     "Satu baris satu kebutuhan.",
+     "Kebutuhan harus bisa dijawab lulus atau tidak lulus saat diuji."
+    ],
+    "contoh": "Kasus lain (bengkel): Keluhan wajib diisi sebelum motor diterima ¦ Fungsional ¦ simpan tanpa keluhan harus ditolak.",
+    "kolom": [
+     "Kebutuhan",
+     "Jenis",
+     "Cara menguji"
+    ],
+    "baris": 3
    },
    {
-    "id": "gambar",
-    "label": "Penjelasan gambar",
-    "petunjuk": "Gambar flowchart dan DFD konteks di kertas, kumpulkan lewat LMS, lalu tulis di sini urutan langkahnya, entitas luar, dan aliran datanya.",
-    "min": 150
+    "id": "kasus_solusi",
+    "label": "4. Solusi: alur baru dan aliran datanya",
+    "petunjuk": "Tulis urutan flowchart alur baru (termasuk satu keputusan Ya/Tidak), lalu sebut entitas luar dan data yang keluar masuk (DFD konteks). Boleh disertai gambar di kertas lewat LMS.",
+    "min": 200,
+    "langkah": [
+     "Tulis: Mulai → langkah → keputusan (Ya/Tidak) → Selesai.",
+     "Untuk DFD konteks: satu proses, siapa di sekelilingnya, data apa yang mengalir.",
+     "Pikirkan cara paling sederhana dulu; tidak semua butuh aplikasi."
+    ],
+    "contoh": "Kasus lain (bengkel): Mulai → catat keluhan → \"suku cadang ada?\" Ya: kerjakan; Tidak: kabari pemilik → Selesai. Entitas: pemilik motor, pemasok."
+   },
+   {
+    "id": "kasus_periksa",
+    "label": "5. Bagaimana tahu solusimu berhasil?",
+    "petunjuk": "Sebut angka yang dibandingkan sebelum dan sesudah, lama uji coba, dan satu risiko dari solusimu.",
+    "min": 80,
+    "langkah": [
+     "Pakai angka yang sama dengan jawaban nomor 1.",
+     "Tentukan kapan diperiksa dan oleh siapa."
+    ],
+    "contoh": "Kasus lain (bengkel): motor tanpa catatan keluhan turun dari 4 menjadi paling banyak 1 per 2 hari, diperiksa seminggu."
    }
   ],
   "rps": {
@@ -595,7 +772,8 @@
     11
    ],
    "sifat": "utama"
-  }
+  },
+  "kasus": true
  },
  {
   "bab": 16,
@@ -607,22 +785,72 @@
   "pertanyaanKonsep": "Mengapa satu metode pengembangan tidak cocok untuk semua keadaan? Jelaskan dengan dua contoh.",
   "lembar": [
    {
-    "id": "kasus",
-    "label": "Kasus dan pilihan metode",
-    "petunjuk": "Kasus yang dipilih kelompokmu, masalah pengguna beserta buktinya, informasi yang dibutuhkan, metode yang dipilih, dan dua alasan.",
-    "min": 120
+    "id": "kasus_masalah",
+    "label": "1. Masalah pengguna yang sebenarnya",
+    "petunjuk": "Tulis dua masalah terukur dari bukti, dan siapa yang mengalaminya.",
+    "min": 120,
+    "langkah": [
+     "Bedakan keinginan (\"mau aplikasi\") dari masalah.",
+     "Pakai angka dari pengamatan."
+    ],
+    "contoh": "Kasus lain (perpustakaan masjid): \"3 dari 20 buku dipinjam tanpa tercatat, sehingga pengurus tidak tahu siapa yang membawa.\""
    },
    {
-    "id": "rencana",
-    "label": "Rencana tahap atau sprint",
-    "petunjuk": "Dua sprint pertama atau tahap yang akan dikerjakan, hasil tiap tahap, dan cara mengujinya.",
-    "min": 150
+    "id": "kasus_keadaan",
+    "label": "2. Keadaan kasus (Pertanyaan ¦ Keadaan di kasus ¦ Buktinya)",
+    "petunjuk": "Nilai: kejelasan kebutuhan, seberapa sering berubah, akses ke pengguna, dan risiko bila salah.",
+    "min": 120,
+    "langkah": [
+     "Satu baris untuk tiap pertanyaan.",
+     "Tunjuk bukti yang kamu buka."
+    ],
+    "contoh": "Kasus lain: Kebutuhan jelas? ¦ Belum, pengurus beda pendapat ¦ catatan rapat.",
+    "kolom": [
+     "Pertanyaan",
+     "Keadaan di kasus",
+     "Buktinya"
+    ],
+    "baris": 4
    },
    {
-    "id": "peran",
-    "label": "Bagianmu di kelompok",
-    "petunjuk": "Apa yang kamu kerjakan sendiri, apa yang masih dugaan, dan apa yang akan diperbaiki.",
-    "min": 80
+    "id": "kasus_metode",
+    "label": "3. Metode yang dipilih dan alasannya",
+    "petunjuk": "Pilih waterfall, prototipe, atau agile (boleh gabungan). Beri dua alasan dari keadaan kasus, dan jelaskan mengapa satu metode lain kurang cocok.",
+    "min": 150,
+    "langkah": [
+     "Hubungkan alasan dengan jawaban nomor 2.",
+     "Sebut risiko metode pilihanmu."
+    ],
+    "contoh": "Kasus lain: \"Prototipe, karena pengurus belum bisa membayangkan bentuknya. Waterfall kurang cocok karena kebutuhan belum bisa dikunci di awal.\""
+   },
+   {
+    "id": "kasus_rencana",
+    "label": "4. Rencana tahap atau sprint (Tahap ¦ Yang dikerjakan ¦ Hasilnya ¦ Cara diuji)",
+    "petunjuk": "Rencana tiga bulan, minimal tiga baris.",
+    "min": 150,
+    "langkah": [
+     "Perhatikan sinyal lemah dan kader yang belum terbiasa.",
+     "Setiap tahap punya hasil yang bisa dilihat pengguna."
+    ],
+    "contoh": "Kasus lain: Minggu 1-2 ¦ contoh kartu pinjam ¦ gambar layar ¦ dicoba 2 pengurus.",
+    "kolom": [
+     "Tahap",
+     "Yang dikerjakan",
+     "Hasilnya",
+     "Cara diuji"
+    ],
+    "baris": 3
+   },
+   {
+    "id": "kasus_peran",
+    "label": "5. Solusi lima komponen dan bagianmu",
+    "petunjuk": "Sebut manusia, perangkat, perangkat lunak, data, dan proses pada solusimu; bagaimana data anak dijaga; apa bagianmu di kelompok; dan apa yang masih dugaan.",
+    "min": 150,
+    "langkah": [
+     "Tidak harus aplikasi untuk semua langkah.",
+     "Tuliskan satu hal yang akan kalian tanyakan lagi ke pengguna."
+    ],
+    "contoh": "Kasus lain: Manusia: pengurus piket; data: nama peminjam dan tanggal; dugaan: semua peminjam punya nomor pesan."
    }
   ],
   "rps": {
@@ -630,6 +858,7 @@
     12
    ],
    "sifat": "utama"
-  }
+  },
+  "kasus": true
  }
 ]

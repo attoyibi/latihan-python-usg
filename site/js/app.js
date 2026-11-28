@@ -4,6 +4,7 @@ import * as Kemajuan from "./kemajuan.js";
 import * as Anticopas from "./anticopas.js";
 import * as Rekam from "./rekam.js";
 import { laporanCard, kolomUntuk } from "./laporan.js";
+import { kasusEl } from "./kasus.js";
 import * as Konsep from "./konsep.js";
 import * as Sesi from "./sesi.js";
 import { klasifikasiGalat } from "./galat.js";
@@ -380,7 +381,9 @@ function rujukanBox(list) {
 // ---------- Tantangan konsep (tanpa kode) ----------
 
 function konsepCard(m, ch) {
-  if (!ch) return h("section", { class: "card soal" }, h("h3", {}, "Tantangan konsep"), h("p", { class: "muted" }, "Tantangan untuk bab ini belum disiapkan."));
+  // Mata kuliah teori: tantangan ini dikerjakan peserta sebelum kelas.
+  const judulKartu = COURSE.presentasi ? "Sebelum kelas" : "Tantangan konsep";
+  if (!ch) return h("section", { class: "card soal" }, h("h3", {}, judulKartu), h("p", { class: "muted" }, "Tantangan untuk bab ini belum disiapkan."));
   const butir = ch.butir;
   const mulai = Date.now();
   const draf = store.get(key("konsepDraf", m.bab), []);
@@ -458,8 +461,8 @@ function konsepCard(m, ch) {
 
   const kartu = h(
     "section",
-    { class: "card soal", "aria-label": "Tantangan konsep" },
-    h("h3", {}, "Tantangan konsep: " + ch.judul),
+    { class: "card soal", "aria-label": judulKartu },
+    h("h3", {}, judulKartu + ": " + ch.judul),
     ch.soal.map((p) => h("p", {}, p)),
     rujukanBox(ch.rujukan),
     ...items.map((x) => x.el),
@@ -806,6 +809,14 @@ async function renderBab(n) {
   const isi = m.jenis === "kode" ? challengeCard(m, ch) : m.jenis === "konsep" ? konsepCard(m, ch) : tugasCard(m);
   const cols = teori ? isi : h("div", { class: "cols" }, vc, isi);
   const profilLap = Auth.getProfile() || { nama: "(tanpa akun)", nim: "-", kelas: "-" };
+  let kasus = null;
+  if (m.kasus) {
+    try {
+      kasus = await loadJson("data/kuliah/" + COURSE.id + "/kasus/bab-" + String(m.bab).padStart(2, "0") + ".json");
+    } catch (e) {
+      kasus = null;
+    }
+  }
   const laporan = laporanCard({
     store,
     kunci: key("laporan", m.bab),
@@ -815,6 +826,7 @@ async function renderBab(n) {
     pertanyaan: m.pertanyaanKonsep,
     kolom: kolomUntuk(m),
     lembarKerja: teori,
+    pengantar: kasus ? kasusEl(kasus, teori ? "#k/" + COURSE.id + "/presentasi/bab-" + m.bab : "") : null,
     profil: profilLap,
     instruktur: () => !!Auth.getProfile() && Auth.getProfile().peran === "instruktur",
     simpanKeServer: (baris) => Sinkron.laporan(COURSE.id, m.bab, baris),

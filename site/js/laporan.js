@@ -22,6 +22,8 @@ export const KOLOM = [
 export function kolomUntuk(materi) {
   const lembar = materi && materi.lembar;
   if (!Array.isArray(lembar) || !lembar.length) return KOLOM;
+  // Bab berkasus: lembar kerjanya hanya pertanyaan analisis kasus itu.
+  if (materi.kasus) return lembar;
   const umum = Object.fromEntries(KOLOM.map((k) => [k.id, k]));
   return [
     Object.assign({}, umum.tujuan, { petunjuk: "Setelah membaca bab ini, apa yang ingin kamu pahami lebih dalam di kelas? Tulis dengan kalimatmu sendiri." }),
@@ -31,6 +33,26 @@ export function kolomUntuk(materi) {
     umum.kesimpulan,
   ];
 }
+
+// Isian tabel disimpan sebagai teks biasa supaya tetap terbaca di PDF dan dashboard dosen.
+export const BARIS_MAKS = 8;
+export const tabelKeTeks = (baris) =>
+  baris
+    .map((r) => r.map((x) => String(x).replace(/[\r\n¦]+/g, " ").trim()))
+    .filter((r) => r.some(Boolean))
+    .map((r) => r.join(" ¦ "))
+    .join("\n");
+export const teksKeTabel = (teks, lebar, minimal) => {
+  const baris = String(teks || "")
+    .split("\n")
+    .filter((x) => x.trim())
+    .map((x) => {
+      const sel = x.split("¦").map((y) => y.trim());
+      return Array.from({ length: lebar }, (_, i) => sel[i] || "");
+    });
+  while (baris.length < minimal) baris.push(Array(lebar).fill(""));
+  return baris;
+};
 
 export const kodeVerifikasiBaru = () => {
   const b = new Uint8Array(8);
@@ -97,34 +119,97 @@ export function laporanCard(c) {
     timerSimpan = setTimeout(simpan, 1500);
   };
 
+  const hitungTeks = (n, min) => n + " karakter" + (n >= min ? " (cukup)" : " (disarankan minimal " + min + ")");
+  // Hitung huruf yang benar-benar diketik (bukan dimasukkan sekaligus) dan waktu menulis aktif.
+  const pasangKetik = (area, id) =>
+    area.addEventListener("beforeinput", (e) => {
+      if (e.inputType === "insertText" && e.data) lap.ketikan[id] = (lap.ketikan[id] || 0) + e.data.length;
+      else if (e.inputType === "insertLineBreak" || e.inputType === "insertParagraph") lap.ketikan[id] = (lap.ketikan[id] || 0) + 1;
+    });
+  const catatIsi = (id, nilai) => {
+    const sekarang = Date.now();
+    if (terakhirKetik) lap.durasi += Math.min(20, (sekarang - terakhirKetik) / 1000);
+    terakhirKetik = sekarang;
+    lap.jawaban[id] = nilai;
+    jadwalSimpan();
+  };
+  const simpanSekarang = () => {
+    clearTimeout(timerSimpan);
+    simpan();
+  };
+  const bantuan = (k) => [
+    k.langkah ? h("details", { class: "lap-cara" }, h("summary", {}, "Cara mengerjakan"), h("ol", {}, k.langkah.map((x) => h("li", {}, x)))) : null,
+    k.contoh ? h("details", { class: "lap-cara" }, h("summary", {}, "Lihat contoh dari kasus lain"), h("p", {}, k.contoh)) : null,
+  ];
+
+  const pengatur = []; // fungsi untuk menampilkan ulang isi tiap kolom (saat dipulihkan dari server)
   const medan = kolom.map((k) => {
-    const area = h("textarea", { class: "input lap-area", id: "lap-" + k.id, rows: "4", "aria-describedby": "lap-bantu-" + k.id, autocomplete: "off", spellcheck: "true" });
-    area.value = lap.jawaban[k.id] || "";
     const hitung = h("span", { class: "lap-hitung muted", id: "lap-hitung-" + k.id });
     const perbarui = () => {
-      const n = area.value.trim().length;
-      hitung.textContent = n + " karakter" + (n >= k.min ? " (cukup)" : " (disarankan minimal " + k.min + ")");
+      const n = String(lap.jawaban[k.id] || "").trim().length;
+      hitung.textContent = hitungTeks(n, k.min);
       hitung.classList.toggle("cukup", n >= k.min);
     };
-    // Hitung huruf yang benar-benar diketik (bukan dimasukkan sekaligus) dan waktu menulis aktif.
-    area.addEventListener("beforeinput", (e) => {
-      if (e.inputType === "insertText" && e.data) lap.ketikan[k.id] = (lap.ketikan[k.id] || 0) + e.data.length;
-      else if (e.inputType === "insertLineBreak" || e.inputType === "insertParagraph") lap.ketikan[k.id] = (lap.ketikan[k.id] || 0) + 1;
-    });
-    area.addEventListener("input", () => {
-      const sekarang = Date.now();
-      if (terakhirKetik) lap.durasi += Math.min(20, (sekarang - terakhirKetik) / 1000);
-      terakhirKetik = sekarang;
-      lap.jawaban[k.id] = area.value;
+    const petunjuk = k.petunjuk ? h("p", { class: "muted lap-bantu", id: "lap-bantu-" + k.id }, k.petunjuk) : null;
+
+    // Isian berbentuk tabel: tiap sel kotak sendiri, disimpan sebagai teks "sel ¦ sel" per baris.
+    if (k.kolom) {
+      const badan = h("div", { class: "lap-tabel" });
+      const sel = () => [...badan.querySelectorAll(".lap-baris")].map((b) => [...b.querySelectorAll("textarea")].map((a) => a.value));
+      const tambahBaris = (isi) => {
+        const nomor = badan.children.length + 1;
+        badan.append(
+          h(
+            "div",
+            { class: "lap-baris", role: "group", "aria-label": "Baris " + nomor },
+            h("b", { "aria-hidden": "true" }, String(nomor)),
+            k.kolom.map((nama, j) => {
+              const a = h("textarea", { class: "input", rows: "2", autocomplete: "off", spellcheck: "true", "aria-label": nama + ", baris " + nomor });
+              a.value = isi[j] || "";
+              pasangKetik(a, k.id);
+              a.addEventListener("input", () => {
+                catatIsi(k.id, tabelKeTeks(sel()));
+                perbarui();
+              });
+              a.addEventListener("blur", simpanSekarang);
+              return h("label", {}, h("span", {}, nama), a);
+            })
+          )
+        );
+      };
+      const tambah = h("button", { type: "button", class: "btn btn-sm" }, "Tambah baris");
+      const isiTabel = () => {
+        badan.replaceChildren();
+        teksKeTabel(lap.jawaban[k.id], k.kolom.length, k.baris || 2).forEach(tambahBaris);
+        tambah.disabled = badan.children.length >= BARIS_MAKS;
+      };
+      tambah.addEventListener("click", () => {
+        if (badan.children.length < BARIS_MAKS) tambahBaris([]);
+        tambah.disabled = badan.children.length >= BARIS_MAKS;
+      });
+      isiTabel();
       perbarui();
-      jadwalSimpan();
+      pengatur.push(() => {
+        if (!badan.contains(document.activeElement)) isiTabel();
+        perbarui();
+      });
+      return h("div", { class: "field lap-kolom", role: "group", "aria-label": k.label }, h("p", { class: "lap-judul" }, k.label), petunjuk, bantuan(k), badan, tambah, hitung);
+    }
+
+    const area = h("textarea", { class: "input lap-area", id: "lap-" + k.id, rows: "4", "aria-describedby": "lap-bantu-" + k.id, autocomplete: "off", spellcheck: "true" });
+    area.value = lap.jawaban[k.id] || "";
+    pasangKetik(area, k.id);
+    area.addEventListener("input", () => {
+      catatIsi(k.id, area.value);
+      perbarui();
     });
-    area.addEventListener("blur", () => {
-      clearTimeout(timerSimpan);
-      simpan();
-    });
+    area.addEventListener("blur", simpanSekarang);
     perbarui();
-    return h("div", { class: "field lap-kolom" }, h("label", { for: "lap-" + k.id }, k.label), k.petunjuk ? h("p", { class: "muted lap-bantu", id: "lap-bantu-" + k.id }, k.petunjuk) : null, area, hitung);
+    pengatur.push(() => {
+      if (document.activeElement !== area) area.value = lap.jawaban[k.id] || "";
+      perbarui();
+    });
+    return h("div", { class: "field lap-kolom" }, h("label", { for: "lap-" + k.id }, k.label), petunjuk, bantuan(k), area, hitung);
   });
 
   const unduh = h("button", { type: "button", class: "btn btn-primary" }, "Ekspor PDF");
@@ -156,8 +241,9 @@ export function laporanCard(c) {
   const kartu = h(
     "section",
     { class: "card bab-laporan", "aria-label": lembarKerja ? "Lembar kerja" : "Laporan praktikum" },
-    h("h3", {}, lembarKerja ? "Lembar kerja sebelum kelas" : "Laporan praktikum"),
-    h("p", { class: "muted" }, lembarKerja ? "Isi sebelum kelas dengan contoh dari sekitarmu. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis dan bisa diekspor ke PDF kapan saja." : "Laporan selalu terbuka dan bisa diekspor kapan saja, walaupun tantangannya belum lulus atau kodenya masih gagal. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis."),
+    h("h3", {}, lembarKerja ? "Lembar kerja" : "Laporan praktikum"),
+    h("p", { class: "muted" }, lembarKerja ? "Diskusikan dan kerjakan saat kelas atau sesudahnya, memakai materi hari ini. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis dan bisa diekspor ke PDF kapan saja." : "Laporan selalu terbuka dan bisa diekspor kapan saja, walaupun tantangannya belum lulus atau kodenya masih gagal. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis."),
+    c.pengantar || null,
     ...medan,
     h("div", { class: "actions" }, unduh, status),
     pesan
@@ -175,16 +261,7 @@ export function laporanCard(c) {
   kartu.terapkanServer = (baris) => {
     lap = Object.assign(laporanKosong(), gabungkan(lap, baris));
     c.store.set(c.kunci, lap);
-    kolom.forEach((k) => {
-      const a = kartu.querySelector("#lap-" + k.id);
-      if (a && document.activeElement !== a) {
-        a.value = lap.jawaban[k.id] || "";
-        a.dispatchEvent(new Event("change"));
-        const n = a.value.trim().length;
-        const hi = kartu.querySelector("#lap-hitung-" + k.id);
-        if (hi) hi.textContent = n + " karakter" + (n >= k.min ? " (cukup)" : " (disarankan minimal " + k.min + ")");
-      }
-    });
+    pengatur.forEach((f) => f());
   };
   return kartu;
 }

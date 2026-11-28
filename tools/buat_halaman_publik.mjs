@@ -164,7 +164,7 @@ ${daftar}
 <h2>Cara belajarnya</h2>
 <ul class="plain">
 ${(teori
-  ? ["Pelajari materi bergambar tiap bab: cerita, diagram, dan latihan singkat.", "Tiap bab punya soal pilihan yang diperiksa otomatis dan lembar kerja untuk diisi sebelum kelas.", "Kerjakan dengan urutan bebas; progresmu tersimpan dan lembar kerja bisa dijadikan PDF."]
+  ? ["Pelajari materi bergambar tiap bab: cerita, diagram, dan latihan singkat.", "Tiap bab punya soal pilihan yang diperiksa otomatis dan lembar kerja untuk didiskusikan saat atau sesudah kelas.", "Kerjakan dengan urutan bebas; progresmu tersimpan dan lembar kerja bisa dijadikan PDF."]
   : ["Tulis kode " + bhs + " langsung di browser, tanpa instal apa pun, dan lihat hasilnya saat itu juga.", "Tiap bab punya tantangan koding yang diperiksa otomatis, dan sebagian bab punya praktik dua bagian.", "Kerjakan dengan urutan bebas; progresmu tersimpan dan bisa dijadikan laporan PDF."]
 ).map((s) => `<li>${esc(s)}</li>`).join("\n")}
 </ul>

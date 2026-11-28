@@ -36,6 +36,10 @@ jobs:
         run: node tools/uji_laporan.mjs
       - name: Uji tantangan konsep (penilaian pilihan, urutan, seret, relasi)
         run: node tools/uji_konsep.mjs
+      - name: Uji materi bergambar dan simulasi
+        run: node tools/uji_presentasi.mjs
+      - name: Uji kasus lembar kerja
+        run: node tools/uji_kasus.mjs
       - name: Uji penilaian laporan dengan rubrik
         run: node tools/uji_penilaian.mjs
       - name: Uji kehadiran dan keaktifan (jadwal, siap sebelum kelas, aktivitas, skor)

@@ -1,0 +1,102 @@
+{
+ "bab": 15,
+ "judul": "Laundry Bersih Kilat: cucian siapa ini?",
+ "cerita": [
+  "Kamu diminta membantu Bu Sari, pemilik laundry dengan dua pegawai. Sebulan terakhir pelanggan mengeluh: cucian tertukar, ada yang kurang, dan selesai tidak sesuai janji.",
+  "Bu Sari berkata, \"Buatkan saja aplikasi.\" Sebelum menyetujui apa pun, kamu harus tahu di mana masalahnya."
+ ],
+ "tugas": "temukan masalahnya dari bukti, petakan proses yang berjalan, lalu usulkan rancangan perbaikan.",
+ "bukti": [
+  {
+   "judul": "Catatan pengamatan 2 hari",
+   "jenis": "tabel",
+   "kepala": [
+    "Hari",
+    "Cucian masuk",
+    "Tanpa label",
+    "Tertukar atau kurang",
+    "Lewat janji"
+   ],
+   "baris": [
+    [
+     "Senin",
+     "26",
+     "7",
+     "3",
+     "5"
+    ],
+    [
+     "Selasa",
+     "22",
+     "5",
+     "2",
+     "4"
+    ]
+   ]
+  },
+  {
+   "judul": "Keluhan pelanggan",
+   "jenis": "pesan",
+   "pesan": [
+    [
+     "Bu Wati",
+     "Mbak, kemeja anak saya tidak ada. Yang ada malah kaus orang lain."
+    ],
+    [
+     "Pak Danu",
+     "Janjinya jam 4 sore, saya datang jam 5 belum disetrika."
+    ],
+    [
+     "Mbak Lia",
+     "Berat cucian saya di nota beda dengan yang dibilang kemarin."
+    ]
+   ]
+  },
+  {
+   "judul": "Wawancara pegawai",
+   "jenis": "pesan",
+   "pesan": [
+    [
+     "Kasir (Rina)",
+     "Kalau ramai, nota saya tulis belakangan. Nama saja, kadang tanpa nomor HP."
+    ],
+    [
+     "Bagian cuci (Anto)",
+     "Label kertas sering lepas saat dicuci. Saya kira-kira dari warnanya."
+    ],
+    [
+     "Bagian cuci (Anto)",
+     "Saya tidak tahu mana yang dijanjikan selesai hari ini."
+    ]
+   ]
+  },
+  {
+   "judul": "Contoh nota sekarang",
+   "jenis": "layar",
+   "kepala": "NOTA — Laundry Bersih Kilat",
+   "isi": [
+    "Nama: Wati",
+    "Berat: 3 kg (ditulis tangan)",
+    "Selesai: besok",
+    "Nomor nota: (kosong)",
+    "Rincian pakaian: (tidak ada)"
+   ]
+  },
+  {
+   "judul": "Cara kerja sekarang",
+   "jenis": "catatan",
+   "isi": [
+    "Pelanggan datang, kasir menimbang dan menulis nota.",
+    "Cucian ditaruh di keranjang bersama; label kertas dijepit.",
+    "Pegawai mencuci, mengeringkan, menyetrika, lalu menumpuk di rak.",
+    "Pelanggan datang, kasir mencari cucian di rak berdasarkan ingatan dan nama."
+   ]
+  }
+ ],
+ "dinilai": [
+  "Pernyataan masalah memakai angka dari bukti.",
+  "Peta proses menunjukkan titik rawan yang sesuai bukti.",
+  "Kebutuhan bisa diuji.",
+  "Alur baru lengkap dan menjawab penyebab, bukan hanya gejala."
+ ]
+}

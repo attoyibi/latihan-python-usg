@@ -52,6 +52,12 @@ Kode ada di `site/js/presentasi/lab.js`: tiap simulasi punya `awal()`, `aksi(kea
 (ringkasan untuk PDF). Tombol memakai `data-a` dan `data-v`. Berkas itu tidak boleh memakai `import`, karena isinya disisipkan
 ke unduhan offline supaya simulasi tetap bisa dimainkan. Contoh dan angka di dalamnya rekaan.
 
+## Lembar kerja berkasus
+
+Bab dengan `"kasus": true` di `materi.json` menampilkan kasus (`kasus/bab-NN.json`: judul, cerita[], tugas, bukti[], dinilai[])
+di atas lembar kerja. Pertanyaannya ada di `lembar`; isian berbentuk tabel memakai `kolom[]` dan `baris`. Periksa dengan
+`node tools/uji_kasus.mjs`.
+
 ## Memeriksa
 
 ```powershell

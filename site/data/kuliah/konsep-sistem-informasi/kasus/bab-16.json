@@ -1,0 +1,87 @@
+{
+ "bab": 16,
+ "judul": "Posyandu Melati: data penimbangan yang tercecer",
+ "cerita": [
+  "Posyandu Melati menimbang sekitar 60 balita tiap bulan. Kader mencatat di buku, lalu menyalin ulang untuk laporan ke puskesmas. Orang tua sering lupa jadwal.",
+  "Kelompokmu (3-4 orang) diberi waktu tiga bulan untuk membantu. Para kader belum sepakat tentang bentuk bantuan yang diinginkan."
+ ],
+ "tugas": "gali masalah pengguna, pilih metode pengembangan yang sesuai keadaannya, lalu rencanakan tahapnya.",
+ "bukti": [
+  {
+   "judul": "Rapat kader",
+   "jenis": "pesan",
+   "pesan": [
+    [
+     "Bu Yati",
+     "Saya mau yang bisa langsung dipakai di meja timbang."
+    ],
+    [
+     "Bu Nur",
+     "Yang penting laporan puskesmas jadi otomatis."
+    ],
+    [
+     "Bu Tini",
+     "Saya belum bisa membayangkan. Kalau ada contohnya, baru bisa komentar."
+    ]
+   ]
+  },
+  {
+   "judul": "Pengamatan satu hari posyandu",
+   "jenis": "tabel",
+   "kepala": [
+    "Yang dihitung",
+    "Hasil"
+   ],
+   "baris": [
+    [
+     "Balita hadir",
+     "47 dari 60"
+    ],
+    [
+     "Data disalin ulang",
+     "47 baris, 70 menit"
+    ],
+    [
+     "Salah salin ditemukan",
+     "5 baris"
+    ],
+    [
+     "Orang tua lupa jadwal (ditanya)",
+     "9 dari 13 yang tidak hadir"
+    ]
+   ]
+  },
+  {
+   "judul": "Keadaan pengguna",
+   "jenis": "catatan",
+   "isi": [
+    "Lima kader; dua belum terbiasa memakai ponsel pintar.",
+    "Sinyal di balai warga lemah.",
+    "Kader hanya berkumpul dua kali sebulan."
+   ]
+  },
+  {
+   "judul": "Riwayat perubahan",
+   "jenis": "catatan",
+   "isi": [
+    "Bulan lalu puskesmas menambah satu kolom laporan.",
+    "Format laporan disebut akan ditinjau lagi tahun ini."
+   ]
+  },
+  {
+   "judul": "Pesan dari puskesmas",
+   "jenis": "layar",
+   "kepala": "Bidan Rahma",
+   "isi": [
+    "Data balita adalah data anak. Mohon dijaga, jangan disimpan di grup pesan.",
+    "Laporan diterima paling lambat tanggal 25."
+   ]
+  }
+ ],
+ "dinilai": [
+  "Masalah pengguna didukung bukti.",
+  "Pilihan metode berasal dari keadaan kasus.",
+  "Rencana punya hasil yang bisa diperiksa di tiap tahap.",
+  "Jujur memisahkan yang sudah diketahui dan yang masih dugaan."
+ ]
+}

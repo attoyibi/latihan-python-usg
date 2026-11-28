@@ -1,0 +1,99 @@
+{
+ "bab": 14,
+ "judul": "Tambak Pak Rahmat: udang mati menjelang subuh",
+ "cerita": [
+  "Pak Rahmat mengelola tiga petak tambak udang. Dua kali dalam tiga bulan udang mati massal dini hari karena oksigen air turun.",
+  "Seorang penjual menawarkan \"paket pintar\" berisi AI dan rantai blok seharga Rp80 juta. Pak Rahmat bertanya kepadamu."
+ ],
+ "tugas": "tentukan masalahnya, nilai teknologi mana yang benar-benar menolong, lalu rancang solusi yang bisa dicoba kecil dulu.",
+ "bukti": [
+  {
+   "judul": "Catatan oksigen (alat pinjaman, 1 malam)",
+   "jenis": "tabel",
+   "kepala": [
+    "Jam",
+    "Oksigen petak 1 (mg/L)",
+    "Keadaan"
+   ],
+   "baris": [
+    [
+     "21.00",
+     "5,8",
+     "aman"
+    ],
+    [
+     "00.00",
+     "4,6",
+     "mulai turun"
+    ],
+    [
+     "02.00",
+     "3,4",
+     "berbahaya"
+    ],
+    [
+     "04.00",
+     "2,7",
+     "udang naik ke permukaan"
+    ],
+    [
+     "05.00",
+     "—",
+     "baru dicek penjaga"
+    ]
+   ]
+  },
+  {
+   "judul": "Cerita penjaga tambak",
+   "jenis": "pesan",
+   "pesan": [
+    [
+     "Penjaga",
+     "Saya cek jam sepuluh malam dan jam lima pagi. Di antaranya tidur."
+    ],
+    [
+     "Penjaga",
+     "Kincir air dinyalakan kalau sudah kelihatan udangnya naik."
+    ],
+    [
+     "Pak Rahmat",
+     "Catatan panen di buku, tahun lalu bukunya basah."
+    ]
+   ]
+  },
+  {
+   "judul": "Keadaan lapangan",
+   "jenis": "catatan",
+   "isi": [
+    "Sinyal ponsel lemah dan sering hilang saat hujan.",
+    "Listrik padam rata-rata dua kali sebulan.",
+    "Penjaga memakai ponsel sederhana yang bisa menerima SMS dan telepon."
+   ]
+  },
+  {
+   "judul": "Brosur penjual",
+   "jenis": "layar",
+   "kepala": "PAKET TAMBAK PINTAR — Rp80.000.000",
+   "isi": [
+    "AI meramal panen",
+    "Rantai blok untuk data tambak",
+    "Dasbor awan, wajib internet cepat",
+    "Angka akurasi: \"hingga 99%\" (tanpa penjelasan)"
+   ]
+  },
+  {
+   "judul": "Angka usaha",
+   "jenis": "catatan",
+   "isi": [
+    "Satu kejadian mati massal merugikan sekitar Rp35 juta.",
+    "Sensor oksigen sederhana dan modul SMS diperkirakan Rp4 juta per petak (angka rekaan)."
+   ]
+  }
+ ],
+ "dinilai": [
+  "Masalah dirumuskan dari data, bukan dari brosur.",
+  "Tiap teknologi dinilai cocok atau tidak dengan alasan.",
+  "Rancangan tetap bekerja saat sinyal atau listrik bermasalah.",
+  "Ada uji coba kecil dengan ukuran berhasil."
+ ]
+}
