@@ -211,6 +211,21 @@ export async function renderTabNilai({ main, kepala, kuliah }) {
     await segarkan(['ok', `Pilihan diterapkan ke ${sasaran.length} peserta.`]);
   }
 
+  // Pratinjau persis seperti halaman peserta, memakai pilihan yang sedang berlaku (atau yang sedang diisi). Tidak menyimpan.
+  function bukaPratinjau(b, dosen) {
+    const t = susunTampil({ exam, sesi: b.sesi, ai: b.n?.ai || {}, dosen });
+    if (!t) throw new Error('Isi skor semua soal dulu.');
+    const keadaan = b.terlihat ? 'sedang terlihat oleh peserta' : 'belum terlihat oleh peserta';
+    const dlg = document.createElement('dialog');
+    dlg.className = 'uj-dlg uj-dlg-lebar';
+    dlg.innerHTML = html`<div class="dialog-body uj"><div class="row between"><strong>Pratinjau: yang dilihat ${b.nama}</strong><button class="btn btn-sm" type="button">Tutup</button></div><p class="small muted">Hanya pratinjau, tidak ada yang disimpan atau dikirim. Saat ini ${keadaan}.</p>${htmlHasil(t)}</div>`.s;
+    dlg.querySelector('button').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('close', () => dlg.remove());
+    document.body.append(dlg);
+    dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+
   function dialogCatatan(b) {
     const otomatis = pesanOtomatis(b.hitung, b.opsi.pakai);
     const dlg = document.createElement('dialog');
@@ -218,9 +233,11 @@ export async function renderTabNilai({ main, kepala, kuliah }) {
     dlg.innerHTML = html`<div class="dialog-body uj"><strong>Catatan untuk ${b.nama} · nilai dibagikan ${b.dibagi}</strong>
       <p class="small muted">Dibaca peserta. Bawaannya disusun otomatis dari nilai per soal; ubah sesukamu.${b.terlihat ? ' Peserta ini sedang melihat hasilnya, jadi perubahan langsung terlihat.' : ''}</p>
       <textarea rows="12" data-teks style="width:100%">${b.n?.dosen?.pesan || otomatis}</textarea>
-      <div class="row"><button class="btn btn-primary" type="button" data-ok>Simpan catatan</button><button class="btn" type="button" data-oto>Pakai catatan otomatis</button><button class="btn btn-ghost" type="button" data-batal>Batal</button></div></div>`.s;
+      <div class="row"><button class="btn btn-primary" type="button" data-ok>Simpan catatan</button><button class="btn" type="button" data-lihat>Pratinjau</button><button class="btn" type="button" data-oto>Pakai catatan otomatis</button><button class="btn btn-ghost" type="button" data-batal>Batal</button></div></div>`.s;
     const teks = dlg.querySelector('[data-teks]');
     dlg.querySelector('[data-oto]').addEventListener('click', () => { teks.value = otomatis; });
+    // Pratinjau memakai teks yang sedang diketik, sebelum disimpan.
+    dlg.querySelector('[data-lihat]').addEventListener('click', () => kerjakan(null, async () => bukaPratinjau(b, { ...(b.n?.dosen || {}), pesan: teks.value.trim() })));
     dlg.querySelector('[data-batal]').addEventListener('click', () => dlg.close());
     dlg.querySelector('[data-ok]').addEventListener('click', () => {
       const isiCatatan = teks.value.trim();
@@ -300,7 +317,7 @@ export async function renderTabNilai({ main, kepala, kuliah }) {
         <td>${b.status === 'belum' ? '–' : html`<strong class="uj-bagi">${b.dibagi ?? '–'}</strong><select data-pakai="${b.uid}" aria-label="Nilai yang dibagikan untuk ${b.nama}">${Object.entries(PILIHAN_BAGI).map(([k, v]) => html`<option value="${k}" ${b.opsi.pakai === k ? 'selected' : ''}>${v}</option>`)}</select>`}</td>
         <td><span class="badge ${c}">${l}</span>${ditunda ? html` <span class="badge warn">ditunda</span>` : ''}<span class="uj-identitas">${b.terlihat ? `terlihat peserta, ${b.dibaca ? 'sudah dibuka' : 'belum dibuka'}` : 'belum terlihat peserta'}</span></td><td class="small">${b.tanda.join(', ')}${b.opsi.tanda && b.tanda.length ? html` <span class="badge info">ikut dibagikan</span>` : ''}</td></tr>
         <tr class="uj-baris-catatan"><td colspan="7">${catatan && ingat.catatan ? html`<div class="uj-catatan"><span class="uj-catatan-judul">Catatan yang dibaca peserta <span class="badge ${diubah ? 'info' : ''}">${diubah ? 'sudah Anda ubah' : 'otomatis'}</span></span><p>${catatan}</p></div>` : ''}
-          <div class="uj-aksi">${b.status === 'belum' ? '' : html`<button class="btn btn-sm" type="button" data-catatan="${b.uid}">Ubah catatan</button>`}<button class="btn btn-sm" type="button" data-periksa="${b.uid}">Periksa</button><button class="btn btn-sm btn-ghost" type="button" data-tunda="${b.uid}">${ditunda ? 'Lepas tunda' : 'Tunda'}</button></div></td></tr></tbody>`; })}
+          <div class="uj-aksi">${b.status === 'belum' ? '' : html`<button class="btn btn-sm btn-primary" type="button" data-pratinjau-baris="${b.uid}">Pratinjau</button><button class="btn btn-sm" type="button" data-catatan="${b.uid}">Ubah catatan</button>`}<button class="btn btn-sm" type="button" data-periksa="${b.uid}">Periksa</button><button class="btn btn-sm btn-ghost" type="button" data-tunda="${b.uid}">${ditunda ? 'Lepas tunda' : 'Tunda'}</button></div></td></tr></tbody>`; })}
     </table></div>` : html`<p class="small muted">Tidak ada peserta yang cocok.</p>`;
   }
 
@@ -362,6 +379,7 @@ export async function renderTabNilai({ main, kepala, kuliah }) {
         await segarkan(['ok', `${b.nama}: yang dibagikan ${PILIHAN_BAGI[v]}.`]);
       }); }; });
       $$('[data-catatan]', isi).forEach((el) => { el.onclick = () => dialogCatatan(cari(el.dataset.catatan)); });
+      $$('[data-pratinjau-baris]', isi).forEach((el) => { el.onclick = () => { const b = cari(el.dataset.pratinjauBaris); kerjakan(el, async () => bukaPratinjau(b, b.n?.dosen || {})); }; });
       $$('[data-tunda]', isi).forEach((el) => { el.onclick = () => { const b = cari(el.dataset.tunda); kerjakan(el, () => (b.terbit.sumber === 'ditahan' ? lepasTunda([b]) : tunda([b]))); }; });
     };
     periksa();
@@ -611,18 +629,7 @@ export async function renderTabNilai({ main, kepala, kuliah }) {
         pesan('ok', pilihan === 'terbit' && kini.status !== 'disetujui' ? 'Aturan terbit disimpan. Peserta baru melihatnya setelah nilainya disetujui.' : 'Aturan terbit disimpan.');
       });
     });
-    $('[data-pratinjau]', form).addEventListener('click', () => kerjakan(null, async () => {
-      const t = susunTampil({ exam, sesi: b.sesi, ai, dosen: bacaForm() });
-      if (!t) throw new Error('Isi skor semua soal dulu.');
-      const dlg = document.createElement('dialog');
-      dlg.className = 'uj-dlg uj-dlg-lebar';
-      dlg.innerHTML = html`<div class="dialog-body uj"><div class="row between"><strong>Yang dilihat ${b.nama}</strong><button class="btn btn-sm" type="button">Tutup</button></div>${htmlHasil(t)}</div>`.s;
-      dlg.querySelector('button').addEventListener('click', () => dlg.close());
-      dlg.addEventListener('close', () => dlg.remove());
-      document.body.append(dlg);
-      dlg.showModal();
-      dlg.scrollTop = 0;
-    }));
+    $('[data-pratinjau]', form).addEventListener('click', () => kerjakan(null, async () => bukaPratinjau(b, bacaForm())));
   }
 
   function gambar() {
