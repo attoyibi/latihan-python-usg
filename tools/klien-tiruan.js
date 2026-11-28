@@ -572,6 +572,9 @@
         if (TANPA_0009) return { data: null, error: { code: "PGRST205", message: "Could not find the table 'public.kunci_jawaban' in the schema cache" } };
         if (q.op !== "select") return { data: null, error: { code: "42501", message: "permission denied for table kunci_jawaban" } };
         if (!instruktur()) return { data: [], error: null };
+        // contoh jawaban lembar kerja (kunci/<mata kuliah>/lembar-NN.json)
+        const rl = await fetch("/__kunci/" + q.f.matakuliah_id + "/lembar-" + String(q.f.bab).padStart(2, "0") + ".json");
+        if (rl.ok) return { data: [{ isi: await rl.text(), bahasa: "lembar" }], error: null };
         if (Number(q.f.bab) === 99) {
           // contoh jawaban tugas akhir (kunci/<mata kuliah>/tugas-akhir.json)
           const rt = await fetch("/__kunci/" + q.f.matakuliah_id + "/tugas-akhir.json");

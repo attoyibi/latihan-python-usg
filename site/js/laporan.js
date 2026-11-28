@@ -4,6 +4,7 @@
 // Keadaan laporan disimpan di browser (per akun) dan disusulkan ke Supabase (tabel laporan) lewat sinkron.js.
 import { h } from "./dom.js";
 import * as Anticopas from "./anticopas.js";
+import { panelKunci } from "./kunci-lembar.js";
 import { penyusun, periksa as periksaPraktik, baca as bacaPraktik } from "./tugas-praktik.js";
 import { tabelKeTeks, teksKeTabel, panjangIsi, BARIS_MAKS } from "./tabel.js";
 import { buatPdf, namaBerkas } from "./pdf.js";
@@ -270,6 +271,43 @@ export function laporanCard(c) {
     return h("div", { class: "field lap-kolom" }, h("label", { for: "lap-" + k.id }, k.label), petunjuk, area, hitung);
   });
 
+  // Khusus instruktur: tampilkan atau sembunyikan contoh jawaban di bawah tiap pertanyaan. Isian tidak diubah.
+  let barisKunci = null;
+  if (c.ambilKunci) {
+    const info = h("span", { class: "muted", role: "status", "aria-live": "polite" });
+    const tombol = h("button", { type: "button", class: "btn btn-sm", "aria-pressed": "false" }, "Lihat kunci jawaban (dosen)");
+    let panel = [];
+    tombol.addEventListener("click", async () => {
+      if (panel.length) {
+        panel.forEach((x) => x.remove());
+        panel = [];
+        tombol.textContent = "Lihat kunci jawaban (dosen)";
+        tombol.setAttribute("aria-pressed", "false");
+        info.textContent = "";
+        return;
+      }
+      tombol.disabled = true;
+      info.textContent = "Mengambil kunci…";
+      const r = await c.ambilKunci();
+      tombol.disabled = false;
+      if (r.galat) {
+        info.textContent = r.galat;
+        return;
+      }
+      kolom.forEach((k, i) => {
+        const p = panelKunci(k, r.jawaban[k.id]);
+        if (p) {
+          medan[i].append(p);
+          panel.push(p);
+        }
+      });
+      tombol.textContent = "Sembunyikan kunci jawaban";
+      tombol.setAttribute("aria-pressed", "true");
+      info.textContent = panel.length ? "Kunci tampil di bawah " + panel.length + " pertanyaan. Sembunyikan sebelum membagikan layar." : "Belum ada kunci untuk pertanyaan di bab ini.";
+    });
+    barisKunci = h("div", { class: "kunci-baris" }, tombol, info);
+  }
+
   const unduh = h("button", { type: "button", class: "btn btn-primary" }, "Ekspor PDF");
   unduh.addEventListener("click", async () => {
     unduh.disabled = true;
@@ -301,6 +339,7 @@ export function laporanCard(c) {
     { class: "card bab-laporan", "aria-label": lembarKerja ? "Lembar kerja" : "Laporan praktikum" },
     h("h3", {}, lembarKerja ? "Lembar kerja" : "Laporan praktikum"),
     h("p", { class: "muted" }, lembarKerja ? "Diskusikan dan kerjakan saat kelas atau sesudahnya, memakai materi hari ini. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis dan bisa diekspor ke PDF kapan saja." : "Laporan selalu terbuka dan bisa diekspor kapan saja, walaupun tantangannya belum lulus atau kodenya masih gagal. Ketik sendiri jawabanmu (salin dan tempel dimatikan); jawaban tersimpan otomatis."),
+    barisKunci,
     c.pengantar || null,
     ...medan,
     h("div", { class: "actions" }, unduh, status),

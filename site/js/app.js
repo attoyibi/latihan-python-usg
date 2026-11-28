@@ -6,6 +6,7 @@ import * as Rekam from "./rekam.js";
 import { laporanCard, kolomUntuk, kelengkapan, gabungkan } from "./laporan.js";
 import * as Jadwal from "./jadwal.js";
 import { kasusEl } from "./kasus.js";
+import { uraiKunci } from "./kunci-lembar.js";
 import * as Konsep from "./konsep.js";
 import * as Sesi from "./sesi.js";
 import { klasifikasiGalat } from "./galat.js";
@@ -848,6 +849,7 @@ async function renderBab(n) {
     pertanyaan: m.pertanyaanKonsep,
     kolom: kolomUntuk(m),
     lembarKerja: teori,
+    ambilKunci: kasus && Kunci.adalahInstruktur() ? async () => { const r = await Kunci.ambilKunci(COURSE.id, m.bab); return r.galat ? { galat: r.galat.replace("kunci/kunci_jawaban.sql (dibuat python tools/buat_sql_kunci.py)", "kunci/kunci_lembar.sql") } : uraiKunci(r.isi); } : null,
     pengantar: kasus ? kasusEl(kasus, teori ? "#k/" + COURSE.id + "/presentasi/bab-" + m.bab : "") : null,
     profil: profilLap,
     instruktur: () => !!Auth.getProfile() && Auth.getProfile().peran === "instruktur",

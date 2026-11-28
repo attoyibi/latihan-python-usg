@@ -69,6 +69,13 @@ Mata kuliah bertanda `"mingguan": true` di `matakuliah.json` menampilkan halaman
 `data/kuliah/<mk>/jadwal.json` (`mulai` = Senin minggu 1; isi `mulai` pada satu minggu bila digeser karena libur) dan kolom
 `rps` tiap bab. Periksa dengan `node tools/uji_jadwal.mjs`.
 
+## Kunci jawaban lembar kerja
+
+Berkas `kunci/<mk>/lembar-NN.json` (diabaikan git) berisi `jawaban{idPertanyaan: {catatan, isi}}`. Periksa dengan
+`node tools/uji_kunci_lembar.mjs`, buat SQL dengan `python tools/buat_sql_kunci.py`, lalu jalankan `kunci/kunci_lembar.sql`
+di Supabase SQL Editor (tabel `kunci_jawaban`, hanya bisa dibaca instruktur). Di situs, dosen menekan
+"Lihat kunci jawaban (dosen)" pada lembar kerja.
+
 ## Memeriksa
 
 ```powershell

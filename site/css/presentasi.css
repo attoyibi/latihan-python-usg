@@ -436,3 +436,12 @@ button.fc-balok:disabled{opacity:.3;cursor:default}
 .at-catatan{font-size:12.5px;background:#eef2ff;border-radius:8px;padding:6px 10px;margin:6px 0 0}
 .tb-bantu .rk{background:#fff;border-radius:12px;padding:10px;box-sizing:border-box}
 @media (max-width:900px){.at-meja.dua{grid-template-columns:minmax(0,1fr)}.at-hp{position:static}}
+
+/* Kunci jawaban lembar kerja (hanya instruktur). */
+.kunci-baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px}
+.kunci-dosen{border:2px solid #b45309;background:#fff4d6;color:#0b1b1c;border-radius:12px;padding:10px 14px;margin-top:10px}
+.kunci-dosen>strong{display:block;margin-bottom:4px;color:#7c3a06}
+.kunci-catatan{margin:0 0 8px;font-size:13.5px}
+.kunci-dosen .tb-bungkus,.kunci-dosen .fc,.kunci-dosen .rk{background:#fff;color:#0b1b1c}
+.kunci-dosen .tb td{padding:7px 10px}.kunci-dosen .tb thead b{color:#0b1b1c}.kunci-dosen .tb thead span{color:#4b5d5e}
+.kunci-dosen .fc,.kunci-dosen .rk{border-radius:12px;padding:10px;box-sizing:border-box}
