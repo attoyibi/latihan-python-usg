@@ -311,7 +311,7 @@
  {
   "bab": 9,
   "judul": "Keamanan Sistem Informasi",
-  "ringkasan": "Tiga sifat yang dilindungi, ancaman, pengendalian berlapis, tanggap insiden, akses yang pantas, dan penilaian risiko.",
+  "ringkasan": "Tiga sifat yang dilindungi (CIA), ancaman, pengendalian berlapis, autentikasi dan kontrol akses, cadangan data, tanggap insiden, dan penilaian risiko.",
   "buku": {
    "teks": "Bab IX, Keamanan Sistem Informasi"
   },
@@ -349,7 +349,7 @@
  {
   "bab": 10,
   "judul": "Isu Sosial dan Etika",
-  "ringkasan": "Pemakaian ulang data, keputusan oleh sistem, perubahan pekerjaan, rantai tanggung jawab, dan telaah etika. Ditambah kekayaan intelektual (HAKI).",
+  "ringkasan": "Privasi dan pelindungan data pribadi, etika pengguna, dampak sosial, keputusan oleh sistem, rantai tanggung jawab, dan telaah etika. Ditambah kekayaan intelektual (HAKI).",
   "buku": {
    "teks": "Bab X, Isu Sosial dan Etika"
   },
@@ -381,6 +381,12 @@
     "label": "Kekayaan intelektual",
     "petunjuk": "Pilih satu karya atau usaha di sekitarmu. Sebut yang bisa dilindungi, jenis HAKI-nya, dan siapa seharusnya pemiliknya.",
     "min": 100
+   },
+   {
+    "id": "privasi",
+    "label": "Analisis masalah privasi",
+    "petunjuk": "Pilih satu formulir atau aplikasi. Data apa yang diminta dan untuk apa, mana yang berlebihan, hak apa yang bisa dipakai pemiliknya, dan satu dampak sosialnya. Samarkan nama.",
+    "min": 150
    }
   ],
   "rps": {
@@ -503,7 +509,7 @@
  {
   "bab": 14,
   "judul": "Tren Teknologi dan TI Global",
-  "ringkasan": "Menilai teknologi baru, lima teknologi, kecerdasan buatan di meja kerja, bekerja lintas negara, presentasi, dan portofolio. Ditambah mobile computing.",
+  "ringkasan": "Menilai teknologi baru, komputasi awan, big data, IoT, kecerdasan buatan, mobile computing, transformasi digital, presentasi, dan portofolio.",
   "buku": {
    "teks": "Bab XIV, Tren Teknologi"
   },
@@ -535,6 +541,12 @@
     "label": "Aplikasi di ponsel",
     "petunjuk": "Ambil satu pekerjaan yang dilakukan sambil berpindah. Pilih native, web, atau lintas platform beserta alasannya, dan sebut satu risiko serta pengendaliannya.",
     "min": 100
+   },
+   {
+    "id": "video",
+    "label": "Video analisis masalah",
+    "petunjuk": "Tempel tautan videomu, lalu tulis masalahnya, teknologi yang dibahas (AI, big data, IoT, mobile, atau awan), cara kerjanya, manfaat, risiko, dan kesimpulan.",
+    "min": 120
    }
   ],
   "rps": {
@@ -547,12 +559,18 @@
  {
   "bab": 15,
   "judul": "Analisis dan Perancangan Sistem (materi tambahan)",
-  "ringkasan": "Merumuskan masalah dari pengamatan terukur, menggali kebutuhan, lalu menggambar flowchart, DFD, dan diagram UML.",
+  "ringkasan": "Memetakan proses bisnis yang berjalan, merumuskan masalah dari pengamatan terukur, menggali kebutuhan, lalu menggambar flowchart, DFD, dan diagram UML.",
   "video": [],
   "jenis": "konsep",
   "challenge": true,
   "pertanyaanKonsep": "Mengapa proses perlu diamati dan digambar dulu sebelum membuat aplikasi? Beri contoh dari lingkunganmu.",
   "lembar": [
+   {
+    "id": "proses",
+    "label": "Proses yang sedang berjalan",
+    "petunjuk": "Pilih satu proses nyata. Tulis pemicunya, langkah berurutan beserta pelaku dan data yang dipakai, hasil akhirnya, dan dua kendala yang teramati. Samarkan nama.",
+    "min": 150
+   },
    {
     "id": "masalah",
     "label": "Pengamatan dan pernyataan masalah",
@@ -582,7 +600,7 @@
  {
   "bab": 16,
   "judul": "Studi Kasus Metode Pengembangan Sistem (materi tambahan)",
-  "ringkasan": "Memilih waterfall, prototipe, atau agile dari keadaan kasus, lalu menjalankan tahap analisis dan perancangan dalam kelompok.",
+  "ringkasan": "Menggali masalah pengguna menjadi rancangan sistem informasi, memilih waterfall, prototipe, atau agile, lalu menjalankannya dalam kelompok.",
   "video": [],
   "jenis": "konsep",
   "challenge": true,
@@ -591,7 +609,7 @@
    {
     "id": "kasus",
     "label": "Kasus dan pilihan metode",
-    "petunjuk": "Kasus yang dipilih kelompokmu, keadaannya, metode yang dipilih, dan dua alasan.",
+    "petunjuk": "Kasus yang dipilih kelompokmu, masalah pengguna beserta buktinya, informasi yang dibutuhkan, metode yang dipilih, dan dua alasan.",
     "min": 120
    },
    {

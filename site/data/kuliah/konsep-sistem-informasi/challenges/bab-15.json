@@ -6,7 +6,7 @@
   "Pesanan toko CV Sumber Barokah beberapa kali tidak sampai ke gudang. Sebelum ada aplikasi apa pun, analisis dan gambarkan prosesnya.",
   "Soal pilih semua yang benar bisa punya lebih dari satu jawaban. Lulus bila skor minimal 70 persen."
  ],
- "rujukan": ["Materi bergambar Bab 15 (Minggu 11 menurut RPS)", "Valacich & George, Modern Systems Analysis and Design (tercantum di RPS)", "Buku ajar Bab I (sistem) dan Bab VI (rancangan data) sebagai bekal"],
+ "rujukan": ["Materi bergambar Bab 15 (Minggu 11 menurut RPS)", "Valacich & George, Modern Systems Analysis and Design (tercantum di RPS)", "Buku ajar Bab I (sistem) dan Bab VI (rancangan data) sebagai bekal", "Slide Tambahan Bab 15 tentang proses bisnis dan sistem yang sedang berjalan"],
  "lulus": 0.7,
  "petunjuk": [
   {"jenis": "teks", "isi": "Tanyakan tiap diagram menjawab pertanyaan apa: urutan langkah, aliran data, atau siapa melakukan apa."},
@@ -23,6 +23,8 @@
   {"tipe": "pilgan", "tanya": "Diagram konteks (level 0) berisi...", "opsi": ["Seluruh tabel basis data", "Satu proses yang mewakili sistem beserta entitas luar dan aliran datanya", "Urutan kode program", "Daftar kelas dan atributnya"], "benar": 1, "penjelasan": "Rinciannya baru dipecah pada level 1."},
   {"tipe": "cocokkan", "tanya": "Pasangkan pertanyaan dengan diagram yang paling menjawabnya.", "pasangan": [["Siapa memakai fungsi apa?", "UML use case"], ["Data mengalir dari mana ke mana?", "DFD"], ["Langkah dan cabang keputusannya apa?", "Flowchart"], ["Data apa saja dan bagaimana hubungannya?", "UML class"]], "penjelasan": "Pilih diagram dari pertanyaannya."},
   {"tipe": "pilgan", "tanya": "Pada class diagram, hubungan Pelanggan 1 ke 0..* Pesanan berarti...", "opsi": ["Satu pesanan dimiliki banyak pelanggan", "Satu pelanggan boleh belum punya pesanan atau punya banyak; tiap pesanan milik satu pelanggan", "Setiap pelanggan wajib punya tepat satu pesanan", "Pesanan tidak berhubungan dengan pelanggan"], "benar": 1, "penjelasan": "0..* berarti nol atau lebih."},
-  {"tipe": "banyak", "tanya": "Teknik menggali kebutuhan dan titik butanya yang tepat?", "opsi": ["Wawancara: orang bisa menjawab cara ideal, bukan kenyataan", "Observasi: orang bisa bekerja lebih rapi saat diamati", "Telaah dokumen: formulir bisa saja sudah tidak dipakai", "Kuesioner: selalu bebas dari pengaruh susunan pertanyaan", "Satu teknik saja selalu cukup"], "benar": [0, 1, 2], "penjelasan": "Gabungkan teknik supaya titik buta saling tertutup."}
+  {"tipe": "banyak", "tanya": "Teknik menggali kebutuhan dan titik butanya yang tepat?", "opsi": ["Wawancara: orang bisa menjawab cara ideal, bukan kenyataan", "Observasi: orang bisa bekerja lebih rapi saat diamati", "Telaah dokumen: formulir bisa saja sudah tidak dipakai", "Kuesioner: selalu bebas dari pengaruh susunan pertanyaan", "Satu teknik saja selalu cukup"], "benar": [0, 1, 2], "penjelasan": "Gabungkan teknik supaya titik buta saling tertutup."},
+  {"tipe": "pilgan", "tanya": "(Sistem berjalan) Cara memetakan proses yang sedang berjalan yang paling tepat?", "opsi": ["Mencatat alur sebagaimana benar-benar terjadi, termasuk jalan pintasnya", "Menggambar alur ideal yang diinginkan atasan", "Menyalin alur usaha lain yang mirip", "Langsung menggambar tampilan aplikasi baru"], "benar": 0, "penjelasan": "Keadaan sekarang menjadi dasar menemukan masalah dan pembanding."},
+  {"tipe": "banyak", "tanya": "(Proses bisnis) Mana yang perlu dicatat saat memetakan proses? Pilih semua.", "opsi": ["Pemicu proses", "Pelaku tiap langkah", "Data atau alat yang dipakai", "Warna tombol aplikasi yang diinginkan", "Merek komputer yang akan dibeli"], "benar": [0, 1, 2], "penjelasan": "Warna tombol dan merek komputer adalah urusan rancangan atau pengadaan, bukan potret proses."}
  ]
 }
