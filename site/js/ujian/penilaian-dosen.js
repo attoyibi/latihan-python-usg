@@ -15,7 +15,7 @@ import { html, show, $, $$, ask, download, numbered } from './ui.js';
 
 const STATUS = { belum: ['', 'Belum dinilai'], draf: ['warn', 'Draf'], disetujui: ['ok', 'Disetujui'] };
 const TANPA_KELAS = '(tanpa kelas)';
-const ingat = { ujian: '', kelas: '', status: '', cari: '', dosen: false };
+const ingat = { ujian: '', kelas: '', status: '', cari: '', dosen: false, catatan: true };
 
 async function ambilJson(path) {
   const r = await fetch(path, { cache: 'no-cache' });
@@ -291,15 +291,17 @@ export async function renderTabNilai({ main, kepala, kuliah }) {
       })}</tbody></table></div></section>`;
   }
 
+  // Tiap peserta dua baris: angka dan status, lalu catatan yang akan dibacanya beserta tombol tindakan.
   function htmlTabel(rows) {
     const t = saring(rows);
     const semuaDipilih = t.length > 0 && t.every((x) => dipilih.has(x.uid));
-    return t.length ? html`<div class="tablewrap"><table><thead><tr><th><input type="checkbox" data-pilih-semua aria-label="Pilih semua yang tampil" ${semuaDipilih ? 'checked' : ''}></th><th>Nama</th><th>NIM</th><th>Kelas</th><th>Tahap 1</th><th>Tahap 2</th><th>Nilai akhir</th><th>Dibagikan</th><th>Status</th><th>Peserta melihat</th><th>Tanda</th><th></th></tr></thead><tbody>
-      ${t.map((b) => { const [c, l] = STATUS[b.status]; const ditunda = b.terbit.sumber === 'ditahan'; return html`<tr><td><input type="checkbox" data-pilih="${b.uid}" aria-label="Pilih ${b.nama}" ${dipilih.has(b.uid) ? 'checked' : ''}></td><td>${b.nama}${b.peran === 'instruktur' ? html` <span class="badge info">dosen</span>` : ''}</td><td>${b.nim}</td><td class="uj-nowrap">${b.kelas}</td><td>${b.hitung.s1 ?? '–'}</td><td>${b.hitung.tahap2.skor ?? '–'}</td><td>${b.hitung.nilai ?? '–'}${b.hitung.ditetapkan ? html` <span class="badge info">manual</span>` : ''}</td>
-        <td>${b.status === 'belum' ? '–' : html`<strong class="uj-bagi">${b.dibagi ?? '–'}</strong><select data-pakai="${b.uid}" aria-label="Nilai yang dibagikan untuk ${b.nama}">${Object.entries(PILIHAN_BAGI).map(([k, v]) => html`<option value="${k}" ${b.opsi.pakai === k ? 'selected' : ''}>${v}</option>`)}</select>${b.n?.dosen?.pesan ? html`<span class="badge info">catatan diubah</span>` : ''}`}</td>
-        <td><span class="badge ${c}">${l}</span></td><td>${b.terlihat ? html`<span class="badge ok">Ya</span> <span class="small muted">${b.dibaca ? 'sudah dibuka' : 'belum dibuka'}</span>` : html`<span class="badge">Tidak</span>`}${ditunda ? html` <span class="badge warn">ditunda</span>` : ''}</td><td class="small">${b.tanda.join(', ')}${b.opsi.tanda && b.tanda.length ? html` <span class="badge info">ikut dibagikan</span>` : ''}</td>
-        <td><div class="uj-aksi"><button class="btn btn-sm" type="button" data-periksa="${b.uid}">Periksa</button>${b.status === 'belum' ? '' : html`<button class="btn btn-sm" type="button" data-catatan="${b.uid}">Catatan</button>`}<button class="btn btn-sm btn-ghost" type="button" data-tunda="${b.uid}">${ditunda ? 'Lepas tunda' : 'Tunda'}</button></div></td></tr>`; })}
-    </tbody></table></div>` : html`<p class="small muted">Tidak ada peserta yang cocok.</p>`;
+    return t.length ? html`<div class="tablewrap"><table class="uj-peserta"><thead><tr><th><input type="checkbox" data-pilih-semua aria-label="Pilih semua yang tampil" ${semuaDipilih ? 'checked' : ''}></th><th>Peserta</th><th>Tahap 1</th><th>Tahap 2</th><th>Nilai akhir</th><th>Dibagikan</th><th>Status</th><th>Tanda</th></tr></thead>
+      ${t.map((b) => { const [c, l] = STATUS[b.status]; const ditunda = b.terbit.sumber === 'ditahan'; const diubah = !!b.n?.dosen?.pesan; const catatan = b.status === 'belum' ? '' : b.n?.dosen?.pesan || pesanOtomatis(b.hitung, b.opsi.pakai); return html`<tbody><tr class="uj-utama"><td rowspan="2"><input type="checkbox" data-pilih="${b.uid}" aria-label="Pilih ${b.nama}" ${dipilih.has(b.uid) ? 'checked' : ''}></td><td><strong>${b.nama}</strong>${b.peran === 'instruktur' ? html` <span class="badge info">dosen</span>` : ''}<span class="uj-identitas">${b.nim} · ${b.kelas}</span></td><td>${b.hitung.s1 ?? '–'}</td><td>${b.hitung.tahap2.skor ?? '–'}</td><td>${b.hitung.nilai ?? '–'}${b.hitung.ditetapkan ? html` <span class="badge info">manual</span>` : ''}</td>
+        <td>${b.status === 'belum' ? '–' : html`<strong class="uj-bagi">${b.dibagi ?? '–'}</strong><select data-pakai="${b.uid}" aria-label="Nilai yang dibagikan untuk ${b.nama}">${Object.entries(PILIHAN_BAGI).map(([k, v]) => html`<option value="${k}" ${b.opsi.pakai === k ? 'selected' : ''}>${v}</option>`)}</select>`}</td>
+        <td><span class="badge ${c}">${l}</span>${ditunda ? html` <span class="badge warn">ditunda</span>` : ''}<span class="uj-identitas">${b.terlihat ? `terlihat peserta, ${b.dibaca ? 'sudah dibuka' : 'belum dibuka'}` : 'belum terlihat peserta'}</span></td><td class="small">${b.tanda.join(', ')}${b.opsi.tanda && b.tanda.length ? html` <span class="badge info">ikut dibagikan</span>` : ''}</td></tr>
+        <tr class="uj-baris-catatan"><td colspan="7">${catatan && ingat.catatan ? html`<div class="uj-catatan"><span class="uj-catatan-judul">Catatan yang dibaca peserta <span class="badge ${diubah ? 'info' : ''}">${diubah ? 'sudah Anda ubah' : 'otomatis'}</span></span><p>${catatan}</p></div>` : ''}
+          <div class="uj-aksi">${b.status === 'belum' ? '' : html`<button class="btn btn-sm" type="button" data-catatan="${b.uid}">Ubah catatan</button>`}<button class="btn btn-sm" type="button" data-periksa="${b.uid}">Periksa</button><button class="btn btn-sm btn-ghost" type="button" data-tunda="${b.uid}">${ditunda ? 'Lepas tunda' : 'Tunda'}</button></div></td></tr></tbody>`; })}
+    </table></div>` : html`<p class="small muted">Tidak ada peserta yang cocok.</p>`;
   }
 
   function htmlAtur(rows) {
@@ -343,7 +345,7 @@ export async function renderTabNilai({ main, kepala, kuliah }) {
           <select data-f="kelas" aria-label="Kelas"><option value="">Kelas: semua</option>${kelas.map((k) => html`<option value="${k}" ${ingat.kelas === k ? 'selected' : ''}>${k}</option>`)}</select>
           <select data-f="status" aria-label="Status"><option value="">Status: semua</option>${Object.entries(STATUS).map(([k, [, l]]) => html`<option value="${k}" ${ingat.status === k ? 'selected' : ''}>${l}</option>`)}</select>
           <input type="search" data-f="cari" placeholder="Cari nama atau NIM" value="${ingat.cari}" aria-label="Cari nama atau NIM"></div>
-          <div class="row"><button class="btn btn-sm" type="button" data-tunda-pilih>Tunda yang dicentang</button><button class="btn btn-sm" type="button" data-lepas-pilih>Lepas tunda yang dicentang</button><span class="small muted"><span data-jumlah>${dipilih.size}</span> dicentang</span></div>
+          <div class="row"><button class="btn btn-sm" type="button" data-tunda-pilih>Tunda yang dicentang</button><button class="btn btn-sm" type="button" data-lepas-pilih>Lepas tunda yang dicentang</button><span class="small muted"><span data-jumlah>${dipilih.size}</span> dicentang</span><label class="small"><input type="checkbox" data-lihat-catatan ${ingat.catatan ? 'checked' : ''}> Tampilkan catatan</label></div>
           <div data-tabel>${htmlTabel(rows)}</div>` : html`<p class="muted">Belum ada peserta yang mengumpulkan Tahap 1 pada ujian ini.</p>`}
       </section>`);
 
@@ -363,6 +365,7 @@ export async function renderTabNilai({ main, kepala, kuliah }) {
       $$('[data-tunda]', isi).forEach((el) => { el.onclick = () => { const b = cari(el.dataset.tunda); kerjakan(el, () => (b.terbit.sumber === 'ditahan' ? lepasTunda([b]) : tunda([b]))); }; });
     };
     periksa();
+    $('[data-lihat-catatan]', isi)?.addEventListener('change', (e) => { ingat.catatan = e.target.checked; show($('[data-tabel]', isi), htmlTabel(rows)); periksa(); });
     const terpilih = () => rows.filter((b) => dipilih.has(b.uid));
     $('[data-sebar-semua]', isi).addEventListener('click', (e) => kerjakan(e.currentTarget, () => sebarSemua(rows)));
     $('[data-tunda-pilih]', isi)?.addEventListener('click', (e) => kerjakan(e.currentTarget, () => tunda(terpilih())));
