@@ -24,13 +24,23 @@ yang baru diunggah).
    ("Kembalikan ke AI"). Bisa juga menilai manual tanpa AI.
 5. **Setujui dan terbitkan** per kelas, atau per peserta lewat Periksa (terbitkan atau tahan). "Sembunyikan" menariknya lagi.
 
+## Yang dibagikan ke peserta
+Dipilih dosen per peserta atau sekaligus (kartu **Atur yang dibagikan**, atau tombol **Periksa** dan **Catatan**). Skor dan
+rumus nilai akhir tidak diubah oleh pilihan ini.
+
+- **Nilai yang dibagikan:** bawaannya **Tahap 1 murni**; bisa diganti **Nilai akhir** (sesudah penyesuaian Tahap 2).
+- **Catatan untuk peserta:** disusun otomatis dari nilai per soal (menyemangati, menyebut kekuatan dan langkah belajar); bisa diubah.
+- **Disertakan:** nilai dan alasan per soal (bawaan ya), rincian Tahap 2 (bawaan hanya untuk nilai akhir), tanda pelaksanaan
+  seperti keluar tab (bawaan tidak). Ringkasan AI tidak lagi ditampilkan.
+- **Sebarkan ke semua kelas** menyetujui dan menerbitkan sekaligus; peserta yang **ditunda** dilewati sampai tundanya dilepas.
+
 ## Siapa melihat apa
 | Informasi | Instruktur | Peserta (hanya miliknya, hanya sesudah disetujui dan terbit) |
 |---|---|---|
 | Nilai akhir, alasan, ringkasan, catatan dosen | Ya | Ya |
 | Skor, alasan, dan jawaban per soal; jumlah tes lulus | Ya | Ya |
 | Catatan internal AI, analisis kelas | Ya | Tidak |
-| Keluar tab, tempel, pengakuan AI | Ya | Tidak |
+| Keluar tab, tempel, pengakuan AI | Ya | Hanya bila dosen menyertakan "tanda pelaksanaan" |
 | Poin kunci dan tes tersembunyi | Hanya di berkas unduhan | Tidak |
 
 Aturannya ditegakkan database: peserta tidak punya hak baca atas tabel penilaian; hanya fungsi `ujian_hasil_daftar` dan

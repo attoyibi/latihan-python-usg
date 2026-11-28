@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   FORMAT_BERKAS, FORMAT_HASIL, daftarButir, salinanSesi, ujiKode, entriPeserta, susunBerkas, periksaHasil, hitung, susunTampil, ringkasKelas, statusTerbit,
+  opsiBagi, nilaiBagi, daftarTanda, pesanOtomatis,
 } from '../../site/js/ujian/logic/nilai.js';
 
 const publik = (f) => JSON.parse(readFileSync(new URL(`../../site/data/kuliah/algoritma-python/ujian/uts/${f}.json`, import.meta.url), 'utf8'));
@@ -118,19 +119,20 @@ test('penilaian manual tanpa AI: belum lengkap tidak menghasilkan nilai', () => 
 
 test('salinan peserta tidak memuat catatan internal, tanda keaslian, atau kunci', () => {
   const kunci = { ...exam, theory: exam.theory.map((q) => ({ ...q, keyPoints: [{ id: 'K', all: [['KUNCI-TEORI']] }] })), tasks: exam.tasks.map((t) => ({ ...t, hidden: [{ input: ['x'], expected: 'TES-TERSEMBUNYI' }] })) };
-  const t = susunTampil({ exam: kunci, sesi, ai: AI, dosen: { catatan: 'semangat' } });
+  const t = susunTampil({ exam: kunci, sesi, ai: AI, dosen: { catatan: 'semangat', pakai: 'akhir' } });
   const teks = JSON.stringify(t);
   assert.ok(!/RAHASIA-INTERNAL|KUNCI-TEORI|TES-TERSEMBUNYI|keluar|tempel|deklarasi|DIUBAH SESUDAH/.test(teks), teks.slice(0, 200));
   assert.equal(t.nilai, 70);
   assert.equal(t.catatan_dosen, 'semangat');
-  assert.equal(t.ringkasan, 'ringkasan ai');
+  assert.equal(t.ringkasan, '');
+  assert.ok(t.pesan.length > 80);
   assert.equal(t.butir.length, 4);
   assert.equal(t.butir[0].jawaban, 'jawaban terkunci satu');
   assert.equal(t.tahap2.butir[0].konsistensi, 'konsisten');
 });
 
 test('dosen bisa mengganti atau mengosongkan ringkasan dan komentar Tahap 2 dari AI', () => {
-  const t = susunTampil({ exam, sesi, ai: AI, dosen: { ringkasan: '', tahap2: { alasan: 'diganti', butir: { 'u1:probe:1': { konsistensi: 'sebagian', alasan: 'perlu contoh' } } } } });
+  const t = susunTampil({ exam, sesi, ai: AI, dosen: { pakai: 'akhir', ringkasan: '', tahap2: { alasan: 'diganti', butir: { 'u1:probe:1': { konsistensi: 'sebagian', alasan: 'perlu contoh' } } } } });
   assert.equal(t.ringkasan, '');
   assert.equal(t.tahap2.alasan, 'diganti');
   assert.equal(t.tahap2.butir[0].alasan, 'perlu contoh');
@@ -157,3 +159,49 @@ test('status terbit sama dengan aturan database', () => {
   assert.deepEqual(statusTerbit([kelas, { jenis: 'peserta', sasaran: 'u1', terbit: false }], 'u1', 'SI-2025-A'), { boleh: false, sumber: 'ditahan' });
   assert.deepEqual(statusTerbit([{ jenis: 'peserta', sasaran: 'u1', terbit: true }], 'u1', null), { boleh: true, sumber: 'peserta' });
 });
+
+test('bawaan: yang dibagikan Tahap 1 murni, tanpa Tahap 2 dan tanpa tanda; nilai akhir tidak berubah', () => {
+  const ai = { ...AI, tahap2: { ...AI.tahap2, skor: 0 } };
+  const h = hitung(exam, ai);
+  assert.equal(h.nilai, 30);
+  assert.equal(nilaiBagi(h, {}), 70);
+  assert.deepEqual(opsiBagi({}), { pakai: 's1', perSoal: true, tahap2: false, tanda: false });
+  const t = susunTampil({ exam, sesi, ai, dosen: {} });
+  assert.equal(t.nilai, 70);
+  assert.equal(t.s2, null);
+  assert.deepEqual(t.tahap2, { alasan: '', butir: [] });
+  assert.deepEqual(t.tanda, []);
+  assert.ok(!/dikurangi/.test(t.alasan.join(' ') + t.pesan));
+  assert.equal(hitung(exam, ai).nilai, 30);
+});
+
+test('pilihan nilai akhir, tanda, dan bagian yang disertakan mengikuti dosen', () => {
+  const ai = { ...AI, tahap2: { ...AI.tahap2, skor: 0 } };
+  const akhir = susunTampil({ exam, sesi, ai, dosen: { pakai: 'akhir' } });
+  assert.equal(akhir.nilai, 30);
+  assert.equal(akhir.s2, 0);
+  assert.match(akhir.alasan.join(' '), /dikurangi 40 poin/);
+  const lengkap = susunTampil({ exam, sesi, ai, dosen: { bagikan: { tanda: true, perSoal: false, tahap2: true } } });
+  assert.equal(lengkap.nilai, 70);
+  assert.deepEqual(lengkap.butir, []);
+  assert.equal(lengkap.s2, 0);
+  const s = salinanSesi(sesi, exam);
+  assert.deepEqual(lengkap.tanda, daftarTanda(sesi, s, hitung(exam, ai)).map((x) => x.peserta));
+  assert.ok(lengkap.tanda.length >= 1);
+});
+
+test('catatan otomatis menyemangati, menyebut kekuatan dan langkah belajar; catatan dosen mengalahkannya', () => {
+  for (const skor of [0, 40, 60, 75, 95]) {
+    const semua = { butir: Object.fromEntries(['Q1', 'T2', 'Q2', 'T3'].map((i) => [i, { skor }])), tahap2: { skor: 20 } };
+    const teks = pesanOtomatis(hitung(exam, {}, semua), 's1');
+    assert.match(teks, new RegExp(`Nilaimu ${skor},`));
+    assert.ok(teks.split('\n\n').length >= 3, teks);
+    assert.ok(!/curang|gagal total|buruk|jelek|bodoh|menyontek/i.test(teks) && !/\bAI\b/.test(teks), teks);
+    assert.ok(!/tanda pemahaman yang baik/.test(teks), 'Tahap 2 rendah tidak dipuji');
+    assert.ok(!/Bagian terbaikmu/.test(teks), 'nilai sama rata tidak punya bagian terbaik');
+  }
+  const t = susunTampil({ exam, sesi, ai: AI, dosen: { pesan: 'Catatan saya sendiri.' } });
+  assert.equal(t.pesan, 'Catatan saya sendiri.');
+  assert.equal(pesanOtomatis(hitung(exam, {}, {}), 's1'), '');
+});
+

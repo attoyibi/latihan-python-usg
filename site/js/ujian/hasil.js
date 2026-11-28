@@ -11,17 +11,24 @@ const KONS_WARNA = { konsisten: 'ok', sebagian: 'warn', tidak_konsisten: 'bad', 
 export function htmlHasil(t) {
   return html`
     <div class="grid g4 uj-skor">
-      <div class="card stat"><div class="v num">${t.nilai}</div><div class="l">Nilai akhir (skala 100)${t.ditetapkan ? ' · ditetapkan dosen' : ''}</div></div>
-      <div class="card stat"><div class="v num">${t.s1 ?? '–'}</div><div class="l">Tahap 1 · teori dan praktik</div></div>
-      <div class="card stat"><div class="v num">${t.s2 ?? '–'}</div><div class="l">Tahap 2 · pemahaman</div></div>
+      ${t.pakai === 's1'
+        ? html`<div class="card stat"><div class="v num">${t.nilai}</div><div class="l">Nilai kamu (skala 100) · dari Tahap 1</div></div>
+          <div class="card stat"><div class="v num">${t.teori ?? '–'}</div><div class="l">Teori</div></div>
+          <div class="card stat"><div class="v num">${t.praktik ?? '–'}</div><div class="l">Praktik</div></div>
+          ${t.s2 === null ? '' : html`<div class="card stat"><div class="v num">${t.s2}</div><div class="l">Tahap 2 · pemahaman (tidak mengubah nilai)</div></div>`}`
+        : html`<div class="card stat"><div class="v num">${t.nilai}</div><div class="l">Nilai akhir (skala 100)${t.ditetapkan ? ' · ditetapkan dosen' : ''}</div></div>
+          <div class="card stat"><div class="v num">${t.s1 ?? '–'}</div><div class="l">Tahap 1 · teori dan praktik</div></div>
+          ${t.pakai && t.s2 === null ? '' : html`<div class="card stat"><div class="v num">${t.s2 ?? '–'}</div><div class="l">Tahap 2 · pemahaman</div></div>`}`}
     </div>
+    ${t.pesan ? html`<section class="card uj-pesan-nilai"><h2>Catatan untukmu</h2><p class="uj-teks">${t.pesan}</p></section>` : ''}
     <section class="card">
       <h2>Mengapa nilainya segitu</h2>
       <ul>${(t.alasan || []).map((a) => html`<li>${a}</li>`)}</ul>
       ${t.ringkasan ? html`<p class="uj-teks">${t.ringkasan}</p>` : ''}
       ${t.catatan_dosen ? html`<div class="callout ok"><strong>Catatan dosen.</strong> <span class="uj-teks">${t.catatan_dosen}</span></div>` : ''}
     </section>
-    <h2>Nilai per soal</h2>
+    ${t.tanda?.length ? html`<section class="card"><h2>Catatan pelaksanaan ujian</h2><ul>${t.tanda.map((x) => html`<li>${x}</li>`)}</ul><p class="small muted">Catatan ini informasi tentang jalannya ujian dan tidak otomatis mengubah nilai.</p></section>` : ''}
+    ${t.butir?.length ? html`<h2>Nilai per soal</h2>` : ''}
     ${(t.butir || []).map((b) => html`
       <section class="card">
         <div class="task-head"><h3 style="margin:0">${b.judul}</h3><span class="badge ${warna(b.skor)}">${b.skor} / 100</span></div>

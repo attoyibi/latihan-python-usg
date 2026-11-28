@@ -163,3 +163,11 @@ body.noscroll{overflow:hidden}
 .uj-sebar i{display:block;height:12px;min-width:2px;border-radius:6px;background:var(--brand)}
 .uj-dlg-lebar{width:min(820px,96vw);max-height:92vh;overflow:auto}
 @media (max-width:760px){.uj-nilai .grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.uj-nilai .grid.g2{grid-template-columns:minmax(0,1fr)}.uj-hasil .grid.uj-skor,.uj-dlg .grid.uj-skor{grid-template-columns:minmax(0,1fr)}}
+
+/* Nilai yang dibagikan. */
+.uj-nilai .uj-bagi{display:block;font-size:17px}
+.uj-nilai td select{font:inherit;font-size:12.5px;padding:3px 4px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;max-width:150px}
+.uj-nilai .uj-aksi{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.uj-nilai .uj-nowrap{white-space:nowrap}
+.uj .uj-pesan-nilai{border:2px solid var(--brand,#0b7f7c)}
+.uj .uj-pesan-nilai .uj-teks{white-space:pre-wrap}
