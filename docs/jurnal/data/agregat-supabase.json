@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "diambil_pada": "2026-11-02",
+    "sumber": "Supabase proyek situs latihan USG (hanya SELECT lewat execute_sql; tidak ada penulisan)",
+    "aturan": "Hanya angka agregat; sel n<5 ditulis \"<5\"; tanpa nama, NIM, email, id, kode peserta, atau isi kode; hanya peran = peserta",
+    "kohort": {
+      "semua": "semua akun peserta",
+      "setuju": "hanya peserta dengan profiles.riset_setuju = true"
+    },
+    "catatan_kualitas_data": [
+      "progres.durasi_aktif_detik bernilai 0 untuk hampir semua baris (kuartil 0,0,0 di semua bab): kolom ini tidak dapat dipakai sebagai ukuran waktu belajar.",
+      "sesi_belajar: 28.372 dari 30.110 sesi (94,2%) punya aktif_detik = 0, jadi median dan kuartil sesi 0,0,0; total jam aktif tetap dapat dipakai sebagai batas bawah. Banyak baris sesi kemungkinan hanya denyut tanpa aktivitas.",
+      "percobaan.hasil kosong pada 30 baris (kohort semua) dan 5 baris (kohort setuju).",
+      "Kolom pola (perilaku menulis) hanya terisi pada sebagian percobaan: n per kolom tertera di bagian perilaku_menulis. Kolom linier dan undo bernilai 0 pada hampir semua baris (kuartil 0,0,0).",
+      "Sel kecil (n<5) disembunyikan, tetapi total yang tampak dapat membuka sel kecil lewat selisih (contoh: angkatan 2024 = 99 - 55 - 43 = 1). Pertimbangkan penggabungan kategori sebelum publikasi.",
+      "Tidak ada peran lain selain peserta dan instruktur; dugaan akun uji lewat pola nama/NIM (uji, test, tes, demo, contoh) = 0."
+    ]
+  },
+  "bagian_1_populasi": {
+    "akun_total": 100,
+    "peserta": 99,
+    "instruktur_dikecualikan": 1,
+    "peran_lain_dikecualikan": 0,
+    "akun_uji_dikecualikan_dugaan": 0,
+    "persetujuan_riset": { "setuju": 40, "menolak": 1, "belum_menjawab": 58 },
+    "rentang_waktu_data": {
+      "akun_peserta_dibuat": ["2026-10-06", "2026-10-21"],
+      "percobaan": ["2026-10-07", "2026-11-02"],
+      "sesi_belajar": ["2026-10-07", "2026-11-02"]
+    },
+    "peserta_per_matakuliah_ada_aktivitas": { "algoritma-python": 58, "pbo-java": 59 },
+    "peserta_per_angkatan": { "2024": "<5", "2025": 55, "2026": 43 },
+    "peserta_per_kelas": { "SI-2024-A": "<5", "SI-2025-A": 35, "SI-2025-B": 20, "SI-2026-A": 43 },
+    "peserta_per_angkatan_rombel": { "2024/A": "<5", "2025/A": 35, "2025/B": 20, "2026/A": 43 }
+  },
+  "bagian_2_progres_per_bab": {
+    "keterangan": "membuka = peserta dengan baris progres; lulus = status selesai; kirim = jumlah_kirim saat lulus [Q1, median, Q3]; langsung/bantuan = jalur saat lulus; durasi_aktif_detik tidak informatif (semua 0)",
+    "algoritma-python": {
+      "semua": [
+        { "bab": 1, "membuka": 22, "lulus": 9, "kirim": [2, 2, 5], "langsung": 7, "bantuan": "<5" },
+        { "bab": 2, "membuka": 11, "lulus": 5, "kirim": [1, 1, 1], "langsung": 5, "bantuan": "<5" },
+        { "bab": 3, "membuka": 42, "lulus": 41, "kirim": [2, 3, 5], "langsung": 40, "bantuan": "<5" },
+        { "bab": 4, "membuka": 41, "lulus": 41, "kirim": [2, 3, 6], "langsung": 22, "bantuan": 19 },
+        { "bab": 5, "membuka": 42, "lulus": 37, "kirim": [1, 2, 4], "langsung": 25, "bantuan": 12 },
+        { "bab": 6, "membuka": 40, "lulus": 33, "kirim": [1, 1, 2], "langsung": 26, "bantuan": 7 },
+        { "bab": 7, "membuka": "<5", "lulus": "<5" },
+        { "bab": 8, "membuka": "<5", "lulus": "<5" }
+      ],
+      "setuju": [
+        { "bab": 1, "membuka": 12, "lulus": "<5" },
+        { "bab": 2, "membuka": 6, "lulus": "<5" },
+        { "bab": 3, "membuka": 25, "lulus": 24, "kirim": [1.75, 3, 5.5], "langsung": 23, "bantuan": "<5" },
+        { "bab": 4, "membuka": 24, "lulus": 24, "kirim": [2, 3, 5.25], "langsung": 13, "bantuan": 11 },
+        { "bab": 5, "membuka": 24, "lulus": 20, "kirim": [1, 2, 3], "langsung": 14, "bantuan": 6 },
+        { "bab": 6, "membuka": 23, "lulus": 19, "kirim": [1, 1, 2], "langsung": 16, "bantuan": "<5" },
+        { "bab": 7, "membuka": "<5", "lulus": "<5" },
+        { "bab": 8, "membuka": "<5", "lulus": "<5" }
+      ]
+    },
+    "pbo-java": {
+      "semua": [
+        { "bab": 1, "membuka": 36, "lulus": 25, "kirim": [1, 1, 2], "langsung": 22, "bantuan": "<5" },
+        { "bab": 2, "membuka": 37, "lulus": 33, "kirim": [1, 1, 2], "langsung": 23, "bantuan": 10 },
+        { "bab": 3, "membuka": 48, "lulus": 43, "kirim": [1, 2, 3], "langsung": 26, "bantuan": 17 },
+        { "bab": 4, "membuka": 52, "lulus": 51, "kirim": [2, 3, 7.5], "langsung": 48, "bantuan": "<5" },
+        { "bab": 5, "membuka": 51, "lulus": 43, "kirim": [1, 1, 2], "langsung": 28, "bantuan": 15 },
+        { "bab": 6, "membuka": 45, "lulus": 36, "kirim": [1, 1, 3], "langsung": 27, "bantuan": 9 },
+        { "bab": 7, "membuka": 38, "lulus": 31, "kirim": [1, 1, 2], "langsung": 24, "bantuan": 7 },
+        { "bab": 8, "membuka": 31, "lulus": 27, "kirim": [1, 1, 1], "langsung": 27, "bantuan": "<5" },
+        { "bab": 9, "membuka": 10, "lulus": 9, "kirim": [1, 1, 1], "langsung": 7, "bantuan": "<5" },
+        { "bab": "10-15", "membuka": "<5 per bab", "lulus": "<5 per bab" }
+      ],
+      "setuju": [
+        { "bab": 1, "membuka": 11, "lulus": 7, "kirim": [1, 1, 2.5], "langsung": 6, "bantuan": "<5" },
+        { "bab": 2, "membuka": 10, "lulus": 9, "kirim": [1, 2, 5], "langsung": 6, "bantuan": "<5" },
+        { "bab": 3, "membuka": 14, "lulus": 13, "kirim": [2, 2, 4], "langsung": 9, "bantuan": "<5" },
+        { "bab": 4, "membuka": 16, "lulus": 15, "kirim": [2, 4, 9], "langsung": 15, "bantuan": "<5" },
+        { "bab": 5, "membuka": 16, "lulus": 13, "kirim": [1, 1, 2], "langsung": 10, "bantuan": "<5" },
+        { "bab": 6, "membuka": 16, "lulus": 11, "kirim": [1, 1, 1.5], "langsung": 10, "bantuan": "<5" },
+        { "bab": 7, "membuka": 12, "lulus": 9, "kirim": [1, 1, 3], "langsung": 8, "bantuan": "<5" },
+        { "bab": 8, "membuka": 12, "lulus": 9, "kirim": [1, 1, 1], "langsung": 9, "bantuan": "<5" },
+        { "bab": "9-15", "membuka": "<5 per bab", "lulus": "<5 per bab" }
+      ]
+    }
+  },
+  "bagian_3_percobaan": {
+    "semua": {
+      "baris": 5870,
+      "peserta_dengan_min_1_percobaan": 96,
+      "per_jenis": { "jalankan": 4315, "kirim": 1555 },
+      "per_matakuliah_jenis": { "algoritma-python/jalankan": 2245, "algoritma-python/kirim": 675, "pbo-java/jalankan": 2070, "pbo-java/kirim": 880 },
+      "per_hasil": { "jalan": 2280, "galat": 1934, "lulus": 931, "gagal": 594, "timeout": 101, "kosong": 30 },
+      "kirim_lulus_vs_gagal": { "lulus": 944, "gagal": 611, "proporsi_lulus": 0.607 },
+      "rasio_kasus_lulus_pada_kirim_q1_med_q3": [0.429, 0.897, 1.0],
+      "sebaran_petunjuk": { "0": 4085, "1": 781, "2": 185, "3": 789, "kosong": 30 },
+      "galat_jenis_10_terbanyak": { "SyntaxError": 597, "CannotResolve": 659, "IndentationError": 373, "Timeout": 101, "GalatKompilasi": 93, "NameError": 62, "ValueError": 44, "EOFError": 32, "TypeError": 24, "TypeMismatch": 21 },
+      "catatan_galat": "CannotResolve, GalatKompilasi, TypeMismatch, NumberFormatException berasal dari Java (pbo-java); SyntaxError, IndentationError, NameError, ValueError, EOFError, TypeError dari Python; Timeout dari keduanya. Urutan di objek mengikuti jumlah terbanyak (CannotResolve 659 > SyntaxError 597 > IndentationError 373)."
+    },
+    "setuju": {
+      "baris": 2409,
+      "peserta_dengan_min_1_percobaan": 40,
+      "per_jenis": { "jalankan": 1831, "kirim": 578 },
+      "per_matakuliah_jenis": { "algoritma-python/jalankan": 1089, "algoritma-python/kirim": 327, "pbo-java/jalankan": 742, "pbo-java/kirim": 251 },
+      "per_hasil": { "jalan": 1073, "galat": 713, "lulus": 384, "gagal": 189, "timeout": 45, "kosong": 5 },
+      "kirim_lulus_vs_gagal": { "lulus": 384, "gagal": 194, "proporsi_lulus": 0.664 },
+      "rasio_kasus_lulus_pada_kirim_q1_med_q3": [0.526, 0.931, 1.0],
+      "sebaran_petunjuk": { "0": 1723, "1": 265, "2": 47, "3": 369, "kosong": 5 },
+      "galat_jenis_10_terbanyak": { "SyntaxError": 243, "CannotResolve": 233, "IndentationError": 118, "Timeout": 45, "ValueError": 33, "GalatKompilasi": 27, "NameError": 19, "TypeError": 12, "TypeMismatch": 9, "NumberFormatException": 7 }
+    }
+  },
+  "bagian_4_perilaku_menulis": {
+    "keterangan": "Dari percobaan dengan kolom pola terisi. Nilai [Q1, median, Q3]. n = jumlah percobaan bernilai, peserta = jumlah peserta berbeda. Satuan _s = detik. cps = karakter per detik.",
+    "semua": {
+      "aktif_s": { "n": 5300, "peserta": 95, "q": [0, 118.3, 331.75] },
+      "besar_maks": { "n": 5300, "peserta": 95, "q": [0, 5, 12] },
+      "cps": { "n": 3751, "peserta": 92, "q": [0.44, 0.66, 0.88] },
+      "cps_puncak": { "n": 5300, "peserta": 95, "q": [0, 2, 2.68] },
+      "cv_ketuk": { "n": 2945, "peserta": 89, "q": [0.8, 0.87, 0.95] },
+      "dihapus": { "n": 5300, "peserta": 95, "q": [0, 40, 180.25] },
+      "diketik": { "n": 5300, "peserta": 95, "q": [0, 55, 237] },
+      "jalankan": { "n": 5300, "peserta": 95, "q": [1, 3, 7] },
+      "jalankan_ke_kirim_s": { "n": 5024, "peserta": 94, "q": [0, 0, 0] },
+      "jeda_median_s": { "n": 3623, "peserta": 92, "q": [3.2, 3.9, 5.5] },
+      "jeda_pertama_s": { "n": 3857, "peserta": 92, "q": [117.2, 355.2, 1413.4] },
+      "jumlah_besar": { "n": 5300, "peserta": 95, "q": [0, 0, 0] },
+      "kejadian": { "n": 5300, "peserta": 95, "q": [0, 120, 344] },
+      "ketuk": { "n": 5300, "peserta": 95, "q": [0, 54, 232] },
+      "linier": { "n": 3757, "peserta": 92, "q": [0, 0, 0] },
+      "lompat": { "n": 5300, "peserta": 95, "q": [0, 1, 3] },
+      "panjang_akhir": { "n": 5300, "peserta": 95, "q": [389, 596.5, 1513] },
+      "rasio_hapus": { "n": 5300, "peserta": 95, "q": [0, 0.27, 0.77] },
+      "rentang_s": { "n": 3857, "peserta": 92, "q": [156.5, 434, 898] },
+      "undo": { "n": 5300, "peserta": 95, "q": [0, 0, 0] }
+    },
+    "setuju": {
+      "aktif_s": { "n": 2186, "peserta": 40, "q": [0, 94, 313.375] },
+      "besar_maks": { "n": 2186, "peserta": 40, "q": [0, 4, 12] },
+      "cps": { "n": 1517, "peserta": 39, "q": [0.41, 0.62, 0.9] },
+      "cps_puncak": { "n": 2186, "peserta": 40, "q": [0, 1.87, 2.67] },
+      "cv_ketuk": { "n": 1139, "peserta": 37, "q": [0.78, 0.89, 0.98] },
+      "dihapus": { "n": 2186, "peserta": 40, "q": [0, 36, 193] },
+      "diketik": { "n": 2186, "peserta": 40, "q": [0, 38, 201] },
+      "jalankan": { "n": 2186, "peserta": 40, "q": [1, 3, 7] },
+      "jalankan_ke_kirim_s": { "n": 2115, "peserta": 40, "q": [0, 0, 0] },
+      "jeda_median_s": { "n": 1456, "peserta": 39, "q": [3.3, 4.2, 6.1] },
+      "jeda_pertama_s": { "n": 1562, "peserta": 39, "q": [86.4, 337, 1413.4] },
+      "jumlah_besar": { "n": 2186, "peserta": 40, "q": [0, 0, 0] },
+      "kejadian": { "n": 2186, "peserta": 40, "q": [0, 96, 332] },
+      "ketuk": { "n": 2186, "peserta": 40, "q": [0, 37, 200.75] },
+      "linier": { "n": 1514, "peserta": 39, "q": [0, 0, 0] },
+      "lompat": { "n": 2186, "peserta": 40, "q": [0, 1, 3] },
+      "panjang_akhir": { "n": 2186, "peserta": 40, "q": [367.25, 485, 1318] },
+      "rasio_hapus": { "n": 2186, "peserta": 40, "q": [0, 0.295, 0.79] },
+      "rentang_s": { "n": 1562, "peserta": 39, "q": [131.975, 426.1, 1002.75] },
+      "undo": { "n": 2186, "peserta": 40, "q": [0, 0, 0] }
+    }
+  },
+  "bagian_5_sesi_belajar": {
+    "semua": {
+      "sesi": 30110,
+      "peserta": 99,
+      "sesi_per_matakuliah": { "pbo-java": 26900, "algoritma-python": 3210 },
+      "sesi_aktif_detik_nol": 28372,
+      "aktif_detik_per_sesi_q1_med_q3": [0, 0, 0],
+      "total_jam_aktif": 447.4,
+      "sesi_per_peserta_q1_med_q3": [18.5, 43, 207],
+      "jam_aktif_per_peserta_q1_med_q3": [2.52, 3.98, 5.67],
+      "sebaran_jam_mulai_wib": { "0": 1672, "1": 1144, "2": 1021, "3": 956, "4": 653, "5": 578, "6": 473, "7": 403, "8": 957, "9": 1558, "10": 1610, "11": 1717, "12": 1063, "13": 1185, "14": 946, "15": 1003, "16": 632, "17": 887, "18": 1219, "19": 1428, "20": 1808, "21": 2395, "22": 2484, "23": 2318 }
+    },
+    "setuju": {
+      "sesi": 5531,
+      "peserta": 40,
+      "sesi_per_matakuliah": { "pbo-java": 3393, "algoritma-python": 2138 },
+      "sesi_aktif_detik_nol": 4694,
+      "aktif_detik_per_sesi_q1_med_q3": [0, 0, 0],
+      "total_jam_aktif": 170.5,
+      "sesi_per_peserta_q1_med_q3": [18.5, 37, 73],
+      "jam_aktif_per_peserta_q1_med_q3": [2.51, 3.87, 5.52],
+      "sebaran_jam_mulai_wib": { "0": 228, "1": 101, "2": 146, "3": 194, "4": 170, "5": 64, "6": 56, "7": 24, "8": 256, "9": 497, "10": 566, "11": 383, "12": 213, "13": 194, "14": 133, "15": 157, "16": 86, "17": 127, "18": 131, "19": 155, "20": 301, "21": 363, "22": 436, "23": 550 }
+    }
+  },
+  "bagian_6_laporan": {
+    "laporan_bab": {
+      "baris_peserta": 273,
+      "per_status": { "draf": 273, "dikumpulkan": 0 },
+      "per_matakuliah_bab": {
+        "algoritma-python": { "1": "<5", "2": "<5", "3": 33, "4": 37, "5": 24, "6": 15 },
+        "pbo-java": { "1": 15, "2": 17, "3": 27, "4": 26, "5": 24, "6": 15, "7": 18, "8": 13, "9": "<5", "10": "<5" }
+      },
+      "durasi_menulis_detik_q1_med_q3": { "n": 196, "q": [282.5, 498.5, 912.75], "catatan": "hanya baris dengan durasi > 0" },
+      "laporan_dengan_percobaan_tempel": { "dari": 273, "dengan_tempel": 32, "median_percobaan_tempel": 0 }
+    },
+    "penilaian_laporan": { "baris": 0, "catatan": "Tabel kosong; belum ada penilaian dosen, jadi tidak ada skor per dimensi (konsep, bahasa, refleksi, kode)." },
+    "praktikum_laporan": { "baris": 0, "catatan": "Tabel kosong; belum ada laporan praktikum yang dikumpulkan." }
+  },
+  "bagian_7_praktikum": {
+    "praktikum_tahap": {
+      "baris": 625,
+      "peserta": 90,
+      "lulus": 539,
+      "sedang": 86,
+      "proporsi_lulus": 0.862,
+      "pakai_contoh": 0,
+      "jumlah_kirim_saat_lulus_q1_med_q3": [1, 2, 4],
+      "jalur": "semua web",
+      "per_matakuliah": { "algoritma-python": { "peserta": 42, "tahap_lulus": 205 }, "pbo-java": { "peserta": 50, "tahap_lulus": 334 } },
+      "peserta_dengan_tahap_lulus_per_praktikum": {
+        "algoritma-python": { "bab-01": 7, "bab-02": "<5", "bab-04": 36, "bab-05": 37, "bab-06": 36 },
+        "pbo-java": { "bab-01": 18, "bab-02": 20, "bab-03": 29, "bab-05": 33, "bab-06": 22, "bab-07": 29, "bab-08": 28, "bab-09": "<5", "bab-10": "<5" }
+      }
+    },
+    "praktikum_berkas": { "baris": 625, "peserta": 90 }
+  },
+  "tabel_kosong_atau_kolom_bermasalah": [
+    "penilaian_laporan: 0 baris",
+    "praktikum_laporan: 0 baris",
+    "perangkat_bersama, koreksi_kehadiran, riset_ekspor_log, unggahan: 0 baris (dari daftar tabel)",
+    "laporan.status: semua draf (tidak ada yang dikumpulkan)",
+    "progres.durasi_aktif_detik: praktis 0 untuk semua baris",
+    "sesi_belajar.aktif_detik: 94,2% bernilai 0",
+    "tidak ada query yang gagal"
+  ]
+}
