@@ -4,7 +4,7 @@
 // kelas, dan seberapa aktif ia belajar. Semua data hanya terbaca oleh akun instruktur (aturan keamanan di database).
 import { h } from "./dom.js";
 import * as Auth from "./auth.js";
-import { ambilSemua } from "./rekap.js";
+import { ambilSemua, ambilSemuaBerdasarkanId } from "./rekap.js";
 import * as K from "./kehadiran.js";
 
 let cache = null; // { cid, jadwal, koreksi, sesi, percobaan, laporan, riwayat }
@@ -47,8 +47,8 @@ async function muat(cid) {
     const [jadwal, koreksi, sesi, percobaan, laporan, riwayat] = await Promise.all([
       ambilSemua(() => c.from("jadwal_kelas").select("*").eq("matakuliah_id", cid).order("kelas").order("pertemuan")),
       ambilSemua(() => c.from("koreksi_kehadiran").select("*").eq("matakuliah_id", cid).order("user_id")),
-      ambilSemua(() => c.from("sesi_belajar").select("*").eq("matakuliah_id", cid).order("id")),
-      ambilSemua(() => c.from("percobaan").select("user_id,bab,jenis,lulus,dibuat_pada,diterima_pada").eq("matakuliah_id", cid).order("id")),
+      ambilSemuaBerdasarkanId(() => c.from("sesi_belajar").select("*").eq("matakuliah_id", cid)),
+      ambilSemuaBerdasarkanId(() => c.from("percobaan").select("id,user_id,bab,jenis,lulus,dibuat_pada,diterima_pada").eq("matakuliah_id", cid)),
       ambilSemua(() => c.from("laporan").select("user_id,bab").eq("matakuliah_id", cid).order("user_id")),
       ambilSemua(() => c.from("jadwal_riwayat").select("*").eq("matakuliah_id", cid).order("id")),
     ]);

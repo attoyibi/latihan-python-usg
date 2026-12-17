@@ -4,7 +4,7 @@
 // Perhitungannya ada di jejak.js (diuji terpisah).
 import { h } from "./dom.js";
 import * as Auth from "./auth.js";
-import { ambilSemua } from "./rekap.js";
+import { ambilSemua, ambilSemuaBerdasarkanId } from "./rekap.js";
 import * as J from "./jejak.js";
 import { bukaPutar } from "./putar-ui.js";
 import { kolomBelumAda } from "./sinkron.js";
@@ -48,7 +48,7 @@ const KOLOM_LAMA = "id,user_id,bab,jenis,lulus,kasus_lulus,kasus_total,pola,dibu
 export async function ambilRingan(cid) {
   if (cache && cache.cid === cid) return cache;
   const c = Auth.getClient();
-  const ambilPercobaan = (kolom) => ambilSemua(() => c.from("percobaan").select(kolom).eq("matakuliah_id", cid).order("id"));
+  const ambilPercobaan = (kolom) => ambilSemuaBerdasarkanId(() => c.from("percobaan").select(kolom).eq("matakuliah_id", cid));
   let percobaan;
   let risetAda = true;
   try {
@@ -60,7 +60,7 @@ export async function ambilRingan(cid) {
   }
   let sesi = [];
   try {
-    sesi = await ambilSemua(() => c.from("sesi_belajar").select("user_id,mulai,terakhir,aktif_detik").eq("matakuliah_id", cid).order("id"));
+    sesi = await ambilSemuaBerdasarkanId(() => c.from("sesi_belajar").select("id,user_id,mulai,terakhir,aktif_detik").eq("matakuliah_id", cid));
   } catch (e) {
     sesi = []; // migrasi 0006 belum ada: jejak tetap jalan tanpa data sesi
   }

@@ -163,3 +163,25 @@ export async function ambilSemua(bangun, ukuran = 1000) {
   }
   return hasil;
 }
+
+/**
+ * Seperti ambilSemua, tetapi per halaman berdasarkan kolom id (id > id terakhir), bukan range/offset.
+ * Untuk tabel besar (mis. sesi_belajar, puluhan ribu baris): offset membuat database mengurutkan dan memeriksa aturan keamanan
+ * ulang untuk semua baris sebelum halaman itu, sehingga halaman akhir melewati batas waktu query. Di sini tiap halaman hanya
+ * menyentuh sekitar `ukuran` baris. Kolom select HARUS memuat id; jangan menambah order() pada query dari `bangun`.
+ */
+export async function ambilSemuaBerdasarkanId(bangun, ukuran = 1000) {
+  const hasil = [];
+  let akhir = null;
+  for (;;) {
+    let q = bangun();
+    if (akhir !== null) q = q.gt("id", akhir);
+    const { data, error } = await q.order("id").limit(ukuran);
+    if (error) throw error;
+    const baris = data || [];
+    hasil.push(...baris);
+    if (baris.length < ukuran) break;
+    akhir = baris[baris.length - 1].id;
+  }
+  return hasil;
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Menguji logika dashboard instruktur (site/js/rekap.js): rekap, saringan, CSV, dan pemuatan per halaman.
 // Jalankan:  node tools/uji_rekap.mjs
-import { susunRekap, saringPeserta, pilihanSaringan, buatCsv, ambilSemua, kodeSel, SEL, AMBANG_TERSANGKUT } from "../site/js/rekap.js";
+import { susunRekap, saringPeserta, pilihanSaringan, buatCsv, ambilSemua, ambilSemuaBerdasarkanId, kodeSel, SEL, AMBANG_TERSANGKUT } from "../site/js/rekap.js";
 
 let gagal = 0;
 function cek(nama, ok, detail = "") {
@@ -102,6 +102,33 @@ try {
   galatTertangkap = e.code === "42501";
 }
 cek("ambilSemua meneruskan galat (mis. izin ditolak)", galatTertangkap);
+
+// Pemuatan per id (tabel besar): tanpa offset, tiap permintaan hanya memakai id terakhir sebagai batas.
+{
+  const ids = Array.from({ length: 2500 }, (_, i) => ({ id: "u" + String(i).padStart(5, "0") }));
+  let n = 0;
+  const bangunId = () => {
+    const q = { dari: null };
+    const rantai = {
+      gt: (k, v) => ((q.dari = v), rantai),
+      order: () => rantai,
+      limit: async (m) => (n++, { data: ids.filter((r) => q.dari === null || r.id > q.dari).slice(0, m), error: null }),
+    };
+    return rantai;
+  };
+  const semuaId = await ambilSemuaBerdasarkanId(bangunId);
+  cek("ambilSemuaBerdasarkanId mengumpulkan 2500 baris utuh tanpa duplikat dalam 3 permintaan", semuaId.length === 2500 && new Set(semuaId.map((r) => r.id)).size === 2500 && n === 3, `${semuaId.length} baris, ${n} permintaan`);
+  n = 0;
+  const dua = await ambilSemuaBerdasarkanId(() => ({ gt: function () { return this; }, order: function () { return this; }, limit: async (m) => (n++, { data: n > 2 ? [] : ids.slice((n - 1) * 1000, n * 1000).slice(0, m), error: null }) }));
+  cek("ambilSemuaBerdasarkanId pada kelipatan tepat 1000 berhenti dengan benar", dua.length === 2000 && n === 3, `${dua.length} baris, ${n} permintaan`);
+  let galat = false;
+  try {
+    await ambilSemuaBerdasarkanId(() => ({ gt: function () { return this; }, order: function () { return this; }, limit: async () => ({ data: null, error: { code: "57014", message: "statement timeout" } }) }));
+  } catch (e) {
+    galat = e.code === "57014";
+  }
+  cek("ambilSemuaBerdasarkanId meneruskan galat (mis. timeout)", galat);
+}
 
 console.log(gagal ? `\n${gagal} uji GAGAL.` : "\nSemua uji lulus.");
 process.exit(gagal ? 1 : 0);

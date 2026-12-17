@@ -526,6 +526,10 @@
         q.sampai = b;
         return chain;
       },
+      limit(n) {
+        q.batas = n;
+        return chain;
+      },
       maybeSingle: async () => {
         const r = await run();
         return { data: Array.isArray(r.data) ? r.data[0] || null : r.data, error: r.error };
@@ -705,9 +709,11 @@
         return { data: null, error: null };
       }
       let baris = nama === "profiles" ? Object.values(db.profiles) : db[nama] || [];
-      baris = baris.filter((r) => bisaBaca(nama, r) && Object.keys(q.f).every((k) => String(r[k]) === String(q.f[k])) && (q.gt || []).every(([k, v]) => Number(r[k]) > Number(v)));
+      const lebihDari = (a, v) => (Number.isFinite(Number(a)) && Number.isFinite(Number(v)) ? Number(a) > Number(v) : String(a) > String(v));
+      baris = baris.filter((r) => bisaBaca(nama, r) && Object.keys(q.f).every((k) => String(r[k]) === String(q.f[k])) && (q.gt || []).every(([k, v]) => lebihDari(r[k], v)));
       for (const k of q.urut.slice().reverse()) baris = baris.slice().sort((a, b) => (a[k] < b[k] ? -1 : a[k] > b[k] ? 1 : 0));
       if (q.dari !== null) baris = baris.slice(q.dari, q.sampai + 1);
+      if (q.batas) baris = baris.slice(0, q.batas);
       return { data: baris.map((r) => Object.assign({}, r)), error: null };
     }
     return chain;
