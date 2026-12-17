@@ -21,6 +21,7 @@ import { renderInstruktur } from "./instruktur.js";
 import * as PraktikUI from "./praktik-ui.js";
 import * as PraktikData from "./praktik-data.js";
 import * as Kunci from "./kunci.js";
+import { bukaBanding } from "./banding.js";
 import * as LaporanAkhirUI from "./laporan-akhir-ui.js";
 import * as Promo from "./promo.js";
 import * as UjianUI from "./ujian/index.js";
@@ -592,6 +593,8 @@ function challengeCard(m, ch) {
   const sendBtn = h("button", { type: "button", class: "btn" }, "Kirim jawaban");
   // Khusus instruktur: mengisi kunci jawaban dari database (tabel kunci_jawaban) lalu mengirimnya.
   const kunciBtn = ch && Kunci.adalahInstruktur() ? h("button", { type: "button", class: "btn", title: "Khusus instruktur: isi kunci jawaban lalu kirim" }, "Isi kunci (instruktur)") : null;
+  // Khusus instruktur: kode awal dan kunci jawaban berdampingan untuk ditayangkan di kelas. Isian editor tidak diubah.
+  const bandingBtn = kunciBtn ? h("button", { type: "button", class: "btn", title: "Khusus instruktur: tampilkan sebelum dan sesudah di layar penuh" }, "Bandingkan sebelum/sesudah") : null;
   const resetBtn = h("button", { type: "button", class: "btn btn-ghost" }, "Kembalikan kode awal");
   if (!bisa) {
     runBtn.disabled = true;
@@ -670,6 +673,18 @@ function challengeCard(m, ch) {
       sendBtn.click();
     });
 
+  if (bandingBtn)
+    bandingBtn.addEventListener("click", async () => {
+      bandingBtn.disabled = true;
+      const k = await Kunci.ambilKunci(COURSE.id, m.bab);
+      bandingBtn.disabled = false;
+      if (k.galat) {
+        result.replaceChildren(h("div", { class: "verdict fail" }, k.galat));
+        return;
+      }
+      bukaBanding({ judul: ch.judul, kunciCatatan: COURSE.id + "/" + m.bab, sebelum: ch.starter, sesudah: k.isi });
+    });
+
   sendBtn.addEventListener("click", async () => {
     markStarted(m.bab);
     sendBtn.disabled = true;
@@ -735,7 +750,7 @@ function challengeCard(m, ch) {
       Tata.gripTinggi(TATA, () => editor),
       h("label", { for: "stdin", class: "muted" }, "Masukan untuk tombol Jalankan (satu baris untuk setiap input)"),
       stdin,
-      h("div", { class: "actions" }, runBtn, ch ? sendBtn : null, ch ? resetBtn : null, kunciBtn),
+      h("div", { class: "actions" }, runBtn, ch ? sendBtn : null, ch ? resetBtn : null, kunciBtn, bandingBtn),
       out,
       banding,
       result

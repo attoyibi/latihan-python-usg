@@ -696,3 +696,20 @@ footer.pembuat a{color:var(--brand-strong);font-weight:600}
 #babList .mg-sisi{padding:12px 10px 2px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 #babList .mg-sisi.ini{color:var(--brand-strong)}
 @media (max-width:760px){.mg-alur{grid-template-columns:minmax(0,1fr)}.mg-baris{grid-template-columns:minmax(0,1fr)}.mg-baris .badge{justify-self:start}}
+
+/* Perbandingan sebelum/sesudah untuk dosen (js/banding.js). Selalu terang supaya terbaca di proyektor. */
+dialog.bd { width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; margin: 0; padding: 0; border: 0; background: #fff; color: #111; }
+.bd-kepala { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid #ccc; }
+.bd-kepala strong { flex: 1; font-size: 20px; }
+.bd-kepala .btn:not(.btn-primary) { color: #111; background: #eee; }
+.bd-catatan { padding: 10px 14px; background: #222; color: #fff; font-size: 17px; }
+.bd-baris { display: grid; grid-template-columns: 1fr 1fr; }
+.bd-baris > * { margin: 0; padding: 2px 14px; min-width: 0; }
+.bd-baris > * + * { border-left: 3px solid #999; }
+.bd-baris pre { font: var(--bd-huruf, 16px)/1.45 Consolas, monospace; white-space: pre-wrap; background: none; color: inherit; border-radius: 0; }
+.bd-ubah > :first-child { background: #fdeaea; }
+.bd-ubah > :last-child { background: #e6f6e6; }
+.bd-judul { position: sticky; top: 0; font-weight: 700; }
+.bd-judul > * { padding: 8px 14px; }
+.bd-judul > :first-child { background: #f8d0d0; }
+.bd-judul > :last-child { background: #cdeccd; }
