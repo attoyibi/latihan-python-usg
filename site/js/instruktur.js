@@ -20,7 +20,7 @@ import * as StatistikUI from "./statistik-ui.js";
 
 const LAMBANG = { "selesai-langsung": "✓", "selesai-bantuan": "✓*", sedang: "◐", belum: "○", unggah: "–" };
 
-let keadaan = { tab: "ringkasan", cid: "", data: null, saring: { prodi: "", angkatan: "", rombel: "", cari: "" }, belum: { bab: "", status: "" }, urut: "nama", muat: false, galat: "" };
+let keadaan = { tab: "ringkasan", semua: true, cid: "", data: null, saring: { prodi: "", angkatan: "", rombel: "", cari: "" }, belum: { bab: "", status: "" }, urut: "nama", muat: false, galat: "" };
 
 function formatWaktu(iso) {
   if (!iso) return "belum ada";
@@ -49,16 +49,18 @@ async function muat(cid, kuliah) {
   try {
     // Kolom persetujuan penelitian (migrasi 0007) dicoba dulu; bila belum ada, dashboard tetap jalan tanpanya.
     const ambilPeserta = (kolom) => ambilSemua(() => client.from("profiles").select(kolom).eq("peran", "peserta").order("id"));
-    const [peserta, progres, tempel] = await Promise.all([
+    const [peserta, progresSemua, tempel] = await Promise.all([
       ambilPeserta("id,nama,nim,kelas,prodi,angkatan,rombel,peran,riset_setuju,kode_riset").catch((e) => {
         if (!kolomBelumAda(e)) throw e;
         return ambilPeserta("id,nama,nim,kelas,prodi,angkatan,rombel,peran");
       }),
-      ambilSemua(() => client.from("progres").select("*").eq("matakuliah_id", cid).order("user_id").order("bab")),
+      // Progres semua mata kuliah: tab Ringkasan bisa menggabungkannya; tab lain memakai yang satu mata kuliah saja.
+      ambilSemua(() => client.from("progres").select("*").order("user_id").order("matakuliah_id").order("bab")),
       ambilSemua(() => client.from("aktivitas").select("user_id,bab,detail").eq("matakuliah_id", cid).eq("jenis", "tempel_diblokir").order("id")),
     ]);
     const praktik = kuliah ? await muatPraktik(client, kuliah) : { babs: [], denganB: new Set(), tahap: [], ada: true };
-    keadaan.data = { peserta, progres, tempel, praktik, diambil: new Date().toISOString() };
+    const progres = progresSemua.filter((x) => x.matakuliah_id === cid);
+    keadaan.data = { peserta, progres, progresSemua, tempel, praktik, diambil: new Date().toISOString() };
   } catch (e) {
     keadaan.galat = Auth.friendly(e);
     keadaan.data = null;
@@ -111,8 +113,11 @@ function tampilkan(main, kuliahAktif, kuliah) {
     tampilkan(main, kuliahAktif, kuliah);
   };
 
-  const selKuliah = h("select", { id: "dKuliah", "aria-label": "Mata kuliah" }, kuliahAktif.map((c) => h("option", { value: c.id, selected: c.id === kuliah.id ? "" : false }, c.nama)));
+  const gabung = keadaan.tab === "ringkasan" && keadaan.semua;
+  const selKuliah = h("select", { id: "dKuliah", "aria-label": "Mata kuliah" }, keadaan.tab === "ringkasan" ? h("option", { value: "", selected: gabung ? "" : false }, "Semua mata kuliah") : null, kuliahAktif.map((c) => h("option", { value: c.id, selected: !gabung && c.id === kuliah.id ? "" : false }, c.nama)));
   selKuliah.addEventListener("change", () => {
+    if (keadaan.tab === "ringkasan") keadaan.semua = !selKuliah.value;
+    if (!selKuliah.value) return tampilkan(main, kuliahAktif, kuliah);
     keadaan.cid = selKuliah.value;
     keadaan.data = null;
     IntegUI.reset();
@@ -187,7 +192,7 @@ function tampilkan(main, kuliahAktif, kuliah) {
     return;
   }
 
-  const { peserta, progres, tempel, praktik, diambil } = keadaan.data;
+  const { peserta, progres, progresSemua, tempel, praktik, diambil } = keadaan.data;
   const pil = pilihanSaringan(peserta);
   const buatMenu = (id, label, nilai, opsi, ubah) => {
     const s = h("select", { id, "aria-label": label }, h("option", { value: "" }, label + ": semua"), opsi.map((o) => h("option", { value: String(o), selected: String(o) === String(nilai) ? "" : false }, String(o))));
@@ -227,7 +232,8 @@ function tampilkan(main, kuliahAktif, kuliah) {
       renderInstruktur({ kuliahAktif });
     };
     const namaDosen = String(Auth.getProfile().nama || "").split(" ")[0];
-    main.replaceChildren(kepala, susunKartu({ rekap, kuliah, namaDosen, bukaTab }));
+    const semua = keadaan.semua ? { peserta: terpilih, progres: progresSemua, kuliah: kuliahAktif } : null;
+    main.replaceChildren(kepala, susunKartu({ rekap, kuliah, semua, namaDosen, bukaTab }));
     return;
   }
   // Praktik (Bagian A dan B) per peserta, dari tabel praktikum_tahap; kosong bila kuliah tanpa praktik atau migrasi 0008 belum ada.
