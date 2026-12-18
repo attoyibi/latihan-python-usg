@@ -28,7 +28,7 @@ begin
     select g.user_id, g.matakuliah_id, g.status, g.jumlah_jalankan, g.jumlah_kirim
     from public.progres g join p on p.id = g.user_id
   ),
-  bulan as (
+  per_bulan as (
     select to_char(mulai at time zone 'Asia/Jakarta', 'YYYY-MM') as bulan,
            count(distinct user_id) as pengguna,
            round(sum(aktif_detik) / 3600.0, 1) as jam
@@ -54,7 +54,7 @@ begin
     'jalankan', (select coalesce(sum(jumlah_jalankan), 0) from g),
     'kirim', (select coalesce(sum(jumlah_kirim), 0) from g),
     'selesai', (select count(*) from g where status = 'selesai'),
-    'bulan', (select coalesce(jsonb_agg(to_jsonb(bulan) order by bulan.bulan), '[]'::jsonb) from bulan),
+    'bulan', (select coalesce(jsonb_agg(to_jsonb(b) order by b.bulan), '[]'::jsonb) from per_bulan b),
     'matakuliah', (
       select coalesce(jsonb_agg(jsonb_build_object(
                'id', m.id, 'nama', m.nama,

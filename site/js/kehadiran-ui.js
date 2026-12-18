@@ -187,7 +187,7 @@ function tabKesiapan(ctx, a) {
       .map(({ b, s }) => {
         const [teks, jenis] = TEKS_SIAP[s.status];
         const kor = b.pertemuan.find((x) => x.n === j.pertemuan);
-        return h("div", { class: "kh-baris klik", onclick: () => dialogPeserta(ctx, b.p, a) }, h("span", {}, h("strong", {}, b.p.nama), kecil(b.p.nim || "")), h("span", {}, pil(teks, jenis)), h("span", { class: "muted" }, s.siap ? "selesai " + s.jamSebelum + " jam sebelum kelas" + (s.mepet ? " (mepet)" : "") + ", " + s.menit + " menit aktif" : s.menit + " menit aktif dalam 6 hari terakhir, " + s.kerja + " kali mengerjakan") + (kor && kor.koreksi ? " | dikoreksi dosen: " + (kor.koreksi.status === "hadir" ? "hadir" : "tidak hadir") : ""));
+        return h("div", { class: "kh-baris klik", onclick: () => dialogPeserta(ctx, b.p, a) }, h("span", {}, h("strong", {}, b.p.nama), kecil(b.p.nim || "")), h("span", {}, pil(teks, jenis)), h("span", { class: "muted" }, s.siap ? "selesai " + s.jamSebelum + " jam sebelum kelas" + (s.mepet ? " (mepet)" : "") + ", " + s.menit + " menit aktif" : s.menit + " menit aktif dalam 6 hari terakhir, " + s.kerja + " kali mengerjakan", kor && kor.koreksi ? " | dikoreksi dosen: " + (kor.koreksi.status === "hadir" ? "hadir" : "tidak hadir") : null));
       });
     bagian.push(kartu(
       h("h3", {}, kelas + ", " + labelPertemuan(j) + (j.dipindah ? " (dipindah)" : "")),
