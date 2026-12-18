@@ -16,6 +16,13 @@
       "babSampai": 7
     },
     {
+      "id": "uts-remidi",
+      "judul": "UTS Remidi Pemrograman Berorientasi Objek",
+      "jenis": "UTS",
+      "babDari": 1,
+      "babSampai": 7
+    },
+    {
       "id": "uas",
       "judul": "UAS Pemrograman Berorientasi Objek",
       "jenis": "UAS",

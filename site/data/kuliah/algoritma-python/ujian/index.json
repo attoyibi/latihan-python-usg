@@ -16,6 +16,13 @@
       "babSampai": 7
     },
     {
+      "id": "uts-remidi",
+      "judul": "UTS Remidi Algoritma dan Pemrograman",
+      "jenis": "UTS",
+      "babDari": 1,
+      "babSampai": 7
+    },
+    {
       "id": "uas",
       "judul": "UAS Algoritma dan Pemrograman",
       "jenis": "UAS",
