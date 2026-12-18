@@ -844,7 +844,27 @@
       },
       rpc: async (nama, args) => {
         if (nama.startsWith("ujian_")) return (await rpcUjian(nama, args)) || { data: null, error: { code: "42883", message: "function does not exist" } };
-        if (nama === "catat_denyut") {
+        if (nama === "statistik_platform") {
+          if (!instruktur()) return { data: null, error: { code: "42501", message: "hanya instruktur" } };
+          const ids = new Set(Object.values(db.profiles).filter((p) => p.peran !== "instruktur").map((p) => p.id));
+          const s = (db.sesi_belajar || []).filter((x) => ids.has(x.user_id) && x.aktif_detik > 0);
+          const g = (db.progres || []).filter((x) => ids.has(x.user_id));
+          const jam = (xs) => Math.round(xs.reduce((n, x) => n + x.aktif_detik, 0) / 360) / 10;
+          const orang = (xs) => new Set(xs.map((x) => x.user_id)).size;
+          const sejakHari = (n) => s.filter((x) => Date.now() - Date.parse(x.mulai) <= n * 86400000);
+          const jumlah = (xs, k) => xs.reduce((n, x) => n + (x[k] || 0), 0);
+          const perBulan = [...new Set(s.map((x) => x.mulai.slice(0, 7)))].sort();
+          const mk = [["algoritma-python", "Algoritma dan Pemrograman"], ["pbo-java", "Pemrograman Berorientasi Objek"]];
+          return { error: null, data: {
+            diambil: new Date().toISOString(), sejak: s.map((x) => x.mulai).sort()[0] || null,
+            pengguna: ids.size, pernah_belajar: orang(s), aktif_7: orang(sejakHari(7)), aktif_30: orang(sejakHari(30)),
+            jam: jam(s), sesi: s.filter((x) => x.aktif_detik >= 60).length,
+            jalankan: jumlah(g, "jumlah_jalankan"), kirim: jumlah(g, "jumlah_kirim"), selesai: g.filter((x) => x.status === "selesai").length,
+            bulan: perBulan.map((b) => { const xs = s.filter((x) => x.mulai.startsWith(b)); return { bulan: b, pengguna: orang(xs), jam: jam(xs) }; }),
+            matakuliah: mk.map(([id, nama]) => { const xs = s.filter((x) => x.matakuliah_id === id); const gs = g.filter((x) => x.matakuliah_id === id); return { id, nama, pengguna: orang(xs), jam: jam(xs), selesai: gs.filter((x) => x.status === "selesai").length, jalankan: jumlah(gs, "jumlah_jalankan") }; }),
+          } };
+        }
+        if (nama === "catat_denyut") {
           if (!db.session) return { data: null, error: { code: "42501", message: "harus masuk dulu" } };
           const uid = uidSaya();
           if (!db.profiles[uid]) return { data: null, error: null };

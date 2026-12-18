@@ -928,5 +928,28 @@ console.log("\n== Tahap K: skrip pemeriksa migrasi ==");
   cek("semua migrasi 0001 sampai 0015 terbaca terpasang", !!baris && kolom.every((k) => baris[k] === true), JSON.stringify(baris));
 }
 
+console.log("\n== Tahap L: statistik platform (0016) ==");
+{
+  const pasang = await db.exec(migrasi("0016_statistik_platform.sql")).then(() => null, (e) => String(e.message));
+  cek("0016 terpasang tanpa galat", !pasang, pasang);
+  await db.exec("reset role");
+  const sebagai = async (uid) => {
+    await db.exec("reset role");
+    await db.query("select set_config('request.jwt.claim.sub', $1, false)", [uid]);
+    await db.exec("set role authenticated");
+    return q("select public.statistik_platform() as s");
+  };
+  const dosen = await sebagai(IN);
+  const s = dosen.rows && dosen.rows[0].s;
+  cek("instruktur mendapat angka gabungan", !!s && typeof s.pengguna === "number" && Array.isArray(s.bulan) && Array.isArray(s.matakuliah), dosen.error);
+  cek("hasil tidak memuat nama atau NIM", !!s && !/"(nim|user_id|email)"/.test(JSON.stringify(s)));
+  const peserta = await sebagai(U1);
+  cek("peserta ditolak", !!peserta.error && peserta.code === "42501", JSON.stringify(peserta));
+  await db.exec("reset role; set role anon");
+  const tamu = await q("select public.statistik_platform()");
+  cek("pengunjung ditolak", !!tamu.error, JSON.stringify(tamu));
+  await db.exec("reset role");
+}
+
 console.log(gagal ? `\n${gagal} dari ${total} uji GAGAL.` : `\nSemua ${total} uji lulus.`);
 process.exit(gagal ? 1 : 0);
