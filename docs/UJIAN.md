@@ -98,3 +98,10 @@ node tools/ujian/uji_ujian_java.mjs pbo-java        # Tahap 1 dan butir Tahap 2 
 
 ## Mencoba di komputer sendiri
 `python tools/server_uji.py`, buka `http://localhost:8124/`, masuk sebagai `dosen@kampus.ac.id` (kata sandi di `tools/klien-tiruan.js`). Klien tiruan meniru tabel dan fungsi ujian; kuncinya dibaca dari `kunci/ujian/<id>.json`. `?tanpa0010=1` meniru proyek yang belum menjalankan migrasi.
+
+## Remidi dan susulan (migrasi 0017)
+
+Dosen: tab Ujian > kartu UTS > "Remidi & Susulan". Isi batas lulus, periksa centang, atur buka dan tutup, lalu buka.
+Hanya peserta di daftar itu yang bisa memulai `uts-remidi` (ditegakkan `ujian_jadwal_saya`, bukan jadwal kelas).
+Peserta melihat satu tombol di bawah kartu UTS. Nilai akhir (dosen saja, bisa diunduh CSV): remidi dibatasi sebesar
+batas lulus dan tidak lebih rendah dari UTS; susulan apa adanya; dosen bisa menetapkan sendiri.

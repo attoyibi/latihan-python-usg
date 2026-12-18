@@ -46,18 +46,41 @@ export function kartuUjian(kuliah, userId) {
     if (!daftar.length) return;
     show(el, html`<h2>Ujian</h2>
       <p class="muted">Ujian berjalan satu kali duduk: Tahap 1 (koding dan teori) lalu Tahap 2 (pertanyaan tentang kodemu sendiri), nilai keluar otomatis. Coba <strong>simulasi</strong> dulu supaya terbiasa dengan setiap tahap; soalnya lebih mudah dan nilainya tidak dihitung.</p>
-      <div class="uj-daftar">${daftar.map((u) => {
+      <div class="uj-daftar">${daftar.filter((u) => !u.remidiDari).map((u) => {
         const st = statusLokal(userId, kuliah.id, u.id);
         return html`<a class="uj-item" href="#k/${kuliah.id}/ujian/${u.id}"><span><strong>${u.judul}</strong><br><span class="muted small">Bab ${u.babDari}–${u.babSampai}</span></span><span class="uj-lencana">${u.latihan ? html`<span class="badge info">Simulasi · boleh diulang</span>` : ''}<span class="badge ${st === 'selesai' ? 'ok' : st === 'belum' ? '' : 'warn'}">${LABEL[st]}</span></span></a>`;
       })}</div>`);
     el.hidden = false;
+    // Remidi atau susulan hanya tampil bagi peserta yang dibuka dosen: satu tombol di bawah ujian asalnya.
+    server.remidiSaya(kuliah.id).then((milik) => {
+      for (const r of milik || []) {
+        const ulang = daftar.find((u) => u.remidiDari === r.ujian_id);
+        const item = el.querySelector(`a.uj-item[href="#k/${kuliah.id}/ujian/${r.ujian_id}"]`);
+        if (!ulang || !item) continue;
+        const st = statusLokal(userId, kuliah.id, ulang.id);
+        const kini = Date.parse(r.sekarang);
+        const tgl = (iso) => new Date(iso).toLocaleString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        const nama = r.jenis === 'susulan' ? 'Susulan' : 'Remidi';
+        const buka = kini >= Date.parse(r.buka) && kini < Date.parse(r.tutup);
+        const teks = st === 'selesai' ? `${nama} sudah dikerjakan`
+          : st !== 'belum' ? `Lanjutkan ${r.jenis}`
+          : kini < Date.parse(r.buka) ? `${nama} dibuka ${tgl(r.buka)}`
+          : buka ? `Kerjakan ${r.jenis} · sampai ${tgl(r.tutup)}`
+          : `${nama} sudah ditutup`;
+        const aktif = st === 'stage1' || st === 'stage2' || (st === 'belum' && buka);
+        item.after(Object.assign(document.createElement('a'), { className: `btn btn-sm uj-lihat-hasil${aktif ? ' btn-primary' : ''}`, href: `#k/${kuliah.id}/ujian/${ulang.id}`, textContent: teks }));
+      }
+    }).catch(() => {});
     // Hasil yang sudah diterbitkan dosen: tombol di bawah ujiannya. Gagal (mis. server belum siap) = tanpa tombol.
     server.hasilDaftar().then((hasil) => {
       for (const x of (hasil || []).filter((h) => h.matakuliah_id === kuliah.id)) {
-        const item = el.querySelector(`a.uj-item[href="#k/${kuliah.id}/ujian/${x.ujian_id}"]`);
+        // Hasil remidi/susulan menempel pada ujian asalnya.
+        const asal = daftar.find((u) => u.id === x.ujian_id)?.remidiDari;
+        const item = el.querySelector(`a.uj-item[href="#k/${kuliah.id}/ujian/${asal || x.ujian_id}"]`);
         if (!item) continue;
-        const a = Object.assign(document.createElement('a'), { className: 'btn btn-primary btn-sm uj-lihat-hasil', href: `#k/${kuliah.id}/ujian/${x.ujian_id}/hasil`, textContent: 'Lihat hasil pengerjaan' });
+        const a = Object.assign(document.createElement('a'), { className: 'btn btn-primary btn-sm uj-lihat-hasil', href: `#k/${kuliah.id}/ujian/${x.ujian_id}/hasil`, textContent: asal ? 'Lihat hasil remidi/susulan' : 'Lihat hasil pengerjaan' });
         item.after(a);
+        if (asal) continue;
         // Status di perangkat ini bisa "Belum dimulai" (ujian dikerjakan di perangkat lain): hasil terbit berarti selesai.
         const lencana = item.querySelector('.uj-lencana .badge:last-child');
         if (lencana) Object.assign(lencana, { className: 'badge ok', textContent: LABEL.selesai });

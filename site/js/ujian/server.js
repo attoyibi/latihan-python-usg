@@ -128,6 +128,32 @@ export async function bacaProfil() {
   return data || [];
 }
 
+// ---------- remidi dan susulan (migrasi 0017) ----------
+export async function bacaAtur(mk, ujian) {
+  const { data, error } = await klien().from('ujian_atur').select('*').eq('matakuliah_id', mk).eq('ujian_id', ujian);
+  if (error) throw galat(error);
+  return (data || [])[0] || null;
+}
+export async function simpanAtur(baris) {
+  const { error } = await klien().from('ujian_atur').upsert(baris, { onConflict: 'matakuliah_id,ujian_id' });
+  if (error) throw galat(error);
+}
+export async function bacaRemidi(mk, ujian) {
+  const { data, error } = await klien().from('ujian_remidi').select('*').eq('matakuliah_id', mk).eq('ujian_id', ujian);
+  if (error) throw galat(error);
+  return data || [];
+}
+export async function simpanRemidi(rows) {
+  const { error } = await klien().from('ujian_remidi').upsert(rows, { onConflict: 'matakuliah_id,ujian_id,user_id' });
+  if (error) throw galat(error);
+}
+export async function hapusRemidi(mk, ujian, userId) {
+  const { error } = await klien().from('ujian_remidi').delete().eq('matakuliah_id', mk).eq('ujian_id', ujian).eq('user_id', userId);
+  if (error) throw galat(error);
+}
+// Peserta: remidi/susulan yang dibuka untuk dirinya.
+export const remidiSaya = (mk) => rpc('ujian_remidi_saya', { p_mk: mk });
+
 // ---------- penilaian dan hasil (migrasi 0014) ----------
 const ambil = async (permintaan) => {
   const { data, error } = await permintaan;

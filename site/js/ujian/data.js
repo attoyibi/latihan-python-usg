@@ -91,6 +91,7 @@ export async function tandaiSelesai() {
 }
 // Simulasi: nilai tidak dihitung dan boleh diulang dari awal (server memeriksa lewat jadwal boleh_ulang).
 export const isLatihan = () => ctx.meta.latihan === true;
+export const isRemidi = () => !!ctx.meta.remidiDari;
 // { code: {idSoal: kode}, theory: {idSoal: teks} }: simulasi (semua peserta) atau UTS/UAS (hanya instruktur); selain itu null.
 export const contohJawaban = () => base?.contoh || null;
 export const templates = () => base.templates;

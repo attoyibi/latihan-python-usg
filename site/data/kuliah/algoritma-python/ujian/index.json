@@ -17,6 +17,7 @@
     },
     {
       "id": "uts-remidi",
+      "remidiDari": "uts",
       "judul": "UTS Remidi Algoritma dan Pemrograman",
       "jenis": "UTS",
       "babDari": 1,

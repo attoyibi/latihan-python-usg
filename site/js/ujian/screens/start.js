@@ -1,4 +1,4 @@
-import { getExam, startExam, peserta, isLatihan, jadwal } from '../data.js';
+import { getExam, startExam, peserta, isLatihan, isRemidi, jadwal } from '../data.js';
 import { getRunner } from '../runner.js';
 import { bahasa } from '../bahasa.js';
 import { html, show, $ } from '../ui.js';
@@ -21,10 +21,10 @@ export function render(root, ctx) {
   // Dosen tidak dihalangi jadwal: keterangan jadwal tetap tampil, tetapi ia boleh memulai kapan saja untuk memeriksa soal.
   const dosen = me.peran === 'instruktur';
   const infoJadwal = !j.info
-    ? html`<div class="callout warn"><strong>Belum dijadwalkan.</strong> Pengajar belum membuka ujian ini untuk kelasmu (${me.kelas}). Ujian baru bisa dibuka dan dimulai setelah pengajar mengatur jadwalnya.</div>`
+    ? html`<div class="callout warn"><strong>Belum dijadwalkan.</strong> ${isRemidi() ? 'Ujian ini hanya untuk peserta remidi atau susulan yang dibuka pengajar.' : `Pengajar belum membuka ujian ini untuk kelasmu (${me.kelas}). Ujian baru bisa dibuka dan dimulai setelah pengajar mengatur jadwalnya.`}</div>`
     : j.buka
-      ? html`<div class="callout ok"><strong>Dibuka untuk ${j.info.kelas === '*' ? 'semua kelas' : `kelas ${j.info.kelas}`}</strong> sampai ${waktu(j.info.tutup)}. Mulai sebelum waktu itu.</div>`
-      : html`<div class="callout warn"><strong>Belum dibuka.</strong> Ujian ini baru bisa dibuka dan dimulai pada ${waktu(j.info.buka)} (ditutup ${waktu(j.info.tutup)}), jadwal ${j.info.kelas === '*' ? 'semua kelas' : `kelas ${j.info.kelas}`}. ${Date.parse(j.info.tutup) < Date.now() ? 'Jadwal ini sudah lewat; hubungi pengajarmu.' : 'Muat ulang halaman saat waktunya tiba.'}</div>`;
+      ? html`<div class="callout ok"><strong>Dibuka untuk ${isRemidi() ? 'kamu' : j.info.kelas === '*' ? 'semua kelas' : `kelas ${j.info.kelas}`}</strong> sampai ${waktu(j.info.tutup)}. Mulai sebelum waktu itu.</div>`
+      : html`<div class="callout warn"><strong>Belum dibuka.</strong> Ujian ini baru bisa dibuka dan dimulai pada ${waktu(j.info.buka)} (ditutup ${waktu(j.info.tutup)}), jadwal ${isRemidi() ? 'untukmu' : j.info.kelas === '*' ? 'semua kelas' : `kelas ${j.info.kelas}`}. ${Date.parse(j.info.tutup) < Date.now() ? 'Jadwal ini sudah lewat; hubungi pengajarmu.' : 'Muat ulang halaman saat waktunya tiba.'}</div>`;
   show(root, html`
     <div class="page-head"><h1>${exam.title}</h1><p>Halo, ${me.nama}. Ujian ini berjalan sendiri dari awal sampai nilai keluar, dalam satu kali duduk.</p></div>
     <section class="card">

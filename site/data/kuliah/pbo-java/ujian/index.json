@@ -17,6 +17,7 @@
     },
     {
       "id": "uts-remidi",
+      "remidiDari": "uts",
       "judul": "UTS Remidi Pemrograman Berorientasi Objek",
       "jenis": "UTS",
       "babDari": 1,

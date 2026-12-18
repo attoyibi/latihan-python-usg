@@ -955,5 +955,40 @@ console.log("\n== Tahap L: statistik platform (0016) ==");
   await db.exec("reset role");
 }
 
+console.log("\n== Tahap M: remidi dan susulan (0017) ==");
+{
+  const MK = "algoritma-python";
+  const A = "77777777-7777-7777-7777-777777777777";
+  const B = "66666666-6666-6666-6666-666666666666";
+  await db.exec("reset role");
+  const pasang = () => db.exec(migrasi("0017_ujian_remidi.sql")).then(() => null, (e) => String(e.message));
+  cek("0017 terpasang tanpa galat", !(await pasang()));
+  cek("0017 aman dijalankan ulang", !(await pasang()));
+  const rpc = (uid, sql, ...p) => sebagai("authenticated", uid, () => q(sql, p));
+  const mulai = (uid) => rpc(uid, "select public.ujian_mulai($1, 'uts-remidi', 60) as s", MK);
+  const buka = (uid, user, dari, sampai) => rpc(uid, `insert into public.ujian_remidi (matakuliah_id, ujian_id, user_id, jenis, buka, tutup) values ($1, 'uts', $2, 'remidi', now() + interval '${dari}', now() + interval '${sampai}')`, MK, user);
+  await db.query("delete from public.ujian_sesi where ujian_id = 'uts-remidi'");
+  // Jadwal kelas "semua" untuk ujian remidi tidak lagi membukanya bagi siapa pun.
+  await db.query("insert into public.ujian_jadwal (matakuliah_id, ujian_id, kelas, buka, tutup) values ($1, 'uts-remidi', '*', now() - interval '1 hour', now() + interval '1 hour')", [MK]);
+  cek("tanpa daftar remidi peserta tidak bisa mulai, walau ada jadwal kelas", ditolak(await mulai(A), "P0001"));
+  cek("peserta tidak bisa memasukkan dirinya ke daftar remidi", ditolak(await buka(A, A, "-1 minute", "1 hour"), RLS));
+  cek("peserta tidak bisa mengisi batas lulus", ditolak(await rpc(A, "insert into public.ujian_atur (matakuliah_id, ujian_id, batas_lulus) values ($1, 'uts', 0)", MK), RLS));
+  cek("instruktur mengisi batas lulus", !(await rpc(IN, "insert into public.ujian_atur (matakuliah_id, ujian_id, batas_lulus) values ($1, 'uts', 60)", MK)).error);
+  cek("instruktur membuka remidi untuk A", !(await buka(IN, A, "-1 minute", "1 hour")).error);
+  cek("instruktur menjadwalkan remidi B besok", !(await buka(IN, B, "1 day", "2 days")).error);
+  cek("peserta tidak bisa membaca tabel remidi", (await rpc(A, "select * from public.ujian_remidi")).rows.length === 0);
+  const milik = (await rpc(A, "select public.ujian_remidi_saya($1) as d", MK)).rows[0].d;
+  cek("peserta mendapat hanya daftarnya sendiri, tanpa nilai dan catatan", milik.length === 1 && milik[0].jenis === "remidi" && !("nilai_akhir" in milik[0]) && !("catatan" in milik[0]), JSON.stringify(milik));
+  cek("pengunjung (anon) ditolak memanggil ujian_remidi_saya", ditolak(await sebagai("anon", null, () => q("select public.ujian_remidi_saya('algoritma-python')")), RLS));
+  cek("B belum waktunya: ditolak", ditolak(await mulai(B), "P0001"));
+  const a = await mulai(A);
+  cek("A memulai remidi dalam waktunya", !a.error && !!a.rows[0].s.sesi, a.error);
+  // Ujian biasa tetap memakai jadwal kelas.
+  await db.query("insert into public.ujian_jadwal (matakuliah_id, ujian_id, kelas, buka, tutup) values ($1, 'uts', '*', now() - interval '1 hour', now() + interval '1 hour') on conflict (matakuliah_id, ujian_id, kelas) do update set buka = excluded.buka, tutup = excluded.tutup", [MK]);
+  const st = (await rpc(U2, "select public.ujian_status($1, 'uts') as s", MK)).rows[0].s;
+  cek("ujian biasa tetap dibuka lewat jadwal kelas", !!st.jadwal, JSON.stringify(st.jadwal));
+  await db.exec("reset role");
+}
+
 console.log(gagal ? `\n${gagal} dari ${total} uji GAGAL.` : `\nSemua ${total} uji lulus.`);
 process.exit(gagal ? 1 : 0);

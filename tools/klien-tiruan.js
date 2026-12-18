@@ -320,6 +320,10 @@
   }
   const rombelDari = (kelas) => { const m = /^[A-Z]+-\d{4}-([A-Z])$/.exec(kelas || ""); return m ? m[1] : null; };
   function jadwalSaya(mk, uj) {
+    if (/-remidi$/.test(uj)) {
+      const r = ujianTabel("ujian_remidi").find((x) => x.matakuliah_id === mk && x.ujian_id === uj.replace(/-remidi$/, "") && x.user_id === uidSaya());
+      return r ? { kelas: "*", buka: r.buka, tutup: r.tutup, menit: null, boleh_ulang: false } : null;
+    }
     const p = db.profiles[uidSaya()] || {};
     const cocok = ujianTabel("ujian_jadwal").filter((j) => j.matakuliah_id === mk && j.ujian_id === uj && (j.kelas === "*" || j.kelas === p.kelas || j.kelas === rombelDari(p.kelas)));
     cocok.sort((a, b) => (a.kelas === "*") - (b.kelas === "*") || Date.parse(b.buka) - Date.parse(a.buka));
@@ -338,7 +342,7 @@
   }
   // Penilaian (migrasi 0014). ?tanpa0014=1 meniru proyek yang belum menjalankannya.
   const TANPA_0014 = /[?&]tanpa0014=1/.test(location.search);
-  const NILAI = { ujian_nilai: ["user_id", "matakuliah_id", "ujian_id"], ujian_terbit: ["matakuliah_id", "ujian_id", "jenis", "sasaran"], ujian_analisis: ["user_id", "matakuliah_id", "ujian_id"], ujian_analisis_kelas: ["matakuliah_id", "ujian_id"] };
+  const NILAI = { ujian_nilai: ["user_id", "matakuliah_id", "ujian_id"], ujian_terbit: ["matakuliah_id", "ujian_id", "jenis", "sasaran"], ujian_analisis: ["user_id", "matakuliah_id", "ujian_id"], ujian_analisis_kelas: ["matakuliah_id", "ujian_id"], ujian_atur: ["matakuliah_id", "ujian_id"], ujian_remidi: ["matakuliah_id", "ujian_id", "user_id"] };
   function bolehLihat(uid, mk, uj) {
     const t = ujianTabel("ujian_terbit").filter((x) => x.matakuliah_id === mk && x.ujian_id === uj);
     const orang = t.find((x) => x.jenis === "peserta" && x.sasaran === uid);
@@ -395,6 +399,7 @@
       if (!instruktur()) return { data: null, error: { code: "42501", message: "hanya instruktur" } };
       return { data: await kunciUjian(), error: null };
     }
+    if (nama === "ujian_remidi_saya") return { data: ujianTabel("ujian_remidi").filter((r) => r.matakuliah_id === a.p_mk && r.user_id === uid).map((r) => ({ ujian_id: r.ujian_id, jenis: r.jenis, buka: r.buka, tutup: r.tutup, sekarang: new Date().toISOString() })), error: null };
     if (nama === "ujian_status") return { data: statusUjian(a.p_mk, a.p_ujian), error: null };
     if (nama === "ujian_mulai") {
       if (!sesi()) {

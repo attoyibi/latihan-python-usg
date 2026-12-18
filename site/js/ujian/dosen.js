@@ -9,6 +9,7 @@ import { pilihanSaringan } from '../rekap.js';
 import { buatDummy } from './dummy.js';
 import { unduhPdfPeserta, unduhPdfSemua, unduhCsvAnalisis, unduhFormatHasil } from './ekspor.js';
 import { html, show, $, $$, ask, download } from './ui.js';
+import { pasangRemidi } from './remidi-dosen.js';
 
 const STATUS = { belum: 'Belum mulai', stage1: 'Tahap 1', stage2: 'Tahap 2', selesai: 'Selesai' };
 const fmtWaktu = (iso) => (iso ? new Date(iso).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: new Date(iso).getFullYear() === new Date().getFullYear() ? undefined : 'numeric', hour: '2-digit', minute: '2-digit' }) : '–');
@@ -215,6 +216,7 @@ export async function renderTabDosen({ main, kepala, kuliah }) {
       <div class="task-head"><h2>${u.judul} <span class="muted small">Bab ${u.babDari}–${u.babSampai}</span></h2>${u.latihan ? html`<span class="badge info">Simulasi</span>` : ''}</div>
       <p class="small muted">Tahap 1 bawaan ${menitBawaan} menit. Peserta hanya bisa mulai saat jadwal kelasnya buka; jadwal kelas tertentu didahulukan dari "Semua kelas".</p>
 
+      ${u.remidiDari ? html`<p class="callout">Ujian ini tidak memakai jadwal kelas. Buka untuk peserta tertentu di bagian <strong>Remidi &amp; Susulan</strong> pada ${daftar.find((x) => x.id === u.remidiDari)?.judul}.</p>` : html`
       <h3>Jadwal</h3>
       ${jd.length ? html`<div class="tablewrap"><table><thead><tr><th>Kelas</th><th>Buka</th><th>Tutup</th><th>Durasi Tahap 1</th><th>Boleh diulang</th><th>Status</th><th></th></tr></thead><tbody>
         ${jd.map((j) => { const [c, t] = statusJadwal(j); return html`<tr><td>${j.kelas === '*' ? 'Semua kelas' : j.kelas}</td><td>${fmtWaktu(j.buka)}</td><td>${fmtWaktu(j.tutup)}</td><td>${j.menit || menitBawaan} menit</td><td>${j.boleh_ulang ? 'Ya' : 'Tidak'}</td><td><span class="badge ${c}">${t}</span></td>
@@ -228,7 +230,8 @@ export async function renderTabDosen({ main, kepala, kuliah }) {
         <label class="field uj-cek"><input type="checkbox" name="boleh_ulang" ${u.latihan ? 'checked' : ''}> <span>Peserta boleh mengulang</span></label>
         <div class="field"><button class="btn btn-primary" type="submit">Simpan jadwal</button></div>
       </form>
-      <p class="small muted">Menyimpan jadwal untuk kelas yang sudah punya jadwal akan menggantinya. "Tutup" adalah batas untuk MEMULAI; peserta yang sudah mulai tetap menyelesaikan waktunya.</p>
+      <p class="small muted">Menyimpan jadwal untuk kelas yang sudah punya jadwal akan menggantinya. "Tutup" adalah batas untuk MEMULAI; peserta yang sudah mulai tetap menyelesaikan waktunya.</p>`}
+      ${daftar.some((x) => x.remidiDari === u.id) ? html`<div data-remidi></div>` : ''}
 
       <h3>Akomodasi waktu</h3>
       ${ak.length ? html`<ul class="uj-ak">${ak.map((a) => { const p = data.profil[a.user_id] || {}; return html`<li>${p.nama || a.user_id} <span class="muted small">${p.nim || ''} · ${p.kelas || ''}</span> · waktu ×${Number(a.faktor)} <button class="btn btn-sm btn-ghost" type="button" data-hapus-ak="${a.user_id}">Hapus</button></li>`; })}</ul>` : html`<p class="small muted">Belum ada. Akomodasi mengalikan durasi Tahap 1 untuk peserta tertentu, dan berlaku saat peserta itu menekan Mulai.</p>`}
@@ -283,7 +286,12 @@ export async function renderTabDosen({ main, kepala, kuliah }) {
       const uid = sec.dataset.ujian;
       const u = daftar.find((x) => x.id === uid);
       pasangPantau(sec);
-      $('[data-form-jadwal]', sec).addEventListener('submit', (e) => {
+      const wadahRemidi = $('[data-remidi]', sec);
+      if (wadahRemidi) {
+        const ulang = daftar.find((x) => x.remidiDari === uid);
+        pasangRemidi(wadahRemidi, { kuliah, asal: u, ulang, examAsal: examLengkap(uid), examUlang: examLengkap(ulang.id), sesi: data.sesi, profil: data.profilList });
+      }
+      $('[data-form-jadwal]', sec)?.addEventListener('submit', (e) => {
         e.preventDefault();
         const f = new FormData(e.currentTarget);
         const buka = f.get('buka'), tutup = f.get('tutup');
