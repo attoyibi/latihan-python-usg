@@ -15,10 +15,11 @@ import { muatIndeks } from "./praktik-data.js";
 import { rekapPraktik, masihBelum, MODE_BELUM } from "./praktik.js";
 import { SEL, SEL_TEKS, susunRekap, saringPeserta, pilihanSaringan, buatCsv, ambilSemua, AMBANG_TERSANGKUT } from "./rekap.js";
 import * as UjianUI from "./ujian/index.js";
+import { susunKartu } from "./ringkasan-ui.js";
 
 const LAMBANG = { "selesai-langsung": "✓", "selesai-bantuan": "✓*", sedang: "◐", belum: "○", unggah: "–" };
 
-let keadaan = { tab: "progres", cid: "", data: null, saring: { prodi: "", angkatan: "", rombel: "", cari: "" }, belum: { bab: "", status: "" }, urut: "nama", muat: false, galat: "" };
+let keadaan = { tab: "ringkasan", cid: "", data: null, saring: { prodi: "", angkatan: "", rombel: "", cari: "" }, belum: { bab: "", status: "" }, urut: "nama", muat: false, galat: "" };
 
 function formatWaktu(iso) {
   if (!iso) return "belum ada";
@@ -134,8 +135,8 @@ function tampilkan(main, kuliahAktif, kuliah) {
     "section",
     { class: "card" },
     h("h2", {}, "Dashboard instruktur"),
-    h("p", { class: "muted" }, keadaan.tab === "nilai" ? "Menilai hasil ujian, mengoreksi nilai dan alasannya, lalu menerbitkannya ke kelas atau peserta tertentu." : keadaan.tab === "ujian" ? "Ujian UTS/UAS mata kuliah ini: jadwal, aturan, dan coba alurnya sendiri." : keadaan.tab === "jejak" ? "Semua peserta yang masuk, apa yang mereka kerjakan (berhasil maupun gagal), dan putar ulang cara mereka menulis." : keadaan.tab === "akhir" ? "Laporan akhir tiap peserta: gabungan semua bab (kode latihan, kode praktik, refleksi) dan form akhir, bisa dibuka dan diunduh sebagai PDF." : keadaan.tab === "praktik" ? "Kemajuan peserta pada praktik tiap bab: yang sudah lulus, yang macet, dan kode praktik mereka." : keadaan.tab === "riset" ? "Perilaku belajar peserta yang menyetujui, dan ekspor data anonim untuk penelitian." : keadaan.tab === "kehadiran" ? "Kesiapan sebelum kelas, kehadiran per pertemuan, aktivitas per hari dan minggu, dan keaktifan, mengikuti jadwal tiap kelas." : keadaan.tab === "laporan" ? "Baca laporan praktikum peserta dan beri nilai dengan rubrik." : keadaan.tab === "progres" ? "Siapa yang sudah paham, siapa yang masih memakai bantuan, dan siapa yang tersangkut. Data diambil dari akun peserta di Supabase." : "Sinyal untuk memilih siapa yang perlu ditanya langsung. Bukan bukti kecurangan."),
-    h("div", { class: "tabs", role: "tablist", "aria-label": "Bagian dashboard" }, tab("progres", "Progres"), tab("integritas", "Sinyal integritas"), tab("laporan", "Laporan"), tab("kehadiran", "Kehadiran"), tab("jejak", "Jejak peserta"), tab("riset", "Riset"), tab("praktik", "Praktik"), tab("akhir", "Laporan akhir"), kuliah.ujian === true ? tab("ujian", "Ujian") : null, kuliah.ujian === true ? tab("nilai", "Penilaian") : null),
+    h("p", { class: "muted" }, keadaan.tab === "ringkasan" ? "Gambaran satu layar: kemajuan kelas, peringkat, ketuntasan, dan yang perlu dibantu." : keadaan.tab === "nilai" ? "Menilai hasil ujian, mengoreksi nilai dan alasannya, lalu menerbitkannya ke kelas atau peserta tertentu." : keadaan.tab === "ujian" ? "Ujian UTS/UAS mata kuliah ini: jadwal, aturan, dan coba alurnya sendiri." : keadaan.tab === "jejak" ? "Semua peserta yang masuk, apa yang mereka kerjakan (berhasil maupun gagal), dan putar ulang cara mereka menulis." : keadaan.tab === "akhir" ? "Laporan akhir tiap peserta: gabungan semua bab (kode latihan, kode praktik, refleksi) dan form akhir, bisa dibuka dan diunduh sebagai PDF." : keadaan.tab === "praktik" ? "Kemajuan peserta pada praktik tiap bab: yang sudah lulus, yang macet, dan kode praktik mereka." : keadaan.tab === "riset" ? "Perilaku belajar peserta yang menyetujui, dan ekspor data anonim untuk penelitian." : keadaan.tab === "kehadiran" ? "Kesiapan sebelum kelas, kehadiran per pertemuan, aktivitas per hari dan minggu, dan keaktifan, mengikuti jadwal tiap kelas." : keadaan.tab === "laporan" ? "Baca laporan praktikum peserta dan beri nilai dengan rubrik." : keadaan.tab === "progres" ? "Siapa yang sudah paham, siapa yang masih memakai bantuan, dan siapa yang tersangkut. Data diambil dari akun peserta di Supabase." : "Sinyal untuk memilih siapa yang perlu ditanya langsung. Bukan bukti kecurangan."),
+    h("div", { class: "tabs", role: "tablist", "aria-label": "Bagian dashboard" }, tab("ringkasan", "Ringkasan"), tab("progres", "Progres"), tab("integritas", "Sinyal integritas"), tab("laporan", "Laporan"), tab("kehadiran", "Kehadiran"), tab("jejak", "Jejak peserta"), tab("riset", "Riset"), tab("praktik", "Praktik"), tab("akhir", "Laporan akhir"), kuliah.ujian === true ? tab("ujian", "Ujian") : null, kuliah.ujian === true ? tab("nilai", "Penilaian") : null),
     h("div", { class: "filters" }, h("label", {}, "Mata kuliah ", selKuliah), h("button", { type: "button", class: "btn btn-sm", onclick: baru }, "Muat ulang"))
   );
 
@@ -215,6 +216,15 @@ function tampilkan(main, kuliahAktif, kuliah) {
   const terpilih = saringPeserta(peserta, keadaan.saring);
   const rekap = susunRekap({ peserta: terpilih, progres, materi, tempel });
   const { ringkasan } = rekap;
+  if (keadaan.tab === "ringkasan") {
+    const bukaTab = (id) => {
+      keadaan.tab = id;
+      renderInstruktur({ kuliahAktif });
+    };
+    const namaDosen = String(Auth.getProfile().nama || "").split(" ")[0];
+    main.replaceChildren(kepala, susunKartu({ rekap, kuliah, namaDosen, bukaTab }));
+    return;
+  }
   // Praktik (Bagian A dan B) per peserta, dari tabel praktikum_tahap; kosong bila kuliah tanpa praktik atau migrasi 0008 belum ada.
   const adaPraktik = !!praktik && praktik.babs.length > 0 && praktik.ada;
   const rekapP = adaPraktik ? rekapPraktik({ peserta: terpilih, tahap: praktik.tahap, babs: praktik.babs, denganB: praktik.denganB }) : null;
