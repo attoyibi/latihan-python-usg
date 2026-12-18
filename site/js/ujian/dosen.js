@@ -10,6 +10,7 @@ import { buatDummy } from './dummy.js';
 import { unduhPdfPeserta, unduhPdfSemua, unduhCsvAnalisis, unduhFormatHasil } from './ekspor.js';
 import { html, show, $, $$, ask, download } from './ui.js';
 import { pasangRemidi } from './remidi-dosen.js';
+import { pasangNavigasi } from './nav-dosen.js';
 
 const STATUS = { belum: 'Belum mulai', stage1: 'Tahap 1', stage2: 'Tahap 2', selesai: 'Selesai' };
 const fmtWaktu = (iso) => (iso ? new Date(iso).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: new Date(iso).getFullYear() === new Date().getFullYear() ? undefined : 'numeric', hour: '2-digit', minute: '2-digit' }) : '–');
@@ -260,6 +261,7 @@ export async function renderTabDosen({ main, kepala, kuliah }) {
         <div class="row"><button class="btn btn-sm" type="button" data-muat-ulang>Muat ulang</button></div></section>
       ${daftar.map(kartu)}`);
     pasang();
+    pasangNavigasi(isi, daftar);
   };
 
   const jalankan = async (el, fn) => {
