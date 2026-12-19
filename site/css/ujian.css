@@ -199,3 +199,10 @@ body.noscroll{overflow:hidden}
 .uj-nav-tombol{position:fixed;right:12px;bottom:14px;z-index:31}
 /* Layar lebar: ada ruang di samping isi, daftar selalu tampil */
 @media (min-width:1420px){.uj-nav{display:flex;top:50%;bottom:auto;transform:translateY(-50%);background:transparent;border:0}.uj-nav-tombol{display:none}}
+.uj-dosen [data-ujian]>details{scroll-margin-top:84px}
+.uj-bagian{border-top:1px solid var(--line);padding:2px 0}
+.uj-bagian>summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 0}
+.uj-bagian>summary::before{content:'▸';color:var(--muted)}
+.uj-bagian[open]>summary::before{content:'▾'}
+.uj-bagian>summary h3{margin:0}
+.uj-bagian [data-remidi]>h3{display:none}

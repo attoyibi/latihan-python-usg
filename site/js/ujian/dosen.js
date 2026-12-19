@@ -214,7 +214,7 @@ export async function renderTabDosen({ main, kepala, kuliah }) {
     const nanti = new Date(sekarang.getTime() + 2 * 3600 * 1000);
     return html`
     <section class="card" data-ujian="${u.id}">
-      <div class="task-head"><h2>${u.judul} <span class="muted small">Bab ${u.babDari}–${u.babSampai}</span></h2>${u.latihan ? html`<span class="badge info">Simulasi</span>` : ''}</div>
+      <div class="task-head"><h2>${u.judul} <span class="muted small">Bab ${u.babDari}–${u.babSampai}</span></h2>${u.latihan ? html`<span class="badge info">Simulasi</span>` : ''}${u.remidiDari ? html`<span class="badge">diatur di kartu ${u.jenis}</span>` : jd.some((j) => statusJadwal(j)[1] === 'Buka') ? html`<span class="badge ok">jadwal buka</span>` : html`<span class="badge">jadwal tutup</span>`}<span class="badge">${ss.length} sesi</span></div>
       <p class="small muted">Tahap 1 bawaan ${menitBawaan} menit. Peserta hanya bisa mulai saat jadwal kelasnya buka; jadwal kelas tertentu didahulukan dari "Semua kelas".</p>
 
       ${u.remidiDari ? html`<p class="callout">Ujian ini tidak memakai jadwal kelas. Buka untuk peserta tertentu di bagian <strong>Remidi &amp; Susulan</strong> pada ${daftar.find((x) => x.id === u.remidiDari)?.judul}.</p>` : html`

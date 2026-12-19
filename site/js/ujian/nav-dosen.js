@@ -1,12 +1,39 @@
-// Navigasi tab Ujian instruktur: daftar melayang (ujian dan bagiannya) dan tombol Perkecil/Buka per kartu ujian.
-// Dipasang ulang setiap kali tab digambar; keadaan perkecil disimpan selama halaman terbuka.
-const tertutup = new Map(); // id ujian -> true/false (bawaan: simulasi diperkecil)
+// Navigasi tab Ujian instruktur: daftar melayang (ujian dan bagiannya), tombol Perkecil/Buka per kartu ujian, dan tiap
+// bagian bisa dilipat. Semuanya tertutup secara bawaan. Dipasang ulang setiap kali tab digambar; yang sudah dibuka diingat
+// selama halaman terbuka.
+const tertutup = new Map(); // id ujian -> true/false
+const terbuka = new Set(); // "id ujian|nama bagian" yang dibuka
 let lepas = () => {};
 
 const el = (tag, cls, teks) => Object.assign(document.createElement(tag), { className: cls || '', textContent: teks || '' });
 const gulirKe = (x) => x.scrollIntoView({ behavior: 'smooth', block: 'start' });
 // Judul bagian = teks pertama h3 (tanpa hitungan di dalam <span>). Wadah remidi diisi belakangan, jadi namanya tetap.
 const namaBagian = (x) => (x.matches('[data-remidi]') ? 'Remidi & Susulan' : x.firstChild.textContent.trim().replace(/ peserta$| waktu$/, ''));
+
+// Membungkus tiap bagian (judul h3 dan isinya, atau wadah remidi) dalam <details>. Elemen hanya dipindah, jadi
+// pendengar peristiwanya tetap. Kotak pesan tetap di luar supaya selalu terlihat.
+function lipatBagian(sec, id) {
+  const hasil = [];
+  let kini = null;
+  for (const x of [...sec.children]) {
+    const remidi = x.matches('[data-remidi]');
+    if (x.matches('h3') || remidi) {
+      const nama = namaBagian(x);
+      const kunci = `${id}|${nama}`;
+      const d = el('details', 'uj-bagian');
+      const s = el('summary');
+      x.before(d);
+      d.append(s);
+      if (remidi) { s.append(el('h3', '', nama)); d.append(x); } else s.append(x);
+      d.open = terbuka.has(kunci);
+      d.addEventListener('toggle', () => { if (d.open) terbuka.add(kunci); else terbuka.delete(kunci); });
+      hasil.push({ x: d, nama });
+      kini = remidi ? null : d;
+    } else if (x.matches('[data-pesan]') || x.matches('.task-head')) kini = null;
+    else if (kini) kini.append(x);
+  }
+  return hasil;
+}
 
 export function pasangNavigasi(isi, daftar) {
   lepas();
@@ -30,17 +57,17 @@ export function pasangNavigasi(isi, daftar) {
     };
     lipat.addEventListener('click', () => atur(!sec.classList.contains('uj-tutup')));
     sec.querySelector('.task-head').append(lipat);
-    atur(tertutup.has(u.id) ? tertutup.get(u.id) : !!u.latihan);
+    atur(tertutup.has(u.id) ? tertutup.get(u.id) : true);
 
     const ke = (target) => () => { atur(false); nav.classList.remove('uj-nav-buka'); gulirKe(target); };
     const judul = el('button', 'uj-nav-ujian', nama);
     judul.type = 'button';
     judul.addEventListener('click', ke(sec));
     const sub = el('div', 'uj-nav-sub');
-    const bagian = [...sec.querySelectorAll(':scope > h3, :scope > [data-remidi]')].map((x) => {
-      const b = el('button', '', namaBagian(x));
+    const bagian = lipatBagian(sec, u.id).map(({ x, nama: judulBagian }) => {
+      const b = el('button', '', judulBagian);
       b.type = 'button';
-      b.addEventListener('click', ke(x));
+      b.addEventListener('click', () => { x.open = true; ke(x)(); });
       sub.append(b);
       return { x, b };
     });
