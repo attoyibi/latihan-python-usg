@@ -43,7 +43,9 @@ export async function renderTabDosen({ main, kepala, kuliah }) {
       const [tasks, theory] = await Promise.all([ambilJson(`${dir}/tasks.json`).catch(() => ({ tasks: [] })), ambilJson(`${dir}/theory.json`).catch(() => ({ questions: [] }))]);
       const templates = await ambilJson(`${dir}/templates.json`).catch(() => null);
       const contoh = u.latihan ? await ambilJson(`${dir}/contoh.json`).catch(() => null) : null;
-      return [u.id, { tasks: tasks.tasks, theory: theory.questions, templates, contoh }];
+      // Soal yang disimpan di server: diambil lewat fungsi khusus (gagal = daftar kosong, tab tetap terbuka).
+      const teori = exams[u.id]?.soalDiServer ? (await server.soal(kuliah.id, u.id).catch(() => ({ questions: [] }))).questions : theory.questions;
+      return [u.id, { tasks: tasks.tasks, theory: teori, templates, contoh }];
     })));
   } catch (e) {
     show(isi, html`<section class="card"><p class="verdict fail">${e.message}</p></section>`);

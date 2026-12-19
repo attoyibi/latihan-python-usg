@@ -990,5 +990,37 @@ console.log("\n== Tahap M: remidi dan susulan (0017) ==");
   await db.exec("reset role");
 }
 
+console.log("\n== Tahap S: soal ujian disimpan di server (0018) ==");
+{
+  const MK = "konsep-sistem-informasi";
+  const A = "77777777-7777-7777-7777-777777777777";
+  await db.exec("reset role");
+  const pasang = () => db.exec(migrasi("0018_ujian_soal.sql")).then(() => null, (e) => String(e.message));
+  cek("0018 terpasang tanpa galat", !(await pasang()));
+  cek("0018 aman dijalankan ulang", !(await pasang()));
+  const rpc = (uid, sql, ...p) => sebagai("authenticated", uid, () => q(sql, p));
+  const soal = (uid) => rpc(uid, "select public.ujian_soal($1, 'uas') as s", MK);
+  await db.query(`insert into public.ujian_soal (matakuliah_id, ujian_id, isi) values ($1, 'uas', '{"kasus":["k"],"questions":[{"id":"UQ1"}]}') on conflict do nothing`, [MK]);
+  cek("peserta tidak bisa membaca tabel soal", ditolak(await rpc(A, "select * from public.ujian_soal"), "42501"));
+  cek("instruktur pun tidak lewat tabel", ditolak(await rpc(IN, "select * from public.ujian_soal"), "42501"));
+  cek("sebelum memulai, peserta tidak mendapat soal", ditolak(await soal(A), "42501"));
+  cek("pengunjung (anon) ditolak", ditolak(await sebagai("anon", null, () => q("select public.ujian_soal($1, 'uas')", [MK])), "42501"));
+  cek("instruktur mendapat soal", (await soal(IN)).rows?.[0]?.s?.questions?.length >= 1);
+  cek("jadwal belum dibuka: tidak bisa mulai, jadi tetap tanpa soal", ditolak(await rpc(A, "select public.ujian_mulai($1, 'uas', 60)", MK), "P0001") && ditolak(await soal(A), "42501"));
+  await db.query("insert into public.ujian_jadwal (matakuliah_id, ujian_id, kelas, buka, tutup) values ($1, 'uas', '*', now() - interval '1 hour', now() + interval '1 hour')", [MK]);
+  await rpc(A, "select public.ujian_mulai($1, 'uas', 60)", MK);
+  cek("sesudah memulai, peserta mendapat soal", (await soal(A)).rows?.[0]?.s?.kasus?.[0] !== undefined);
+  await db.exec("reset role");
+  const berkas = join(root, "kunci", "ujian_esai_konsep-sistem-informasi_uas.sql");
+  if (existsSync(berkas)) {
+    const sql = readFileSync(berkas, "utf8");
+    cek("SQL soal dan kunci KSI berjalan", await jalankan("ujian_esai", sql));
+    cek("dan aman dijalankan ulang", await jalankan("ujian_esai diulang", sql));
+    const n = (await soal(IN)).rows?.[0]?.s?.questions?.length;
+    cek("5 soal KSI terpasang", n === 5, String(n));
+    await db.exec("reset role");
+  } else console.log("LEWAT SQL soal KSI tidak ada (normal di CI)");
+}
+
 console.log(gagal ? `\n${gagal} dari ${total} uji GAGAL.` : `\nSemua ${total} uji lulus.`);
 process.exit(gagal ? 1 : 0);

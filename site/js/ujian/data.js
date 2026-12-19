@@ -45,6 +45,13 @@ function gabungKunci(k) {
   ctx.kunci = true;
 }
 
+// Ujian dengan "soalDiServer": kasus dan soal teori tidak ada di berkas publik, baru diambil setelah sesi dimulai.
+async function muatSoal() {
+  if (!base.exam.soalDiServer) return;
+  const s = await server.soal(ctx.mk, ctx.ujianId);
+  base.theory = { kasus: s.kasus || [], questions: s.questions };
+}
+
 // Sesi server -> keadaan lokal (waktu dikonversi ke jam perangkat memakai selisih jam server).
 function terapkanSesi(sesi) {
   store.update((s) => {
@@ -69,6 +76,7 @@ export async function pakaiUjian(mk, ujianId, peserta, meta = {}) {
 
   const st = await server.status(mk, ujianId);
   ctx.status = st;
+  if (st.sesi || peserta.peran === 'instruktur') await muatSoal();
   if (!st.sesi) {
     // Tidak ada sesi di server (belum mulai, diulang, atau dihapus dosen): sisa keadaan lama di browser dibuang.
     if (store.get().demo) store.reset();
@@ -105,6 +113,7 @@ export function getExam() {
   exam.allTasks = structuredClone(base.tasks.tasks);
   exam.tasks = exam.allTasks.filter((t) => exam.config.activeTasks.includes(t.id));
   exam.theory = structuredClone(base.theory.questions);
+  exam.kasus = base.theory.kasus || [];
   return exam;
 }
 
@@ -117,6 +126,7 @@ export async function startExam() {
   const st = await server.mulai(ctx.mk, ctx.ujianId, getExam().config.tahap1Minutes);
   ctx.status = st;
   terapkanSesi(st.sesi);
+  await muatSoal();
   await simpanSekarang();
 }
 
@@ -138,6 +148,7 @@ export async function ulangi() {
   const dir = `data/kuliah/${ctx.mk}/ujian/${ctx.ujianId}/`;
   base.tasks = await ambilJson(`${dir}tasks.json`);
   base.theory = await ambilJson(`${dir}theory.json`);
+  if (ctx.peserta.peran === 'instruktur') await muatSoal();
 }
 
 // 'belum' | 'stage1' | 'stage2' | 'selesai'

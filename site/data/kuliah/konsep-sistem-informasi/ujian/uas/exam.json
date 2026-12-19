@@ -1,0 +1,101 @@
+{
+  "id": "KSI-UAS-2026",
+  "title": "UAS Konsep Sistem Informasi",
+  "course": "Konsep Sistem Informasi",
+  "intro": "60 menit, 5 soal esai dari satu studi kasus (pertemuan 11–15). Jawab dengan kata-katamu sendiri dan kaitkan dengan kasus. Dinilai dosen. Boleh lewat HP.",
+  "aiDeclarationOptions": [
+    {
+      "id": "none",
+      "label": "Saya tidak memakai AI"
+    },
+    {
+      "id": "language",
+      "label": "Hanya untuk bahasa atau merapikan kalimat"
+    },
+    {
+      "id": "ideas",
+      "label": "Untuk mencari ide, lalu saya tulis dengan kata-kata sendiri"
+    },
+    {
+      "id": "major",
+      "label": "Sebagian besar jawaban berasal dari AI"
+    }
+  ],
+  "config": {
+    "stage2": {
+      "itemsPerType": {},
+      "optionsPerItem": 4,
+      "limitSec": {
+        "probe": 90,
+        "line": 90,
+        "change": 120
+      },
+      "beginDelaySec": 15,
+      "maxAttempts": 2,
+      "seedSalt": "DCE-KSI-UAS-2026",
+      "mode": "open",
+      "minWords": 3
+    },
+    "runner": {
+      "timeoutMs": 8000,
+      "loadTimeoutMs": 180000
+    },
+    "cbm": {
+      "correct": {
+        "1": 1,
+        "2": 2,
+        "3": 3
+      },
+      "wrong": {
+        "1": 0,
+        "2": -2,
+        "3": -6
+      }
+    },
+    "weights": {
+      "trace": 0.25,
+      "bugline": 0.25,
+      "concept": 0.2,
+      "transfer": 0.3
+    },
+    "flag": {
+      "gap": 0.3,
+      "pass": 0.6,
+      "highS1": 0.7,
+      "ciZ": 1.28
+    },
+    "activeTasks": [],
+    "tahap1Order": [
+      "UQ1",
+      "UQ2",
+      "UQ3",
+      "UQ4",
+      "UQ5"
+    ],
+    "s1": {
+      "practice": 0,
+      "theory": 1
+    },
+    "theory": {
+      "minWords": 40,
+      "wordRange": [
+        60,
+        200
+      ]
+    },
+    "tahap1Minutes": 60,
+    "accommodations": [],
+    "accommodationFactor": 1.5,
+    "grade": {
+      "w": 0.4,
+      "tolerance": 0.1,
+      "delta": 0.25,
+      "maxCut": 0.4
+    },
+    "audit": {
+      "samplePercent": 10
+    }
+  },
+  "esai": true,
+  "soalDiServer": true
+}

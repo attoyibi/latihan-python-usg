@@ -134,9 +134,9 @@ export function blokPdf(s, { judul = true } = {}) {
   if (s.contohDiisi.length) b.push({ t: 'catatan', teks: `Sebagian jawaban simulasi diisi dari contoh: ${s.contohDiisi.join(', ')}.` });
   b.push({ t: 'bagian', teks: 'Tahap 1 - Teori' });
   for (const q of s.teori) { b.push({ t: 'paragraf', teks: `${q.judul}: ${q.soal}` }); b.push({ t: 'paragraf', teks: q.jawaban || '(kosong)', kosong: !q.jawaban }); }
-  b.push({ t: 'bagian', teks: 'Tahap 1 - Praktik' });
+  if (s.praktik.length) b.push({ t: 'bagian', teks: 'Tahap 1 - Praktik' });
   for (const p of s.praktik) { b.push({ t: 'paragraf', teks: `${p.judul}${p.tes ? ` (tes lulus ${p.tes})` : ''}` }); b.push({ t: 'kode', teks: p.kode || '(kosong)' }); }
-  b.push({ t: 'bagian', teks: 'Tahap 2 - Pertanyaan terbuka' });
+  if (s.s2.length) b.push({ t: 'bagian', teks: 'Tahap 2 - Pertanyaan terbuka' });
   for (const x of s.s2) {
     b.push({ t: 'paragraf', teks: `${OPEN_LABEL[x.jenis] || x.jenis}: ${x.pertanyaan}` });
     b.push({ t: 'paragraf', teks: x.jawaban || '(tidak dijawab)', kosong: x.kosong });

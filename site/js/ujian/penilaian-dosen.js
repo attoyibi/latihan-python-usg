@@ -45,7 +45,8 @@ export async function renderTabNilai({ main, kepala, kuliah }) {
   async function muat() {
     const dir = `data/kuliah/${kuliah.id}/ujian/${ingat.ujian}`;
     const [e, tasks, theory] = await Promise.all(['exam', 'tasks', 'theory'].map((f) => ambilJson(`${dir}/${f}.json`)));
-    exam = { ...e, language: kuliah.bahasa || 'python', tasks: tasks.tasks.filter((t) => e.config.activeTasks.includes(t.id)), theory: theory.questions };
+    const teori = e.soalDiServer ? (await server.soal(kuliah.id, ingat.ujian)).questions : theory.questions;
+    exam = { ...e, language: kuliah.bahasa || 'python', tasks: tasks.tasks.filter((t) => e.config.activeTasks.includes(t.id)), theory: teori };
     const [sesi, nilai, terbit, kelas, profil] = await Promise.all([
       server.bacaSesiNilai(kuliah.id, ingat.ujian), server.bacaNilai(kuliah.id, ingat.ujian), server.bacaTerbit(kuliah.id, ingat.ujian),
       server.bacaAnalisisKelas(kuliah.id, ingat.ujian), server.bacaProfil(),
@@ -108,7 +109,7 @@ export async function renderTabNilai({ main, kepala, kuliah }) {
     };
     setBahasa(kuliah.bahasa);
     const runner = getRunner();
-    await runner.whenReady();
+    if (lengkap.tasks.length) await runner.whenReady();
     const peserta = [];
     for (const [i, b] of rows.entries()) {
       pesan('', `Menjalankan ulang tes: peserta ${i + 1} dari ${rows.length}. Biarkan halaman ini terbuka.`);
@@ -474,7 +475,7 @@ export async function renderTabNilai({ main, kepala, kuliah }) {
           ${q.skorAI !== null ? html`<p class="small muted">Dari AI: <strong>${q.skorAI}</strong> · ${q.alasanAI} ${q.diubah ? html`<span class="badge info">Anda ubah</span> <button class="btn btn-sm btn-ghost" type="button" data-pakai-ai>Kembalikan ke AI</button>` : ''}</p>` : ''}
         </section>`;
       })}
-      <section class="card" data-tahap2>
+      <section class="card" data-tahap2 ${exam.esai ? 'hidden' : ''}>
         <h3 style="margin-top:0">Tahap 2: pemahaman atas jawaban sendiri</h3>
         <div class="uj-isian">
           <label class="field"><span>Skor Tahap 2 (0–100)</span><input type="number" min="0" max="100" step="1" name="s2skor" value="${h.tahap2.skor ?? ''}"></label>

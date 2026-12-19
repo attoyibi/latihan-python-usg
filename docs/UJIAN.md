@@ -105,3 +105,10 @@ Dosen: tab Ujian > kartu UTS > "Remidi & Susulan". Isi batas lulus, periksa cent
 Hanya peserta di daftar itu yang bisa memulai `uts-remidi` (ditegakkan `ujian_jadwal_saya`, bukan jadwal kelas).
 Peserta melihat satu tombol di bawah kartu UTS. Nilai akhir (dosen saja, bisa diunduh CSV): remidi dibatasi sebesar
 batas lulus dan tidak lebih rendah dari UTS; susulan apa adanya; dosen bisa menetapkan sendiri.
+
+## Ujian esai dengan soal di server (migrasi 0018)
+
+Untuk mata kuliah tanpa kode (KSI). `exam.json` bertanda `"esai": true` dan `"soalDiServer": true`; berkas publik tidak
+memuat soal. Sumber soal: `kunci/ujian/<mk>/<id>.sumber.json` (tidak di-commit), lalu
+`python tools/ujian/buat_esai.py <mk> <id>` membuat SQL `kunci/ujian_esai_<mk>_<id>.sql` untuk dijalankan setelah 0018.
+Tidak ada Tahap 2. Nilai otomatis dari poin kunci hanya tampil di tab Ujian; di tab Penilaian dosen mengisi skor per soal.

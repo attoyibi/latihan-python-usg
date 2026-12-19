@@ -1,0 +1,11 @@
+{
+  "ujian": [
+    {
+      "id": "uas",
+      "judul": "UAS Konsep Sistem Informasi",
+      "jenis": "UAS",
+      "babDari": 9,
+      "babSampai": 16
+    }
+  ]
+}

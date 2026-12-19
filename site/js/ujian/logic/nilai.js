@@ -177,7 +177,9 @@ export function daftarTanda(sesi, s, h) {
   if (sesi.terlambat) tambah('terlambat', 'Pengumpulan tercatat terlambat.');
   if (s.keluar > 3) tambah(`keluar tab ${s.keluar}×`, `Tercatat keluar dari tab ujian ${s.keluar} kali.`);
   if (s.tempelS1) tambah(`tempel diblokir ${s.tempelS1}×`, `Percobaan tempel (paste) diblokir ${s.tempelS1} kali.`);
-  if (s.ai?.level === 'major') tambah('kode sebagian besar dari AI (pengakuan)', 'Kamu menyatakan sebagian besar kode dibantu AI.');
+  const koding = h.butir.some((b) => b.jenis === 'praktik'); // ujian esai tidak punya Tahap 2
+  if (s.ai?.level === 'major') tambah(`${koding ? 'kode' : 'jawaban'} sebagian besar dari AI (pengakuan)`, `Kamu menyatakan sebagian besar ${koding ? 'kode' : 'jawaban'} dibantu AI.`);
+  if (!koding) return t;
   if (!s.s2.some((x) => !x.kosong)) tambah('Tahap 2 kosong', 'Jawaban Tahap 2 kosong.');
   else if (h.s1 !== null && h.tahap2.skor !== null && h.tahap2.skor < h.s1 - 25) tambah('Tahap 2 jauh di bawah Tahap 1', 'Hasil Tahap 2 jauh di bawah hasil Tahap 1.');
   return t;

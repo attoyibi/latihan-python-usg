@@ -61,7 +61,8 @@ export function render(root, ctx) {
   const exam = getExam();
   const contoh = contohJawaban(); // hanya simulasi; null di UTS dan UAS
   const runner = getRunner();
-  runner.start();
+  const koding = exam.tasks.length > 0; // ujian esai tidak memakai penjalan
+  if (koding) runner.start();
   const endsAt = stage1EndsAt();
   const totalMs = endsAt - examSession().startedAt;
   const dr = draft();
@@ -83,8 +84,9 @@ export function render(root, ctx) {
     <div class="page-head">
       <h1>Tahap 1 · ${exam.title}</h1>
       <p>${exam.intro}</p>
-      <div class="row"><span class="runner-chip" id="runner-chip"><i></i><span>Penjalan ${bahasa().nama}: memuat…</span></span><button class="btn btn-sm" id="runner-retry" type="button" hidden>Coba lagi</button></div>
+      <div class="row" ${koding ? '' : 'hidden'}><span class="runner-chip" id="runner-chip"><i></i><span>Penjalan ${bahasa().nama}: memuat…</span></span><button class="btn btn-sm" id="runner-retry" type="button" hidden>Coba lagi</button></div>
     </div>
+    ${exam.kasus.length ? html`<section class="card"><h2>Kasus</h2>${exam.kasus.map((p) => html`<p>${p}</p>`)}</section>` : ''}
     ${dots}`;
 
   const nav = (i) => html`<div class="row between">
@@ -101,7 +103,7 @@ export function render(root, ctx) {
       <section class="card task" data-step="${id}">
         <div class="task-head"><div><span class="badge info">Soal ${idx + 1} dari ${n}</span> <span class="badge warn">Teori</span> <h2 style="display:inline">${q.title}</h2> <span class="badge">${q.topic}</span></div><span id="verdict-badge">${verdictBadge(c)}</span></div>
         ${q.prompt.map((p) => html`<p>${p}</p>`)}
-        <div class="callout" style="margin:8px 0"><strong>Pakai kata-katamu sendiri.</strong> Jelaskan dengan parafrase dan contohmu sendiri, jangan salin dari buku, catatan, atau AI. Jawabanmu akan ditanyakan lagi di Tahap 2, dan tempel dimatikan.</div>
+        <div class="callout" style="margin:8px 0"><strong>Pakai kata-katamu sendiri.</strong> Jelaskan dengan parafrase dan contohmu sendiri, jangan salin dari buku, catatan, atau AI.${koding ? ' Jawabanmu akan ditanyakan lagi di Tahap 2, dan tempel dimatikan.' : ' Tempel dimatikan.'}</div>
         <label class="field"><span>Jawabanmu <span class="hint">(${wMin}–${wMax} kata; tulis cukup lengkap)</span></span>
           <textarea rows="11" id="theory-text" placeholder="Tulis dengan kata-katamu sendiri.">${text}</textarea></label>
         <div class="small muted" id="theory-wc">${wordCount(text)} kata</div>
@@ -142,7 +144,7 @@ export function render(root, ctx) {
           const c = dr.checks?.[st.id];
           return html`<tr><td><strong>${titleOf(st)}</strong> <span class="badge ${st.kind === 'theory' ? 'warn' : 'ok'}">${st.kind === 'theory' ? 'Teori' : 'Praktik'}</span></td><td>${verdictBadge(c)}</td><td><button class="btn btn-sm" type="button" data-goto="${i}">${c ? 'Buka lagi' : 'Kerjakan'}</button></td></tr>`;
         })}</tbody></table></div>
-        <p class="small muted">Nilai Tahap 1 (S1) = ${Math.round(exam.config.s1.practice * 100)}% praktik (tes) + ${Math.round(exam.config.s1.theory * 100)}% teori (poin kunci, boleh ditimpa dosen). Kodingmu tidak harus benar semua: bila sudah yakin, kumpulkan; apa pun hasil tesnya kamu tetap lanjut ke Tahap 2. Kembali dulu hanya bila masih ingin memperbaiki.</p>
+        <p class="small muted">${koding ? `Nilai Tahap 1 (S1) = ${Math.round(exam.config.s1.practice * 100)}% praktik (tes) + ${Math.round(exam.config.s1.theory * 100)}% teori (poin kunci, boleh ditimpa dosen). Kodingmu tidak harus benar semua: bila sudah yakin, kumpulkan; apa pun hasil tesnya kamu tetap lanjut ke Tahap 2. Kembali dulu hanya bila masih ingin memperbaiki.` : 'Jawaban esai diperiksa dosen. Periksa lagi kelengkapannya sebelum mengumpulkan.'}</p>
       </section>
       <form id="s1form" novalidate>
         <section class="card">
@@ -333,7 +335,7 @@ async function lockStage1({ exam, runner, ctx, auto }) {
     let ev;
     try {
       overlay.querySelector('#ov-text').textContent = `Menyiapkan penjalan ${bahasa().nama}…`;
-      await runner.whenReady();
+      if (lengkap.tasks.length) await runner.whenReady();
       ev = await evaluateSubmission({
         tasks: lengkap.tasks, codes, run: (c, i) => runner.run(c, i), language: bahasa().id, terbuka: isOpen(exam),
         onProgress: (t) => { overlay.querySelector('#ov-text').textContent = t; },
@@ -345,6 +347,11 @@ async function lockStage1({ exam, runner, ctx, auto }) {
       ev = { taskResults: Object.fromEntries(lengkap.tasks.map((t) => { const c = dr.checks?.[t.id]; return [t.id, { passed: c?.passed ?? 0, total: c?.total ?? t.visible.length + (t.hidden || []).length }]; })), traceCandidates: {}, debugCandidates: {}, changeCandidates: {}, s1Practice: s1Of(ratios), evalFailed: true, evalError: String(err.message || err) };
     }
     store.update((s) => { (((s.demo ||= {}).stage1 ||= {})).submitted = { ...snapshot, hash, ...ev }; });
+    // Ujian tanpa praktik tidak punya Tahap 2: dicatat sebagai percobaan kosong yang sudah selesai.
+    if (!lengkap.tasks.length) {
+      const kini = Date.now();
+      store.update((s) => { s.demo.stage2 = { attempts: [{ n: 1, items: [], answers: {}, idx: 0, shownAt: kini, beginAt: kini, skipped: [], finishedAt: kini }] }; });
+    }
     simpanSekarang().catch(() => {});
     ctx.rerender();
   } finally {

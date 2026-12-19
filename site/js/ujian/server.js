@@ -128,6 +128,9 @@ export async function bacaProfil() {
   return data || [];
 }
 
+// Soal ujian yang disimpan di server (migrasi 0018): instruktur, atau peserta yang sudah memulai.
+export const soal = (mk, ujian) => rpc('ujian_soal', { p_mk: mk, p_ujian: ujian });
+
 // ---------- remidi dan susulan (migrasi 0017) ----------
 export async function bacaAtur(mk, ujian) {
   const { data, error } = await klien().from('ujian_atur').select('*').eq('matakuliah_id', mk).eq('ujian_id', ujian);

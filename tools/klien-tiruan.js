@@ -434,6 +434,11 @@
       if (!s || !s.terkunci_pada) return { data: null, error: { code: "42501", message: "Tahap 1 belum dikunci" } };
       return { data: await kunciUjian(), error: null };
     }
+    if (nama === "ujian_soal") {
+      if (!instruktur() && !sesi()) return { data: null, error: { code: "42501", message: "soal baru bisa dibaca setelah ujian dimulai" } };
+      const r = await fetch("/__kunci/ujian/" + a.p_mk + "/" + a.p_ujian + ".soal.json");
+      return r.ok ? { data: await r.json(), error: null } : { data: null, error: { code: "P0001", message: "soal ujian belum dipasang oleh pengajar" } };
+    }
     if (nama === "ujian_contoh_dosen") {
       if (!instruktur()) return { data: null, error: { code: "42501", message: "hanya instruktur" } };
       const r = await fetch("/__kunci/ujian/" + (a.p_mk === "algoritma-python" ? "" : a.p_mk + "/") + a.p_ujian + ".contoh.json");
