@@ -1,0 +1,90 @@
+{
+  "mataKuliah": "Pemrograman Berorientasi Objek",
+  "judul": "Buat sesuatu yang membantu orang lain",
+  "ringkas": "Topik bebas: toko kelontong, tukang, UMKM, perusahaan kecil, atau sekolahmu dulu.",
+  "tenggat": "Sabtu, 2 Januari 2027, pukul 23.59",
+  "tim": [
+    "Sendiri, atau berkelompok 2 sampai 4 orang.",
+    "Kelompoknya boleh berbeda dari kelompok presentasi.",
+    "Yang tidak bisa ikut berkontribusi di timnya mengerjakan sendiri.",
+    "Tidak ada alasan \"tidak punya tim sehingga tidak mengerjakan\"."
+  ],
+  "labelPilihan": "Tingkat hasil",
+  "pilihan": [
+    {
+      "nama": "Paling bagus",
+      "cocok": "Membantu orang lain dan benar-benar dipakai.",
+      "buat": "Aplikasi, situs, atau alat apa pun untuk kebutuhan nyata. Contoh: situs yang menampilkan jualan orang lain, atau analisis data minat siswa di sekolah.",
+      "kumpul": [
+        "Kode dan cara menjalankannya",
+        "Laporan singkat",
+        "Bukti dipakai: foto atau tanggapan pemakai"
+      ]
+    },
+    {
+      "nama": "Menengah",
+      "cocok": "Menerapkan semua materi di kelas.",
+      "buat": "Program Java dengan CRUD yang memakai konsep PBO di kelas: kelas dan objek, enkapsulasi, pewarisan, polimorfisme, eksepsi, dan koleksi.",
+      "kumpul": [
+        "Kode dan cara menjalankannya",
+        "Laporan singkat",
+        "Tangkapan layar program berjalan"
+      ]
+    },
+    {
+      "nama": "Standar lulus",
+      "cocok": "Menyelesaikan satu masalah sederhana.",
+      "buat": "Program Java berbasis teks (konsol) dengan kelas dan objek. Contoh: kalkulator berat badan.",
+      "kumpul": [
+        "Kode",
+        "Laporan singkat",
+        "Tangkapan layar program berjalan"
+      ]
+    }
+  ],
+  "isiLaporan": [
+    "Masalah apa yang dibantu dan siapa pemakainya.",
+    "Cara kerja program, dengan kata-katamu sendiri.",
+    "Pembagian tugas tiap anggota.",
+    "AI atau alat yang dipakai, dan untuk apa."
+  ],
+  "jadwal": [
+    {
+      "kapan": "Sampai 23 Desember",
+      "apa": "Bentuk tim, pilih topik dan tingkat."
+    },
+    {
+      "kapan": "24 sampai 30 Desember",
+      "apa": "Kerjakan dan cicil, jangan menumpuk di akhir."
+    },
+    {
+      "kapan": "31 Desember sampai 2 Januari",
+      "apa": "Uji, tulis laporan, kumpulkan."
+    }
+  ],
+  "penilaian": [
+    {
+      "aspek": "Karya",
+      "bobot": 40,
+      "uraian": "Berjalan atau masuk akal, menjawab masalah yang dipilih."
+    },
+    {
+      "aspek": "Pemahaman",
+      "bobot": 40,
+      "uraian": "Tanya jawab satu per satu tentang hasil kerjamu."
+    },
+    {
+      "aspek": "Laporan dan bukti",
+      "bobot": 20,
+      "uraian": "Jelas, jujur, dan lengkap."
+    }
+  ],
+  "aturan": [
+    "AI dan alat yang sudah ada boleh dipakai. Sebutkan apa saja yang kamu pakai.",
+    "Yang dinilai adalah pemahamanmu. Akan ada tanya jawab satu per satu.",
+    "Kalau tidak bisa menjelaskan, nilai dikurangi, sebagus apa pun karyanya.",
+    "Jangan memasukkan data pribadi orang lain tanpa izin."
+  ],
+  "tautanKumpul": "",
+  "catatan": "Proyek \"Tugas akhir PBO\" di menu Praktik boleh dipakai sebagai pilihan tingkat menengah."
+}

@@ -1,0 +1,88 @@
+{
+  "mataKuliah": "Konsep Sistem Informasi",
+  "judul": "Solusi sistem informasi untuk sekitar kita",
+  "ringkas": "Tanpa koding. Temukan satu masalah pengelolaan informasi, lalu rancang perbaikannya.",
+  "tenggat": "Sabtu, 2 Januari 2027, pukul 23.59",
+  "tim": [
+    "Sendiri, atau berkelompok 2 sampai 4 orang.",
+    "Kelompoknya boleh berbeda dari kelompok presentasi.",
+    "Yang tidak bisa ikut berkontribusi di timnya mengerjakan sendiri.",
+    "Tidak ada alasan \"tidak punya tim sehingga tidak mengerjakan\"."
+  ],
+  "labelPilihan": "Pilih satu",
+  "pilihan": [
+    {
+      "nama": "A. Mitra nyata",
+      "nilaiMaks": 100,
+      "cocok": "Punya akses ke warung, UMKM, sekolah, atau RT.",
+      "buat": "Wawancarai mitra, rancang perbaikan untuk satu masalahnya, lalu minta tanggapan mitra.",
+      "kumpul": [
+        "Laporan sekitar 5 halaman",
+        "Foto kegiatan (dengan izin)",
+        "Tanggapan mitra",
+        "Video 3 menit"
+      ]
+    },
+    {
+      "nama": "B. Pengalaman sendiri",
+      "nilaiMaks": 85,
+      "cocok": "Sulit mencari mitra.",
+      "buat": "Pilih layanan yang pernah kamu pakai: KRS, perpustakaan, kantin, atau aplikasi belanja.",
+      "kumpul": [
+        "Laporan sekitar 4 halaman",
+        "Tangkapan layar atau foto pengamatan"
+      ]
+    },
+    {
+      "nama": "C. Studi kasus",
+      "nilaiMaks": 75,
+      "cocok": "Waktu atau kondisi sangat terbatas.",
+      "buat": "Pilih satu: (1) perpustakaan sekolah yang mencatat pinjaman di buku, (2) warung yang sering lupa stok dan utang pelanggan, (3) RT yang mencatat iuran warga di kertas.",
+      "kumpul": [
+        "Laporan singkat 2 sampai 3 halaman"
+      ]
+    }
+  ],
+  "isiLaporan": [
+    "Alur yang berjalan sekarang.",
+    "Satu masalah utama.",
+    "Alur usulan dan sketsa layar (boleh di kertas).",
+    "Risiko data dan privasi."
+  ],
+  "jadwal": [
+    {
+      "kapan": "21 sampai 26 Desember",
+      "apa": "Pilih opsi dan objek, amati atau wawancara, gambar alur sekarang, tentukan masalah."
+    },
+    {
+      "kapan": "28 Desember sampai 2 Januari",
+      "apa": "Rancang alur baru dan sketsa layar, minta masukan, tulis laporan, kumpulkan."
+    }
+  ],
+  "penilaian": [
+    {
+      "aspek": "Karya",
+      "bobot": 40,
+      "uraian": "Berjalan atau masuk akal, menjawab masalah yang dipilih."
+    },
+    {
+      "aspek": "Pemahaman",
+      "bobot": 40,
+      "uraian": "Tanya jawab satu per satu tentang hasil kerjamu."
+    },
+    {
+      "aspek": "Laporan dan bukti",
+      "bobot": 20,
+      "uraian": "Jelas, jujur, dan lengkap."
+    }
+  ],
+  "aturan": [
+    "AI dan alat yang sudah ada boleh dipakai. Sebutkan apa saja yang kamu pakai.",
+    "Yang dinilai adalah pemahamanmu. Akan ada tanya jawab satu per satu.",
+    "Kalau tidak bisa menjelaskan, nilai dikurangi, sebagus apa pun karyanya.",
+    "Jangan memasukkan data pribadi orang lain tanpa izin."
+  ],
+  "kaitan": "Tugas ini memakai materi pertemuan 9 sampai 15: pengembangan sistem, analisis dan perancangan, metode pengembangan, etika, keamanan, dan tren teknologi.",
+  "catatan": "Kalau mitra di pilihan A batal di tengah jalan, kamu boleh pindah ke B tanpa hukuman.",
+  "tautanKumpul": ""
+}

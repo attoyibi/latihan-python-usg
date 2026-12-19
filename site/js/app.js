@@ -26,6 +26,7 @@ import * as LaporanAkhirUI from "./laporan-akhir-ui.js";
 import * as Promo from "./promo.js";
 import * as UjianUI from "./ujian/index.js";
 import * as Notif from "./notif.js";
+import { kartuTugas, halamanTugas } from "./tugas-besar.js";
 import * as Presentasi from "./presentasi/tampil.js";
 import { labelRps } from "./presentasi/slide.js";
 
@@ -1122,6 +1123,7 @@ function renderCourse(c) {
       ready ? progressBar(done, total, "Bab selesai di " + c.nama) : null,
       mingguan ? h("div", { class: "cta", style: "margin-top:12px;display:flex;gap:10px;flex-wrap:wrap" }, tautanBuku(c, "btn")) : ready ? h("div", { class: "cta", style: "margin-top:12px;display:flex;gap:10px;flex-wrap:wrap" }, h("a", { class: "btn btn-primary", href: "#k/" + c.id + "/bab-" + nextBab() }, done ? "Lanjutkan" : "Mulai belajar"), tautanBuku(c, "btn")) : null
     ),
+    c.tugasBesar ? kartuTugas(c) : null,
     mingguan ? bagianMingguan(c) : null,
     ready && !mingguan && c.presentasi === true ? daftarPresentasi(c) : null,
     ready && !mingguan ? h("div", { class: "section-title" }, h("h2", {}, "Daftar bab")) : null,
@@ -1815,6 +1817,19 @@ async function route() {
 
   // Halaman publik (landing, daftar mata kuliah, panduan) terbuka tanpa masuk.
   // Selain itu butuh masuk; tujuan diingat supaya setelah masuk langsung ke sana.
+  // Ketentuan tugas besar juga publik: tautannya dibagikan ke grup.
+  if ((m = /^#k\/([a-z0-9-]+)\/tugas-besar$/.exec(hash))) {
+    const c = COURSES.find((x) => x.id === m[1] && x.tugasBesar);
+    setPage("kuliah");
+    if (!c) return renderTidakAda();
+    const isi = await halamanTugas(c).catch(() => null);
+    if (stale()) return;
+    if (!isi) return renderTidakAda();
+    $("#main").replaceChildren(...isi);
+    window.scrollTo(0, 0);
+    return;
+  }
+
   if (!PUBLIK.includes(hash) && !bisaMasuk) {
     setPage("gate");
     if (Auth.needsSetup()) {

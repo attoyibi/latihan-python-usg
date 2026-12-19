@@ -8,7 +8,7 @@
     "aktif": true,
     "praktik": true,
     "ujian": true,
-    "urutan": 10
+    "tugasBesar": "Sabtu, 2 Januari 2027", "urutan": 10
   },
   {
     "id": "pbo-java",
@@ -19,7 +19,7 @@
     "aktif": true,
     "praktik": true,
     "ujian": true,
-    "urutan": 20
+    "tugasBesar": "Sabtu, 2 Januari 2027", "urutan": 20
   },
   {
     "id": "konsep-sistem-informasi",
@@ -35,6 +35,6 @@
       "judul": "Buku Ajar Konsep Sistem Informasi",
       "url": "https://docs.google.com/document/d/1n62z8vIIbBfAeD4t7uHeWPTsb18DEtrb/edit?usp=sharing"
     },
-    "urutan": 30
+    "tugasBesar": "Sabtu, 2 Januari 2027", "urutan": 30
   }
 ]

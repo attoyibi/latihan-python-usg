@@ -1,7 +1,7 @@
 {
  "id": "tugas-akhir",
  "judul": "Tugas akhir PBO",
- "deskripsi": "Satu aplikasi konsol Java yang menggabungkan semua konsep PBO. Soalnya sama untuk semua peserta: yang punya laptop boleh mengerjakannya di laptop lalu mengunggah berkasnya ke sini, yang tidak punya laptop mengerjakannya langsung di sini.",
+ "deskripsi": "Satu aplikasi konsol Java yang menggabungkan semua konsep PBO. Ketentuan resmi tugas besar ada di halaman Tugas Besar mata kuliah ini; proyek di sini adalah salah satu pilihannya (tingkat menengah). Soalnya sama untuk semua peserta: yang punya laptop boleh mengerjakannya di laptop lalu mengunggah berkasnya ke sini, yang tidak punya laptop mengerjakannya langsung di sini.",
  "bahasa": "java",
  "jenis": "proyek",
  "izinUnggah": true,
